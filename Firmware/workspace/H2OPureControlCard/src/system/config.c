@@ -72,7 +72,7 @@ void initialize_command_initrface()
 	}
 
 	// Queue for Sending SDIO message to PC
-	xQueueUARTTxBuffer = xQueueCreate(TX_BUFSIZE, sizeof(short));
+	xQueueUARTTxBuffer = xQueueCreate(TX_BUFSIZE, sizeof(uint8_t));
 	if(xQueueUARTTxBuffer == NULL)
 	{
 		//QUENOTCREATED;

@@ -317,7 +317,6 @@ Found by reading the code. None has been checked on hardware, and none is fixed 
 | Problem | Effect | Where |
 |---|---|---|
 | No watchdog, and no action when the PC link is lost | Outputs stay as they are if the firmware hangs or the PC disconnects | whole firmware |
-| The transmit queue holds 2-byte items but is used with 1-byte variables | Each byte sent reads, and each byte received from the queue writes, one byte too many | `config.c`, `uart.c` |
 | Leak detectors react only to a change | A leak already present when the detector is enabled is not reported until it is reset with `<RL..>` | `leak.c` |
 | Several tasks change the output image without a lock | A switch command can be lost if two happen together | `output_controller.c` |
 
