@@ -349,6 +349,8 @@ STATE_DEFINE(WaitForStartPureWater, NoEventData)
 	// wait till time over
 	if (stat_t2.progressTime==0){
 		SM_InternalEvent(stat_t2.nxt_state, NULL);
+	}else if (stat_t2.progressTime <= TYPE_2_REFRESH_DELAY){
+		stat_t2.progressTime = 0; // don't wrap below zero
 	}else{
 		stat_t2.progressTime -= TYPE_2_REFRESH_DELAY;
 	}
