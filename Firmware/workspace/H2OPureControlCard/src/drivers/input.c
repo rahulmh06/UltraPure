@@ -162,6 +162,15 @@ portBASE_TYPE deRegistor_sensor(int32_t sensorID)
 	return pdPASS;
 }
 
+// read the pin of any input, DI_1 to DI_10
+int32_t lDI_Read(int32_t DI_Id)
+{
+	if((DI_Id < 0) || (DI_Id >= MAXINPUTS)){return 0;}
+
+	return GPIO_PinRead(SENSOR_PORT[DI_Id], SENSOR_PIN[DI_Id]);
+}
+
+// read a general input, SENSOR_1 to SENSOR_5 (DI_6 to DI_10)
 int32_t lSENSOR_Read(int32_t sensorID)
 {
 	int32_t	status=0 ;

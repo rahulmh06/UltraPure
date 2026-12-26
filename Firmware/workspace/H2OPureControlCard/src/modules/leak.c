@@ -81,14 +81,14 @@ void clear_leak_error(int leakId)
 	case '1':
 		clear_error(LEAK_1_ERROR);
  		//if not healthy report error
-		if(!lSENSOR_Read(LEAK_1)){
+		if(!lDI_Read(LEAK_1)){
 			leak_1_handler(0);
 		}
 		break;
 	case '2':
 		clear_error(LEAK_2_ERROR);
  		//if not healthy report error
-		if(!lSENSOR_Read(LEAK_2)){
+		if(!lDI_Read(LEAK_2)){
 			leak_2_handler(0);
 		}
 		break;

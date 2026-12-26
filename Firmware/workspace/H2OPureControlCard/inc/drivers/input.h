@@ -55,7 +55,8 @@ portBASE_TYPE registor_sensor(int32_t sensorID, int32_t edge, f_ptr_t fp);
 portBASE_TYPE deRegistor_sensor(int32_t sensorID);
 
 //int32_t sync_registers_to_sensors(void);
-int32_t lSENSOR_Read(int32_t sensorID);
+int32_t lSENSOR_Read(int32_t sensorID);	// general inputs only: SENSOR_1..SENSOR_5
+int32_t lDI_Read(int32_t DI_Id);			// any input: DI_1..DI_10
 void init_input(void);
 
 #endif
