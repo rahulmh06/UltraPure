@@ -144,6 +144,7 @@ enum class type2_timing{
 #define RECIRCULATION_VALVE_ID                  "<2I"
 
 #define RO_PUMP_ID                              "<2N"
+#define RO_PUMP_FULL_SPEED                      1000    // 100.0 %
 #define EDI_CURRENT_ID                          "<2O"
 
 

@@ -17,7 +17,6 @@
 
 //output variable
 #define CFG_T2_OUT_RO_PUMP_VARY     "app_settings.t2_out_ro_pump_vary"
-#define CFG_T2_OUT_RO_PUMP_PERCENT  "app_settings.t2_out_ro_pump_percent"
 #define CFG_T2_OUT_EDI_CURRENT_VARY     "app_settings.t2_out_edi_current_vary"
 #define CFG_T2_OUT_EDI_CURRENT_PERCENT  "app_settings.t2_out_edi_current_percent"
 

@@ -46,8 +46,7 @@ void type2control::load_output_settings()
         try{
             unsigned int valId, value;
             settingsAdapter::read_uint(valId, CFG_T2_OUT_RO_PUMP_VARY);
-            settingsAdapter::read_uint(value, CFG_T2_OUT_RO_PUMP_PERCENT);
-            set_type2_variable_output(type2_VariableOutId::RO_PUMP,valId, value);
+            set_type2_variable_output(type2_VariableOutId::RO_PUMP,valId, RO_PUMP_FULL_SPEED); // on/off only
 
 
             settingsAdapter::read_uint(valId, CFG_T2_OUT_EDI_CURRENT_VARY);
