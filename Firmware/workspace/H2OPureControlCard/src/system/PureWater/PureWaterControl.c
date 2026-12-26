@@ -144,7 +144,7 @@ void vTaskType2Control(void *pvType2Paramaters)
 	while(1){
 
 		// execute only if type 2 is enabled
-		if(!is_type_2_enabled_=='0')
+		if(is_type_2_enabled_ != '0')
 		{
 			//check for wait state
 			if (CFG_IsPollActive()){
