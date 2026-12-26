@@ -30,20 +30,36 @@
 #define LEAK_DECT_1 '1'
 #define LEAK_DECT_2 '2'
 
+// alarms waiting to be sent to pc
+static volatile uint8_t leak_1_pending=0, leak_2_pending=0;
+
+// The handlers run inside the GPIO interrupt, where sendMsgToPC() must not be
+// used. They set the error at once and leave the message to report_pending_leaks().
 void leak_1_handler(unsigned int edge)
 {
 	//set error in global 1
 	set_error(LEAK_1_ERROR);
-	// report error to pc
-	sendMsgToPC((uint8_t*)"AL01", 4, 15);
+	leak_1_pending = 1;
 }
 
 void leak_2_handler(unsigned int edge)
 {
 	//set error in global 2
 	set_error(LEAK_2_ERROR);
-	// report error to pc
-	sendMsgToPC((uint8_t*)"AL02", 4, 15);
+	leak_2_pending = 1;
+}
+
+// send waiting alarms to pc, and try again next time if one could not be sent
+void report_pending_leaks(void)
+{
+	if(leak_1_pending){
+		leak_1_pending = 0;
+		if(sendMsgToPC((uint8_t*)"AL01", 4, 15) != pdPASS) leak_1_pending = 1;
+	}
+	if(leak_2_pending){
+		leak_2_pending = 0;
+		if(sendMsgToPC((uint8_t*)"AL02", 4, 15) != pdPASS) leak_2_pending = 1;
+	}
 }
 
 void enable_leakDetector(int leakId)
@@ -66,12 +82,14 @@ void disable_leakDetector(int leakId)
 	case LEAK_DECT_1:
 		// disable interrupt + remove fp
 		deRegistor_sensor(LEAK_1);
+		leak_1_pending = 0;
 		// clear global error flag
 		clear_error(LEAK_1_ERROR);
  		break;
 	case LEAK_DECT_2:
 		// disable interrupt + remove fp
 		deRegistor_sensor(LEAK_2);
+		leak_2_pending = 0;
 		// clear global error flag
 		clear_error(LEAK_2_ERROR);
  		break;

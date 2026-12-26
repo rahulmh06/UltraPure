@@ -21,6 +21,8 @@
 #include "output.h"
 #include "output_controller.h"
 #include "uart.h"
+#include "leak.h"
+#include "task.h"
 
 
 // LED1 -> Live
@@ -52,6 +54,8 @@ void vUpdateStatusCallback( TimerHandle_t xTimer )
 
 //	(gbl_worning)? lLED_ON(LED3): lLED_OFF(LED3); // warning indicator
 
+	report_pending_leaks(); // leak alarms raised by the interrupt
+
 	if(com_count){
 		com_count--;
 //		if(status)
@@ -73,7 +77,10 @@ int32_t lLED_OFF(int32_t num)
 /***********************************************************************/
 void set_error(enum ERROR_ID err)
 {
+	// changed by tasks and by the leak interrupt; the FROM_ISR macros are safe in both
+	uint32_t mask = taskENTER_CRITICAL_FROM_ISR();
 	gbl_error |= err;
+	taskEXIT_CRITICAL_FROM_ISR(mask);
 }
 
 uint32_t get_error()
@@ -93,7 +100,9 @@ uint32_t get_worning()
 
 void clear_error(enum ERROR_ID err)
 {
+	uint32_t mask = taskENTER_CRITICAL_FROM_ISR();
 	gbl_error &= ~err;
+	taskEXIT_CRITICAL_FROM_ISR(mask);
 }
 
 void clear_worning(enum WORNING_ID worn)

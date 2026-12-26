@@ -287,6 +287,7 @@ uint32_t UARTInit( uint32_t PortNum, uint32_t baudrate, uint32_t ucDataBits, UAR
 		LPC_PINCON->PINSEL0 &= ~0x000000F0;
 		LPC_PINCON->PINSEL0 |= 0x00000050;  /* RxD0 is P0.3 and TxD0 is P0.2 */
 
+		NVIC_SetPriority(UART0_IRQn, configAPP_INTERRUPT_PRIORITY);
 		NVIC_EnableIRQ(UART0_IRQn);
 
 		LPC_UART0->IER = IER_RBR | IER_THRE | IER_RLS;	/* Enable UART0 interrupt */
