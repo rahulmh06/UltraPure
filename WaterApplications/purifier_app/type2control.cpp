@@ -200,12 +200,12 @@ void type2Control::setRecirculation(QString newRecirculation)
 
 void type2Control::systemRecirculation_on()
 {
-    std::string stat="ON";
+    std::string stat; // empty if never saved
     try{
         settingsAdapter::read_string(stat, CFG_T2_RECIRCULATION);
     }catch(...){}
     if(stat!="ON"){
-        settingsAdapter::write_string(stat, CFG_T2_RECIRCULATION);
+        settingsAdapter::write_string("ON", CFG_T2_RECIRCULATION);
     }
 
     setRecirculation("ON");
@@ -215,13 +215,13 @@ void type2Control::systemRecirculation_on()
 
 void type2Control::systemRecirculation_off()
 {
-    std::string stat="OFF";
+    std::string stat; // empty if never saved
     try{
         settingsAdapter::read_string(stat, CFG_T2_RECIRCULATION);
     }catch(...){}
 
     if(stat!="OFF"){
-        settingsAdapter::write_string(stat, CFG_T2_RECIRCULATION);
+        settingsAdapter::write_string("OFF", CFG_T2_RECIRCULATION);
     }
 
     setRecirculation("OFF");

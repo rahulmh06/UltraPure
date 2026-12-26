@@ -411,13 +411,13 @@ void conductivity::setTempComp(const QString &newTemp_comp)
 
 void conductivity::temperature_comp_on()
 {
-    std::string stat="ON";
+    std::string stat; // empty if never saved
     try{
         settingsAdapter::read_string(stat,CFG_SYS_TEMP_COMP);
     }catch(...){}
 
     if(stat!="ON"){
-        settingsAdapter::write_string(stat,CFG_SYS_TEMP_COMP);
+        settingsAdapter::write_string("ON",CFG_SYS_TEMP_COMP);
     }
     setTempComp("ON");
 
@@ -428,13 +428,13 @@ void conductivity::temperature_comp_on()
 
 void conductivity::temperature_comp_off()
 {
-    std::string stat="OFF";
+    std::string stat; // empty if never saved
     try{
         settingsAdapter::read_string(stat,CFG_SYS_TEMP_COMP);
     }catch(...){}
 
     if(stat!="OFF"){
-        settingsAdapter::write_string(stat,CFG_SYS_TEMP_COMP);
+        settingsAdapter::write_string("OFF",CFG_SYS_TEMP_COMP);
     }
 
     setTempComp("OFF");

@@ -7,8 +7,11 @@
 
 type2control::type2control()
 {
+    // read separately: a missing setting must not stop the other from being read
     try{
         settingsAdapter::read_string(temp_comp_,CFG_SYS_TEMP_COMP);
+    }catch(...){}
+    try{
         settingsAdapter::read_bool(sys_t2_enable_, CFG_T2_ENABLE_SYSTEM);
     }catch(...){}
 }
