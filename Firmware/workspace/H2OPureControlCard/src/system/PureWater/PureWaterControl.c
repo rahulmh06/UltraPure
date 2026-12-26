@@ -23,7 +23,6 @@
 #define START_SERV_RUN	 '5'
 //6,7,
 #define WAIT_RESTART_PRODUCTION '8'
-#define EXIT_PRODUCION '9'
 #define NO_ACTION '-'
 
 #define DISABLED '0'
@@ -32,7 +31,8 @@
 uint8_t vrt2StatusBuffer[]={'2', '{', '0', '0', '|', '0', '0', '|', '0', '0', '0', '|'};
 //       2 id, '|', 2 err,    '|' 3 progress time, '|'
 
-uint8_t  eventId_=STOP_PRODUCTION, SM_running_=0, is_type_2_enabled_=DISABLED;
+volatile uint8_t eventId_=STOP_PRODUCTION, is_type_2_enabled_=DISABLED; // shared with command task
+uint8_t SM_running_=0;
 uint8_t  recerculationPumpRunning=0, recerculationValveState=0, is_recirculation_enabled_=DISABLED;
 unsigned int recirculationValveONTime=0, recirculationValveOFFTime=0;
 
@@ -173,6 +173,9 @@ void configure_type2_timing(uint8_t fnId, int value)
 //***********************************************************************
 void pureWater_event(uint8_t eventId)
 {
+	// while disabled accept only stop, so a start can't run later on enable
+	if((is_type_2_enabled_ == DISABLED) && (eventId != STOP_PRODUCTION)) return;
+
 	eventId_ = eventId;
 }
 
@@ -182,6 +185,9 @@ void pureWater_event(uint8_t eventId)
 void pureWater_enable(uint8_t en)
 {
 	is_type_2_enabled_ = en;
+
+	if(en == DISABLED)
+		eventId_ = STOP_PRODUCTION; // stop, so that all outputs are switched off
 }
 //***********************************************************************
 // Recirculation enable/disable
@@ -213,11 +219,6 @@ void vUpdateType_2_StatusCallback()
 		vrt2StatusBuffer[ptr++] ='|';
 
 		sendMsgToPC((uint8_t*)&vrt2StatusBuffer[0], ptr, 15);
-
-		//stop on communication break
-		if(!com_count){
-			pureWater_event(EXIT_PRODUCION);
-		}
 	}
 
 	vUpdateRecerculationStatus();
@@ -324,26 +325,41 @@ void vTaskType2Control(void *pvType2Paramaters)
 {
 	static int32_t status_level =1;
 	unsigned int *execute;
+	uint8_t event;
 
 	eventId_ = STOP_PRODUCTION; // execute stop event once
 
 	while(1){
-		// execute only if type 2 is enabled
-		if(is_type_2_enabled_!=DISABLED)
+		// execute only if type 2 is enabled, or to complete a pending stop
+		if((is_type_2_enabled_!=DISABLED) || (eventId_ == STOP_PRODUCTION))
 		{
+			// take the event and clear it in one step, so that a stop
+			// received while handling this one is not lost
+			taskENTER_CRITICAL();
+			event = eventId_;
+			eventId_ = NO_ACTION;
+			taskEXIT_CRITICAL();
+
 			//-----------------------------------------------------
 			// Stop the running system if tank level is full
-			if(SM_running_){
+			// but never in place of a command from the operator
+			if(SM_running_ && (event == NO_ACTION)){
 				if(!is_production_allowed()){
-					eventId_= WAIT_RESTART_PRODUCTION;
+					event = WAIT_RESTART_PRODUCTION;
 				}
 			}
 			//-----------------------------------------------------
 			// Stop the running system if leak detected
 			if(SM_running_){
 				if((get_error() & LEAK_1_ERROR)||(get_error() & LEAK_2_ERROR)){
-					eventId_ = STOP_PRODUCTION;
+					event = STOP_PRODUCTION;
 				}
+			}
+			//-----------------------------------------------------
+			// Stop the running system on communication break. The settings are
+			// kept, so the operator can start again when the link is back.
+			if(SM_running_ && !com_count){
+				event = STOP_PRODUCTION;
 			}
 			//-----------------------------------------------------
 			// generate status check signal for SM update
@@ -353,7 +369,7 @@ void vTaskType2Control(void *pvType2Paramaters)
 			//-----------------------------------------------------
 
 			// check external events---------------------
-			switch(eventId_){
+			switch(event){
 
 			case STOP_PRODUCTION: // external stop - leak error
 				execute = SM_XAlloc(sizeof(unsigned int));
@@ -407,19 +423,10 @@ void vTaskType2Control(void *pvType2Paramaters)
 				SM_Event(PureWaterSM, CFG_Start, execute);
 				break;
 
-			case EXIT_PRODUCION: // exit in case of error
-				execute = SM_XAlloc(sizeof(unsigned int));
-				*execute = STOP;
-				SM_running_ = 0;
-				SM_Event(PureWaterSM, CFG_Cancel, execute);
-				is_type_2_enabled_='0';
-				init_PureWaterSM();
-				break;
 			default:
 				break;
 
 			}
-			eventId_ = NO_ACTION;
 		}
 
 		//refresh rate control--------------------------

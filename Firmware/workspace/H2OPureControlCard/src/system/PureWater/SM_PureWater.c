@@ -458,7 +458,10 @@ STATE_DEFINE(CheckFeedWater, NoEventData)
 {
 	stat_t2.current_state=ST_CHECK_FEED_WATER;
 
-	stat_t2.progressTime -= TYPE_2_REFRESH_DELAY;
+	if(stat_t2.progressTime >= TYPE_2_REFRESH_DELAY)
+		stat_t2.progressTime -= TYPE_2_REFRESH_DELAY;
+	else
+		stat_t2.progressTime = 0; // pressure build time may be 0
 
 	if (!(stat_t2.error & T2_GOOD_FEEDWATER)){
 		//		if (stat_t2.progressTime==0){
