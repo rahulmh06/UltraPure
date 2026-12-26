@@ -35,12 +35,10 @@ unsigned short int uiLevel_cal[MAX_LVL_PARA]={2425, 13878, 80, 90, 10, 50, PRESS
 
 unsigned short int current_lvl_count;
 
-uint8_t vrLvlResultBuffer[]={'P', 'L', '0', '1', '|', '5', '5', '0','|', '5', '0', '0', '0','|'};
-// 2 digit id, '|', 3 digit %lvl*10, '|', 4 digit lit lvl *10, '|'
+	uint8_t vrLvlResultBuffer[]={'P', 'L', '0', '0', '|', '0', '0', '0', '0', '|', '0', '0', '0', '0', '0', '|'};
+// 2 digit id, '|', 4 digit %lvl*10, '|', 5 digit of raw count | // 16 digits
 
 uint8_t enable_level=FALSE, allow_production=FALSE, allow_distribution=FALSE; // control variables
-
-
 
 void update_level_to_pc(unsigned int sampID);
 /******************************************************************************/
@@ -126,6 +124,7 @@ void vSwitchLevelCallback( TimerHandle_t xTimer )
 	static int32_t status_level =1;
 
 	if(enable_level == FALSE){return;}
+	if(!com_count){lLED_OFF(LED5);return;}
 
 	status_level ^= 0x01;
 	(status_level)? lLED_ON(LED5): lLED_OFF(LED5);
@@ -134,8 +133,6 @@ void vSwitchLevelCallback( TimerHandle_t xTimer )
 	current_lvl_count = read_pressure();
 
 	//2. convert to level in percent
-	//uiLevel_pv_= (uiLevel_cal[LVL_FULL] - uiLevel_cal[LVL_EMPTY])*0.01*current_lvl_count;
-	//uiLevel_pv_= (uiLevel_cal[LVL_FULL] - uiLevel_cal[LVL_EMPTY])*0.1*(current_lvl_count-uiLevel_cal[LVL_EMPTY]); // %*10
 	uiLevel_pv_=((current_lvl_count-uiLevel_cal[LVL_EMPTY]) *1000.0)/(uiLevel_cal[LVL_FULL] - uiLevel_cal[LVL_EMPTY]);
 
 	//3. update production status
@@ -155,13 +152,17 @@ void update_level_to_pc(unsigned int sampID)
 {
 	int ptr =5;
 
-	if(uiLevel_pv_> 999) uiLevel_pv_ = 999;
-	ptr += intToStr((int)(uiLevel_pv_),(char*)&vrLvlResultBuffer[ptr], 0);
-	vrLvlResultBuffer[ptr++] ='|';
-	ptr += intToStr((int)(uiLevel_cal[TANK_FULL_LTRS]),(char*)&vrLvlResultBuffer[ptr], 0);
+	//% level
+	if(uiLevel_pv_> 9999) uiLevel_pv_ = 9999;
+	ptr += intToStr((int)(uiLevel_pv_),(char*)&vrLvlResultBuffer[ptr], 4);
 	vrLvlResultBuffer[ptr++] ='|';
 
-	sendMsgToPC((uint8_t*)&vrLvlResultBuffer[0], ptr, 15);
+	// Raw-count
+	if(current_lvl_count> 99999) current_lvl_count = 99999;
+	ptr += intToStr((int)(current_lvl_count),(char*)&vrLvlResultBuffer[ptr], 5);
+	vrLvlResultBuffer[ptr++] ='|';
+
+	sendMsgToPC((uint8_t*)&vrLvlResultBuffer[0], ptr, 16);
 }
 
 /******************************************************************************/

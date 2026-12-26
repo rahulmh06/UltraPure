@@ -27,6 +27,17 @@
 
 #define MAX_CELL 6
 
+#define TEMP_1 6
+#define TEMP_2 7
+#define TEMP_3 8
+#define TEMP_4 9
+#define TEMP_5 10
+#define TEMP_6 11
+
+#define MAX_TEMP 6
+
+
+
 
 void set_channel(unsigned int channel_Id);
 

@@ -7,8 +7,11 @@
 
 type2control::type2control()
 {
+    // read separately: a missing setting must not stop the other from being read
     try{
         settingsAdapter::read_string(temp_comp_,CFG_SYS_TEMP_COMP);
+    }catch(...){}
+    try{
         settingsAdapter::read_bool(sys_t2_enable_, CFG_T2_ENABLE_SYSTEM);
     }catch(...){}
 }
@@ -46,8 +49,7 @@ void type2control::load_output_settings()
         try{
             unsigned int valId, value;
             settingsAdapter::read_uint(valId, CFG_T2_OUT_RO_PUMP_VARY);
-            settingsAdapter::read_uint(value, CFG_T2_OUT_RO_PUMP_PERCENT);
-            set_type2_variable_output(type2_VariableOutId::RO_PUMP,valId, value);
+            set_type2_variable_output(type2_VariableOutId::RO_PUMP,valId, RO_PUMP_FULL_SPEED); // on/off only
 
 
             settingsAdapter::read_uint(valId, CFG_T2_OUT_EDI_CURRENT_VARY);
@@ -234,6 +236,7 @@ void type2control::set_type2_system()
 
 void type2control::enable_recirculation(std::string stat)
 {
+    recirculation_ = stat;
     if(stat=="ON"){
         CSDIO::instance_.io_device_ << ENABLE_T2_RECIRCULATION;
     }else{
@@ -381,4 +384,5 @@ void type2control::load_type_2_config()
 
     load_conductivity_settings();
     set_temperature_comp(temp_comp_);
+    if(!recirculation_.empty()){enable_recirculation(recirculation_);}
 }

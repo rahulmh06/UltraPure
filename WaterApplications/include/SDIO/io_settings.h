@@ -6,8 +6,6 @@
 
 #define CFG_IO_LOG_COMMUNICATION        "app_settings.app_io.log_io_communication"
 #define CFG_IO_LOG_HEARTBEAT            "app_settings.app_io.log_io_heart_beat"
-#define CFG_IO_HEARTBEAT                "app_settings.app_io.io_heartbeat"
-#define CFG_IO_REPLY_HEARTBEAT          "app_settings.app_io.io_reply_heartbeat"
 
 
 //#define REJECTION_TYPE_1 "Reject At Once"

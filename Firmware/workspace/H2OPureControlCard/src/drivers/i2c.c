@@ -101,6 +101,7 @@ void i2c1_init(uint32_t i2c_freq, uint8_t int_pri) {
 	i2c1_regs->I2SCLH = fdiv - (fdiv >> 1); // compensate for odd dividers
 
 	// install interrupt handler
+	NVIC_SetPriority(i2c1_irqn, configAPP_INTERRUPT_PRIORITY);
 	NVIC_EnableIRQ(i2c1_irqn);
 
 	// set the priority of the interrupt
@@ -157,6 +158,7 @@ void i2c2_init(uint32_t i2c_freq, uint8_t int_pri) {
 	i2c2_regs->I2SCLH = fdiv - (fdiv >> 1); // compensate for odd dividers
 
 	// install interrupt handler
+	NVIC_SetPriority(i2c2_irqn, configAPP_INTERRUPT_PRIORITY);
 	NVIC_EnableIRQ(i2c2_irqn);
 
 	// set the priority of the interrupt

@@ -29,6 +29,10 @@
 enum inputEdge{FALLING_EDGE=0, RISING_EDGE, FALLING_RISING_EDGE, CHK_INPUT};
 enum {DI_1=0, DI_2, DI_3, DI_4, DI_5, DI_6, DI_7, DI_8, DI_9, DI_10, MAXINPUTS};
 
+//#define LEAK_1 DI_1 // fixed location
+//#define LEAK_2 DI_2 // fixed location
+
+#define SENSOR_MAX_INTERNAL 5
 
 #define SENSOR_MAX 5
 #define SENSOR_1 0
@@ -56,6 +60,8 @@ portBASE_TYPE deRegistor_sensor(int32_t sensorID);
 
 //int32_t sync_registers_to_sensors(void);
 int32_t lSENSOR_Read(int32_t sensorID);
+int32_t lSENSOR_Read_internal(int32_t sensorID);
+
 void init_input(void);
 
 #endif

@@ -23,14 +23,14 @@
 #include "freeRTOS.h"
 #include "timers.h"
 
-#define FLOW_UPDATE_RATE	250
+#define FLOW_UPDATE_RATE	1000 //500
 #define flow_check_DONE_TIMER_PERIOD_MS     	pdMS_TO_TICKS( FLOW_UPDATE_RATE)
 
 enum FLOW_ID{FLOW_MTR1=0, FLOW_MTR2, MAX_FLOW_COUNT};
 enum FLOW_CONTROL{FLOW_STOP=0, FLOW_START, FLOW_INPROGRESS, CALIB_START, CALIB_INPROGRESS};
 
 enum FLOW_ERR{NO_FLOW_ERROR=0, UNDER_FLOW, OVER_FLOW};
-enum FLUF_CONSUMTION_INFO{FLUID_CONSUMED=0, FLUID_CURRENT_CONSUMTION, FLOW_RATE_CURRENT, FLOW_ERR_STATUS, CUSUMTION_INFO_MAX}; 
+enum FLUF_CONSUMTION_INFO{FLUID_CONSUMED=0, FLUID_CURRENT_CONSUMTION, FLUID_TOTAL_CONSUMTION, FLOW_RATE_CURRENT, FLOW_ERR_STATUS, CUSUMTION_INFO_MAX};
 enum FLOW_PULSE_INFO{PULSES_PER_LITER, MIN_PULSES_UNDERFLOW, MAX_PULSES_OVERFLOW, ALARM_FLUID_CONSUMTION, ALARM_TIMEOUT, FLOW_MTR_ENABLE, FLOW_PULSE_INFO_MAX};
 
 ////flow pv
@@ -66,5 +66,10 @@ void stop_Dispence(int flowId);
 
 void report_total_consumtion(int flowId);
 void configure_dispence_valve(int valveId, int flowId);
+
+uint32_t get_flow_rate_status(uint32_t mtrId);
+
+void calibrate_underflowMeterPulses(uint32_t mtrId, uint32_t pulses);
+void calibrate_overflowflowMeterPulses(uint32_t mtrId, uint32_t pulses);
 
 #endif

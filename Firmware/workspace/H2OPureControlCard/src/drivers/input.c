@@ -73,26 +73,26 @@ int32_t lDI_disable(int DI_Id)
 {
 	if(DI_Id >= SENSOR_MAX){return 0;}
 
-//	switch(DI_Id){
-//	case SENSOR_1:
-//		registor_sensor(DI_6, CHK_INPUT, NULL);
-//		break;
-//	case SENSOR_2:
-//		registor_sensor(DI_7, CHK_INPUT, NULL);
-//		break;
-//	case SENSOR_3:
-//		registor_sensor(DI_8, CHK_INPUT, NULL);
-//		break;
-//	case SENSOR_4:
-////		registor_sensor(DI_9, CHK_INPUT, NULL);
-//		break;
-//	case SENSOR_5:
-////		registor_sensor(DI_10, CHK_INPUT, NULL);
-//		break;
-//	default:
-//		break;
-//	}
-//	return 0;
+	//	switch(DI_Id){
+	//	case SENSOR_1:
+	//		registor_sensor(DI_6, CHK_INPUT, NULL);
+	//		break;
+	//	case SENSOR_2:
+	//		registor_sensor(DI_7, CHK_INPUT, NULL);
+	//		break;
+	//	case SENSOR_3:
+	//		registor_sensor(DI_8, CHK_INPUT, NULL);
+	//		break;
+	//	case SENSOR_4:
+	////		registor_sensor(DI_9, CHK_INPUT, NULL);
+	//		break;
+	//	case SENSOR_5:
+	////		registor_sensor(DI_10, CHK_INPUT, NULL);
+	//		break;
+	//	default:
+	//		break;
+	//	}
+		return 0;
 }
 //portBASE_TYPE registor_sensor_input(int32_t sensorID)
 //{
@@ -139,6 +139,7 @@ portBASE_TYPE registor_sensor(int32_t sensorID, int32_t edge, f_ptr_t fp)
 	}
 
 	//enable interrupt
+	NVIC_SetPriority(EINT3_IRQn, configAPP_INTERRUPT_PRIORITY);
 	NVIC_EnableIRQ(EINT3_IRQn);
 
 	return pdPASS;
@@ -162,11 +163,25 @@ portBASE_TYPE deRegistor_sensor(int32_t sensorID)
 	return pdPASS;
 }
 
+
+// 1st five inputs
+int32_t lSENSOR_Read_internal(int32_t sensorID)
+{
+	int32_t	status=0 ;
+
+	if(sensorID >= SENSOR_MAX_INTERNAL){return 0;}
+
+	status = GPIO_PinRead(SENSOR_PORT[sensorID], SENSOR_PIN[sensorID]);
+
+	return status;
+}
+
+// next five inputs
 int32_t lSENSOR_Read(int32_t sensorID)
 {
 	int32_t	status=0 ;
 
-		if(sensorID >= SENSOR_MAX){return 0;}
+	if(sensorID >= SENSOR_MAX){return 0;}
 
 	switch(sensorID){
 	case SENSOR_1:

@@ -53,7 +53,11 @@ enum WORNING_ID{ NO_WORNING=0x0,
 	DUMMY_WORNING=0xFFFF
 };
 
-#define statusIndicatorERROR_TIMER_PERIOD_MS     pdMS_TO_TICKS(750)
+#define COM_TOUT 3
+extern volatile uint8_t com_count;
+
+
+#define statusIndicatorERROR_TIMER_PERIOD_MS     pdMS_TO_TICKS(1000)
 
 void vUpdateStatusCallback( TimerHandle_t xTimer );
 

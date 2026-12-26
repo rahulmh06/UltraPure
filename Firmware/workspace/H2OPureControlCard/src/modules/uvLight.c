@@ -36,7 +36,7 @@ void vMonitorUVFeedbackCallback( TimerHandle_t xTimer)
 	// 4. continuous error for retry count raise error
 	if((UV_FB_STAT[UV_1] == UVFBENABLED) && (UV_STAT[UV_1] == UVON) && !(errorflg & UV1_FB_ERROR)) {
 		// check feedback pin
-		if(lSENSOR_Read(DI_3) == 0){
+		if(lSENSOR_Read_internal(DI_3) == 0){
 			if(++UVFB_ERR_COUNT[UV_1]>=UVFB_1_RETRY_COUNT){
 				lDO_OFF(DO_15);
 				set_error(UV1_FB_ERROR);
@@ -49,7 +49,7 @@ void vMonitorUVFeedbackCallback( TimerHandle_t xTimer)
 
 	if((UV_FB_STAT[UV_2] == UVFBENABLED) && (UV_STAT[UV_2] == UVON) && !(errorflg & UV2_FB_ERROR)) {
 		// check feedback pin
-		if(lSENSOR_Read(DI_4) == 0){
+		if(lSENSOR_Read_internal(DI_4) == 0){
 			if(++UVFB_ERR_COUNT[UV_2]>=UVFB_2_RETRY_COUNT){
 				lDO_OFF(DO_17);
 				set_error(UV2_FB_ERROR);
@@ -62,7 +62,7 @@ void vMonitorUVFeedbackCallback( TimerHandle_t xTimer)
 
 	if((UV_FB_STAT[UV_3] == UVFBENABLED) && (UV_STAT[UV_3] == UVON) && !(errorflg & UV3_FB_ERROR)) {
 		// check feedback pin
-		if(lSENSOR_Read(DI_5) == 0){
+		if(lSENSOR_Read_internal(DI_5) == 0){
 			if(++UVFB_ERR_COUNT[UV_3]>=UVFB_3_RETRY_COUNT){
 				lDO_OFF(DO_18);
 				set_error(UV3_FB_ERROR);

@@ -71,6 +71,7 @@ void SSP_Init (void) {
 		LPC_SSP0->DMACR = 0;											//dissable DMA
 	  dummy=LPC_SSP0->DR;
 		
+		NVIC_SetPriority(SSP0_IRQn, configAPP_INTERRUPT_PRIORITY);
 		NVIC_EnableIRQ(SSP0_IRQn); /* Enable the SSP Interrupt */
 		
 		/* Set SSPINMS registers to enable interrupts */

@@ -47,6 +47,7 @@ int32_t lDO_OFF(int32_t num);
 int32_t lDO_enable(unsigned int id);
 int32_t lDO_disable(unsigned int id);
 
+
 //#define COIL_OUTPUT_START_RELAY 116
 //#define COIL_OUTPUT_NREGS_RELAY 32
 #define NO_OF_RELAY_BUF 4 // (32/8)
@@ -55,10 +56,15 @@ int32_t lDO_disable(unsigned int id);
 //
 //
 #define MAX_VERIABLE_SPEED_CHANNELS 4
-//#define VARIABLE_SPEED_OUT_1 0
-//#define VARIABLE_SPEED_OUT_2 1
-//#define VARIABLE_SPEED_OUT_3 2
-//#define VARIABLE_SPEED_OUT_4 3
+#define VARIABLE_SPEED_OUT_1 0
+#define VARIABLE_SPEED_OUT_2 1
+#define VARIABLE_SPEED_OUT_3 2
+#define VARIABLE_SPEED_OUT_4 3
+
+int32_t lSET_VEROABLE_OUT_SPEED(int32_t num, uint32_t speed);
+int32_t lAO_enable(unsigned int id);
+int32_t lAO_disable(unsigned int id);
+
 //
 ////level set points
 //#define REG_HOLD_START_VERIABLE_SPEED_OUTPUT 500

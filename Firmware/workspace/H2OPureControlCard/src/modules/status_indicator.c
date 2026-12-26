@@ -21,6 +21,9 @@
 #include "output.h"
 #include "output_controller.h"
 #include "uart.h"
+#include "leak.h"
+#include "watchdog.h"
+#include "task.h"
 
 
 // LED1 -> Live
@@ -28,11 +31,11 @@
 // LED3 -> warning
 // LED4 -> conductivity switching rate.
 // LED5 -> level update rate
-// LED6 ->
+// LED6 -> type 2
 
 
 const uint8_t vrLiveBuffer[]={'L','I','V','E'};
-
+volatile uint8_t com_count=0; //COM_TOUT
 //***************************************************************************/
 volatile uint32_t gbl_error=NO_ERROR, gbl_worning=NO_WORNING;
 //***************************************************************************/
@@ -48,11 +51,19 @@ void vUpdateStatusCallback( TimerHandle_t xTimer )
 	status ^= 0x01;
 	(status)? lLED_ON(LED1): lLED_OFF(LED1); // live indicator
 
-	(gbl_error)? lLED_ON(LED2): lLED_OFF(LED2); // error indicator
+//	(gbl_error)? lLED_ON(LED2): lLED_OFF(LED2); // error indicator
 
-	(gbl_worning)? lLED_ON(LED3): lLED_OFF(LED3); // warning indicator
+//	(gbl_worning)? lLED_ON(LED3): lLED_OFF(LED3); // warning indicator
 
-	if(status)sendMsgToPC((uint8_t*)&vrLiveBuffer[0], 4, 15);
+	watchdog_update();
+
+	report_pending_leaks(); // leak alarms raised by the interrupt
+
+	if(com_count){
+		com_count--;
+//		if(status)
+			sendMsgToPC((uint8_t*)&vrLiveBuffer[0], 4, 15);
+	}
 }
 //***************************************************************************/
 
@@ -69,7 +80,10 @@ int32_t lLED_OFF(int32_t num)
 /***********************************************************************/
 void set_error(enum ERROR_ID err)
 {
+	// changed by tasks and by the leak interrupt; the FROM_ISR macros are safe in both
+	uint32_t mask = taskENTER_CRITICAL_FROM_ISR();
 	gbl_error |= err;
+	taskEXIT_CRITICAL_FROM_ISR(mask);
 }
 
 uint32_t get_error()
@@ -89,7 +103,9 @@ uint32_t get_worning()
 
 void clear_error(enum ERROR_ID err)
 {
+	uint32_t mask = taskENTER_CRITICAL_FROM_ISR();
 	gbl_error &= ~err;
+	taskEXIT_CRITICAL_FROM_ISR(mask);
 }
 
 void clear_worning(enum WORNING_ID worn)

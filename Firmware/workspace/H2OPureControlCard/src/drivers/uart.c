@@ -25,6 +25,8 @@
 ///**Queue for UART serial receive transmit buffer*/
 xQueueHandle xQueueUARTRxBuffer = NULL;
 xQueueHandle xQueueUARTTxBuffer = NULL;
+//xQueueHandle xQueueUARTTxBuffer2 = NULL;
+
 
 ///** semaphore for UART transmit/receive */
 //xSemaphoreHandle xSemaphoreTxForUART = NULL;
@@ -47,7 +49,7 @@ volatile uint8_t UART0TxEmpty = 1;
 void UART0_IRQHandler (void)
 {
 	uint8_t IIRValue, LSRValue;
-	uint8_t uiDummy ;
+	uint8_t uiDummy ,uiTx;
 	portBASE_TYPE xHigherPriorityTaskWoken = pdFALSE;
 
 	IIRValue = LPC_UART0->IIR;
@@ -98,19 +100,21 @@ void UART0_IRQHandler (void)
 	else if ( IIRValue == IIR_THRE )	/* THRE, transmit holding register empty */
 	{
 		/* THRE interrupt */
-		LSRValue = LPC_UART0->LSR;		/* Check status in the LSR to see if
-										valid data in U0THR or not */
-		if ( LSRValue & LSR_THRE )
+		LSRValue = LPC_UART0->LSR;
+
+		if ( LSRValue & LSR_THRE ) /* Check status in the LSR to see if valid data in U0THR or not */
 		{
-			if(xQueueReceiveFromISR(xQueueUARTTxBuffer, &uiDummy, 0) == pdTRUE){
-				LPC_UART0->THR = uiDummy;
-			}else{
-				UART0TxEmpty = 1;
+			if(UART0TxEmpty==0){
+				if(xQueueReceiveFromISR(xQueueUARTTxBuffer, &uiTx, NULL) == pdTRUE){
+					LPC_UART0->THR = uiTx;
+				}else{
+					UART0TxEmpty = 1;
+				}
 			}
 		}
 		else
 		{
-			UART0TxEmpty = 0;
+			UART0TxEmpty = 1;
 		}
 	}
 }
@@ -120,29 +124,42 @@ void UART0_IRQHandler (void)
 uint32_t sendMsgToPC(uint8_t* TxBfr, uint32_t pktSize, uint32_t waitTime)
 {
 	uint32_t	count, chkSm;
-	uint8_t ucTxbyte, chksum_lo, chksum_hi;
+	uint8_t ucTxbyte, chksum_lo, chksum_hi, availSize;
 
 	count=0;
 	chkSm=0;
 
-	xSemaphoreTake(xMutexTxUART,100); // to fill multiple messages in sequence
-
-	if(uxQueueSpacesAvailable(xQueueUARTTxBuffer) < (pktSize+4)){
-		xSemaphoreGive(xMutexTxUART);
+	if(xSemaphoreTake(xMutexTxUART,waitTime) != pdTRUE){ // to fill multiple messages in sequence
 		return pdFAIL;
 	}
 
+	availSize = uxQueueSpacesAvailable(xQueueUARTTxBuffer);
+	if(availSize < TX_BUFSIZE/4 ){ //(pktSize+6)
+
+		//start transmission if not in progress
+		if(UART0TxEmpty==1){
+			if(xQueueReceive(xQueueUARTTxBuffer, &ucTxbyte, 0) == pdTRUE){
+				UART0TxEmpty=0;
+				LPC_UART0->THR = ucTxbyte;
+			}
+		}
+
+		//vTaskDelay(pktSize+6+5/portTICK_PERIOD_MS);
+		vTaskDelay((TX_BUFSIZE/2)/portTICK_PERIOD_MS);
+	}
+	if(availSize==TX_BUFSIZE){xQueueReset(xQueueUARTTxBuffer);}
+
 	//stx
 	ucTxbyte = '<';
-	if(xQueueSendToBack(xQueueUARTTxBuffer, &ucTxbyte, waitTime) != pdPASS){
+	if(xQueueSendToBack(xQueueUARTTxBuffer, &ucTxbyte, 0) != pdPASS){
 		xSemaphoreGive(xMutexTxUART);
 		return pdFAIL;
 	}
 	chkSm +='<';
 
 	// fill buffer
-	for(count=0;count<pktSize;++count){
-		if(xQueueSendToBack(xQueueUARTTxBuffer,&TxBfr[count],waitTime) != pdPASS){
+	for(count=0;count<pktSize;count++){
+		if(xQueueSendToBack(xQueueUARTTxBuffer,&TxBfr[count],0) != pdPASS){
 			xSemaphoreGive(xMutexTxUART);
 			return pdFAIL;
 		}
@@ -151,7 +168,7 @@ uint32_t sendMsgToPC(uint8_t* TxBfr, uint32_t pktSize, uint32_t waitTime)
 
 	//etx
 	ucTxbyte = '>';
-	if(xQueueSendToBack(xQueueUARTTxBuffer, &ucTxbyte, waitTime) != pdPASS){
+	if(xQueueSendToBack(xQueueUARTTxBuffer, &ucTxbyte, 0) != pdPASS){
 		xSemaphoreGive(xMutexTxUART);
 		return pdFAIL;
 	}
@@ -161,35 +178,32 @@ uint32_t sendMsgToPC(uint8_t* TxBfr, uint32_t pktSize, uint32_t waitTime)
 	chksum_lo = chkSm & 0x0F;
 
 	chksum_hi += (chksum_hi > 9) ?  '7' : '0';
-	if(xQueueSendToBack(xQueueUARTTxBuffer, &chksum_hi, waitTime) != pdPASS){
+	if(xQueueSendToBack(xQueueUARTTxBuffer, &chksum_hi, 0) != pdPASS){
 		xSemaphoreGive(xMutexTxUART);
 		return pdFAIL;
 	}
 
 	chksum_lo += (chksum_lo > 9) ?  '7' : '0';
-	if(xQueueSendToBack(xQueueUARTTxBuffer, &chksum_lo, waitTime) != pdPASS){
+	if(xQueueSendToBack(xQueueUARTTxBuffer, &chksum_lo, 0) != pdPASS){
 		xSemaphoreGive(xMutexTxUART);
 		return pdFAIL;
 	}
 
 	ucTxbyte = MSG_END;
-	if(xQueueSendToBack(xQueueUARTTxBuffer, &ucTxbyte, waitTime) != pdPASS){
+	if(xQueueSendToBack(xQueueUARTTxBuffer, &ucTxbyte, 0) != pdPASS){
 		xSemaphoreGive(xMutexTxUART);
 		return pdFAIL;
 	}
 
-	xSemaphoreGive(xMutexTxUART);
-
 	//start transmission if not in progress
-	if(UART0TxEmpty){
+	if(UART0TxEmpty==1){
 		if(xQueueReceive(xQueueUARTTxBuffer, &ucTxbyte, 0) == pdTRUE){
+			UART0TxEmpty=0;
 			LPC_UART0->THR = ucTxbyte;
-			UART0TxEmpty=0; /* not empty in the THR until it shifts out */
-		}else{
-			return pdFAIL;
 		}
 	}
 
+	xSemaphoreGive(xMutexTxUART);
 	return pdPASS;
 }
 
@@ -273,6 +287,7 @@ uint32_t UARTInit( uint32_t PortNum, uint32_t baudrate, uint32_t ucDataBits, UAR
 		LPC_PINCON->PINSEL0 &= ~0x000000F0;
 		LPC_PINCON->PINSEL0 |= 0x00000050;  /* RxD0 is P0.3 and TxD0 is P0.2 */
 
+		NVIC_SetPriority(UART0_IRQn, configAPP_INTERRUPT_PRIORITY);
 		NVIC_EnableIRQ(UART0_IRQn);
 
 		LPC_UART0->IER = IER_RBR | IER_THRE | IER_RLS;	/* Enable UART0 interrupt */

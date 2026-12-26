@@ -81,34 +81,25 @@ uint32_t tim_RIT_disable(void)
 ******************************************************************************/
 
 /*****************************************************************************
-**                  Timer2 / PWM1 as counter for flow.
+**                  Timer2 / Timer0 as counter for flow.
 ******************************************************************************/
-void tim_PWM1_init(void)
+void tim_TIM0_init(void)
 {
-	LPC_SC->PCONP |= (1<<6); //Power up
-
-	LPC_PWM1->CTCR = 0;
-	LPC_PWM1->CTCR |= (1 << 0) ; // COUNT_ON_RISING
-	// PCAP1.0
-
-	LPC_PWM1->PR=0;   /* Prescalar for 0.00000004 */
-
-	//LPC_PINCON->PINSEL4 &= ~(1 << 13);
-	LPC_PINCON->PINSEL4 |=  (1 << 12); // Make P2.6 as PCAP1.0
-
-	LPC_PWM1->TC=0;
-
-	LPC_PWM1->TCR = 0x00; // timer disable
-
+	LPC_SC->PCONP |= (1<<1); //Power up Timer0
+	LPC_TIM0->CTCR |= (1<< 0); // COUNT_ON_RISING
+	LPC_TIM0->CTCR |= (1 << 2); // CAP0.1 is the input pin for which the input signal needs to be connected. (3:2  ==> 00 > pin 1.27 , 01 > pin1.27)
+	LPC_PINCON->PINSEL3 |= ((1 << 22)| (1 << 23)); // Make P1.27 as CAP0.1
+	LPC_TIM0->TC=0;
+	LPC_TIM0->TCR = 0x00; // timer disable
 }
 
-void tim_PWM1_start(void)
+void tim_TIM0_start(void)
 {
-	LPC_PWM1->TCR = 0x01; // timer start
+	LPC_TIM0->TCR = 0x01; // timer start
 }
-void tim_PWM1_stop(void)
+void tim_TIM0_stop(void)
 {
-	LPC_PWM1->TCR = 0x00;  // timer stop
+	LPC_TIM0->TCR = 0x00;  // timer stop
 }
 //----------------------------------------------------------------
 void tim_TIM2_init(void)
@@ -141,6 +132,7 @@ void tim_TIM1_init(void)
 	LPC_TIM1->CCR |=(1<<3); 	// capture on rising edge.
 	LPC_TIM1->CCR |=(1<<5); // enable interrupt.
 	
+	NVIC_SetPriority(TIMER1_IRQn, configAPP_INTERRUPT_PRIORITY);
 	NVIC_EnableIRQ(TIMER1_IRQn);           /* Enable Timer1 Interrupt */  
 	LPC_TIM1->TCR = (1<<0);      /* Start timer by setting the Counter Enable*/
 }	

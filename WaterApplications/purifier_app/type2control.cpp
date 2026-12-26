@@ -41,9 +41,9 @@ void type2Control::init()
     state_map_["02"] =     "FWTR" ; //"ST_FAILED";
 
     state_map_["03"] =     "RINS" ; //"ST_START_PUREWATER";
-    state_map_["04"] =     "PRMT" ; //"ST_WAIT_FOR_START_PUREWATER";
+    state_map_["04"] =     "DVRN" ; //"ST_WAIT_FOR_START_PUREWATER";
 
-    state_map_["05"] =     "DVRN";//"ST_BUILD_PRESSURE";
+    state_map_["05"] =     "PRMT";//"ST_BUILD_PRESSURE";
     state_map_["06"] =     "PROD";//"ST_RINSING";
 
     state_map_["99"] =     "ST_MAX_STATES";
@@ -115,6 +115,15 @@ void type2Control::recirculation_stop()
 
 void type2Control::io_event_handler(IOSysControl::IO_EVENT event, std::string info)
 {
+    if(event == IOSysControl::IO_EVENT::EVENT_LINK_LOST){
+        setT2Status("NO LINK");
+        return;
+    }
+    if(event == IOSysControl::IO_EVENT::EVENT_LINK_RESTORED){
+        setT2Status(QString::fromStdString(state_map_["00"])); // until the card reports
+        return;
+    }
+
     //<2{02|00|007|>
     if((event == IOSysControl::IO_EVENT::TYPE2_STATE_STATUS)&&(info.size()==14)){
         // qDebug() << "t2_state: " << state_map_[info.substr(3,2)].c_str() << "t2 time: " << info.substr(9,3).c_str();
@@ -191,12 +200,12 @@ void type2Control::setRecirculation(QString newRecirculation)
 
 void type2Control::systemRecirculation_on()
 {
-    std::string stat="ON";
+    std::string stat; // empty if never saved
     try{
         settingsAdapter::read_string(stat, CFG_T2_RECIRCULATION);
     }catch(...){}
     if(stat!="ON"){
-        settingsAdapter::write_string(stat, CFG_T2_RECIRCULATION);
+        settingsAdapter::write_string("ON", CFG_T2_RECIRCULATION);
     }
 
     setRecirculation("ON");
@@ -206,13 +215,13 @@ void type2Control::systemRecirculation_on()
 
 void type2Control::systemRecirculation_off()
 {
-    std::string stat="OFF";
+    std::string stat; // empty if never saved
     try{
         settingsAdapter::read_string(stat, CFG_T2_RECIRCULATION);
     }catch(...){}
 
     if(stat!="OFF"){
-        settingsAdapter::write_string(stat, CFG_T2_RECIRCULATION);
+        settingsAdapter::write_string("OFF", CFG_T2_RECIRCULATION);
     }
 
     setRecirculation("OFF");

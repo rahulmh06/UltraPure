@@ -56,8 +56,8 @@ int32_t set_DG409(int32_t num, int32_t status);
 // DG409 ----------------------
 
 // L7987L---------------------
-int32_t	Out_L7978L_Initialise(void);
-int32_t set_L7978L(int32_t num, int32_t status);
+int32_t	Out_L7987L_Initialise(void);
+int32_t set_L7987L(int32_t num, int32_t status);
 // L7987L---------------------
 
 #endif  // __OUTPUT_H__

@@ -265,7 +265,7 @@ void level::io_event_handler(IOSysControl::IO_EVENT event, std::string info)
             qDebug() << "level%: " << info.substr(6,4).c_str() << "level Raw: " << info.substr(11,5).c_str();
             float percent = std::stof(info.substr(6,4))/10.0;
             setLevelPercent(QString::number(percent)+"%");
-            setLevelRaw(QString::fromStdString(info.substr(16,5)));
+            setLevelRaw(QString::number(std::stoi(info.substr(11,5))));
             // float volume = std::stof(info.substr(11,4)+"Ltrs")/10.0;
             // setLevelVolume(QString::number(volume));
         }catch(...){}

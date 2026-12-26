@@ -280,13 +280,6 @@ void configDigitalOutput::load_type_2_variable_output()
             ui->comboBox_ropumpid->setCurrentIndex(MAX_DO);
         }
 
-        settingsAdapter::read_uint(val, CFG_T2_OUT_RO_PUMP_PERCENT);
-        if(val<=1000){
-            ui->spinBox_roPercentOn->setValue(val);
-        }else{
-            ui->spinBox_roPercentOn->setValue(0);
-        }
-
         settingsAdapter::read_uint(val, CFG_T2_OUT_EDI_CURRENT_VARY);
         if(val<MAX_AO){
             ui->comboBox_ediCurrent->setCurrentIndex(val);
@@ -319,7 +312,6 @@ void configDigitalOutput::save_type_2_output()
 void configDigitalOutput::save_type_2_variable_output()
 {
     settingsAdapter::write_uint(ui->comboBox_ropumpid->currentIndex(), CFG_T2_OUT_RO_PUMP_VARY);
-    settingsAdapter::write_uint(ui->spinBox_roPercentOn->value(), CFG_T2_OUT_RO_PUMP_PERCENT);
 
     settingsAdapter::write_uint(ui->comboBox_ediCurrent->currentIndex(), CFG_T2_OUT_EDI_CURRENT_VARY);
     settingsAdapter::write_uint(ui->spinBox_EDIPercentCurrent->value(), CFG_T2_OUT_EDI_CURRENT_PERCENT);
@@ -339,7 +331,6 @@ void configDigitalOutput::save_output_enable_disable_config()
         }
         ioEnableMap[std::to_string(ui->comboBox_feedwaterpumpId->currentIndex())] ="1";
         ioEnableMap[std::to_string(ui->comboBox_feedwatervalveid->currentIndex())] ="1";
-        ioEnableMap[std::to_string(ui->comboBox_ropumpid->currentIndex())] ="1";
         ioEnableMap[std::to_string(ui->comboBox_rinsingvalveid->currentIndex())] ="1";
         ioEnableMap[std::to_string(ui->comboBox_diversionvalveid->currentIndex())] ="1";
         ioEnableMap[std::to_string(ui->comboBox_permiatevalveid->currentIndex())] ="1";

@@ -12,17 +12,18 @@
 
 static constexpr std::chrono::milliseconds kWriteTimeout = std::chrono::milliseconds{30};
 static constexpr std::chrono::milliseconds kcomnTimeout = std::chrono::milliseconds{3000};
+// The card stops Type 2 if it gets no LIVE for 3 s
+static constexpr std::chrono::milliseconds kheartbeat = std::chrono::milliseconds{1000};
 
 CSerialInterface::CSerialInterface()
 {
     m_write_timeout=std::make_shared<QTimer>(this);
     m_comn_timeout_=std::make_shared<QTimer>(this);
+    m_heartbeat_=std::make_shared<QTimer>(this);
 
     try{
         settingsAdapter::read_bool(log_communication_, CFG_IO_LOG_COMMUNICATION);
         settingsAdapter::read_bool(log_heart_beat_, CFG_IO_LOG_HEARTBEAT);
-        settingsAdapter::read_bool(hartbeat_, CFG_IO_HEARTBEAT);
-        settingsAdapter::read_bool(reply_heart_beat_, CFG_IO_REPLY_HEARTBEAT);
     }catch (const std::exception&) {}
 
     std::ofstream portinfofile;
@@ -42,10 +43,8 @@ CSerialInterface::CSerialInterface()
     portinfofile.close();
 }
 
-void CSerialInterface::init(std::string port, unsigned int baud)
+void CSerialInterface::open_port()
 {
-    Q_UNUSED(baud)
-
     if(serial_port_handle_){
         if(serial_port_handle_->isOpen()){
             serial_port_handle_->close();
@@ -53,14 +52,14 @@ void CSerialInterface::init(std::string port, unsigned int baud)
         serial_port_handle_.reset();
     }
     serial_port_handle_ = std::make_shared<QSerialPort>();
-    serial_port_handle_->setPortName(QString::fromStdString(port));
+    serial_port_handle_->setPortName(QString::fromStdString(port_name_));
     serial_port_handle_->setBaudRate(QSerialPort::Baud19200);
     serial_port_handle_->setDataBits(QSerialPort::Data8);
     serial_port_handle_->setParity(QSerialPort::NoParity);
     serial_port_handle_->setStopBits(QSerialPort::OneStop);
     serial_port_handle_->setFlowControl(QSerialPort::NoFlowControl);
     if (!serial_port_handle_->open(QIODevice::ReadWrite)) {
-        std::string comm_open_error = std::string("Failed to open serial port ") + port;
+        std::string comm_open_error = std::string("Failed to open serial port ") + port_name_;
         throw std::runtime_error(comm_open_error.c_str());
     }
     serial_port_handle_->clear(QSerialPort::AllDirections);
@@ -72,6 +71,15 @@ void CSerialInterface::init(std::string port, unsigned int baud)
     connect(serial_port_handle_.get(), &QIODevice::readyRead, this, &CSerialInterface::read);
     connect(serial_port_handle_.get(), &QSerialPort::bytesWritten, this, &CSerialInterface::handleBytesWritten);
     connect(serial_port_handle_.get(), &QSerialPort::errorOccurred, this, &CSerialInterface::error);
+    port_failed_=false;
+}
+
+void CSerialInterface::init(std::string port, unsigned int baud)
+{
+    Q_UNUSED(baud)
+
+    port_name_ = port;
+    open_port();
 
     if (m_write_timeout){
         if(m_write_timeout->isActive()){
@@ -91,18 +99,30 @@ void CSerialInterface::init(std::string port, unsigned int baud)
     if(m_write_timeout) m_write_timeout->start(comnTimeout_);
     write_begin("<LIVE>");
     //-------------------------------------------------------
-    if(hartbeat_){
-        if(m_comn_timeout_){
-            if(m_comn_timeout_->isActive()){
-                m_comn_timeout_->stop();
-            }
-            m_comn_timeout_->setSingleShot(true);
-            disconnect(m_comn_timeout_.get(), &QTimer::timeout, this, &CSerialInterface::handleComnTimeout);
-            connect(m_comn_timeout_.get(), &QTimer::timeout, this, &CSerialInterface::handleComnTimeout);
-            reset_heartbeat_timer();
-        }
-    }
-    //-------------------------------------------------------
+}
+
+// called when the wait after opening the port is over
+void CSerialInterface::start_heartbeat()
+{
+    disconnect(m_heartbeat_.get(), &QTimer::timeout, this, &CSerialInterface::sendHeartbeat);
+    connect(m_heartbeat_.get(), &QTimer::timeout, this, &CSerialInterface::sendHeartbeat);
+    m_heartbeat_->start(kheartbeat);
+
+    m_comn_timeout_->setSingleShot(true);
+    disconnect(m_comn_timeout_.get(), &QTimer::timeout, this, &CSerialInterface::handleComnTimeout);
+    connect(m_comn_timeout_.get(), &QTimer::timeout, this, &CSerialInterface::handleComnTimeout);
+    reset_heartbeat_timer();
+}
+
+void CSerialInterface::sendHeartbeat()
+{
+    if(!port_failed_){write_begin("<LIVE>");}
+}
+
+bool CSerialInterface::is_idle()
+{
+    std::lock_guard<std::mutex> guard(mtx_write_queue_);
+    return write_queue_.empty() && (comnTimeout_==0);
 }
 
 void CSerialInterface::write_begin(const char buffer[])
@@ -182,7 +202,7 @@ void CSerialInterface::handleBytesWritten(qint64 bytes)
 
 void CSerialInterface::handleWriteTimeout()
 {
-    if(comnTimeout_){comnTimeout_=0;write();}
+    if(comnTimeout_){comnTimeout_=0;write();start_heartbeat();}
     else if (m_bytesToWrite == 0){write();}
     else{
         const QString error = tr("Write operation timed out.\n"
@@ -226,6 +246,7 @@ void CSerialInterface::error(QSerialPort::SerialPortError error)
         err = " ReadError ";
         break;
     case QSerialPort::ResourceError:
+        port_failed_=true; // cable or adapter removed
         err = " ResourceError ";
         break;
     case QSerialPort::UnsupportedOperationError:
@@ -296,8 +317,11 @@ void CSerialInterface::read_completion_handler(std::string packet)
             if (log_heart_beat_){
                 FILE_LOG(TLogLevel::logRX) << packet;
             }                // for debug
-            if(hartbeat_){reset_heartbeat_timer();}
-            if(reply_heart_beat_){write_begin("<LIVE>");}
+            reset_heartbeat_timer();
+            if(link_lost_){
+                link_lost_=false;
+                if(on_link_restored){on_link_restored();}
+            }
         } else if (on_read) {
             if (log_communication_){
                 FILE_LOG(TLogLevel::logRX) << packet;
@@ -318,17 +342,39 @@ void CSerialInterface::reset_heartbeat_timer()
     }
 }
 
+// No LIVE from the card for 3 s. Runs again every 3 s until the link is back.
 void CSerialInterface::handleComnTimeout()
 {
-    const QString error = tr("communication operation timed out.\n"
-                             "Error: %1").arg(serial_port_handle_->errorString());
-    if (on_error){
-        on_error(std::string("serial port communication timeout error: ") + error.toStdString());
+    if(!link_lost_){
+        link_lost_=true;
+        if (on_error){
+            on_error(std::string("serial port communication timeout"));
+        }
+        if(on_link_lost){on_link_lost();}
     }
+
+    if(port_failed_){
+        {   // old commands must not reach the card later
+            std::lock_guard<std::mutex> guard_queue(mtx_write_queue_);
+            write_queue_.clear();
+            m_bytesToWrite=0;
+        }
+        try{
+            open_port();
+        }catch(std::exception&){
+            port_failed_=true; // not there yet, try again next time
+        }
+    }
+
+    reset_heartbeat_timer();
 }
 
 void CSerialInterface::fini()
 {
+    if(m_heartbeat_){
+        m_heartbeat_->stop();
+        m_heartbeat_.reset();
+    }
     if(m_comn_timeout_){
         m_comn_timeout_->stop();
         m_comn_timeout_.reset();

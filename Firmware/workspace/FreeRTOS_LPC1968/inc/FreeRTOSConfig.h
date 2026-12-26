@@ -145,6 +145,11 @@ numeric value the higher the interrupt priority). */
 #define configEMAC_INTERRUPT_PRIORITY		5
 #define configUSB_INTERRUPT_PRIORITY		6
 
+/* Used by every driver interrupt that calls FreeRTOS. The reset value, 0, is
+above configMAX_SYSCALL_INTERRUPT_PRIORITY and is not allowed. One value for all
+of them means they never interrupt each other. */
+#define configAPP_INTERRUPT_PRIORITY		6
+
 
 
 /*-----------------------------------------------------------

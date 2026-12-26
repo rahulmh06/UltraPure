@@ -16,7 +16,9 @@ enum IO_EVENT{
     UV_FB_ALARM,
     PRESSURE_LOW_ALARM,
     TEMPERATURE_RESISTIVITY,
-    MEASURED_LEVEL
+    MEASURED_LEVEL,
+    EVENT_LINK_LOST,        // no heartbeat from the card for 3 s
+    EVENT_LINK_RESTORED
 };
 typedef std::function<void (IO_EVENT, std::string)> IO_EVENT_HANDLER;
 

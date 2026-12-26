@@ -29,6 +29,7 @@ private:
 
 private:
     std::string temp_comp_;
+    std::string recirculation_; // as last set by the operator
     bool sys_t2_enable_=false;
     // bool sys_recirculation_enable_=false;
 };
