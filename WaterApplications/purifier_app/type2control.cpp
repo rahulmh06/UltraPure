@@ -41,9 +41,9 @@ void type2Control::init()
     state_map_["02"] =     "FWTR" ; //"ST_FAILED";
 
     state_map_["03"] =     "RINS" ; //"ST_START_PUREWATER";
-    state_map_["04"] =     "PRMT" ; //"ST_WAIT_FOR_START_PUREWATER";
+    state_map_["04"] =     "DVRN" ; //"ST_WAIT_FOR_START_PUREWATER";
 
-    state_map_["05"] =     "DVRN";//"ST_BUILD_PRESSURE";
+    state_map_["05"] =     "PRMT";//"ST_BUILD_PRESSURE";
     state_map_["06"] =     "PROD";//"ST_RINSING";
 
     state_map_["99"] =     "ST_MAX_STATES";

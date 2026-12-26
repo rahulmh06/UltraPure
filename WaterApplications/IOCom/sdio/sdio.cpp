@@ -417,7 +417,7 @@ void CSDIO::calibrate_underflow_pulses(unsigned int id, unsigned int val)
 
     pkt = UNDER_FLOW_PULSES;
 
-    std::sprintf(temp, "%02x", id);
+    std::sprintf(temp, "%02X", id); // the card reads capital letters only
     pkt += temp;
     pkt += "|";
     std::sprintf(temp, "%05x>", val);
@@ -436,7 +436,7 @@ void CSDIO::calibrate_overflow_pulses(unsigned int id, unsigned int val)
 
     pkt = OVER_FLOW_PULSES;
 
-    std::sprintf(temp, "%02x", id);
+    std::sprintf(temp, "%02X", id); // the card reads capital letters only
     pkt += temp;
     pkt += "|";
     std::sprintf(temp, "%05x>", val);
@@ -455,7 +455,7 @@ void CSDIO::calibrate_cell_constant(unsigned int id, unsigned int val)
 
     pkt = CELL_CAL_CONST;
 
-    std::sprintf(temp, "%02x", id);
+    std::sprintf(temp, "%02X", id); // the card reads capital letters only
     pkt += temp;
     pkt += "|";
     std::sprintf(temp, "%05x>", val);
