@@ -121,7 +121,7 @@ After every reset all outputs are disabled and settings are back to their compil
 
 | Timer | Period | Job |
 |---|---|---|
-| Status | 750 ms | Blinks LED1, shows error and warning LEDs, sends `LIVE` every second call |
+| Status | 750 ms | Blinks LED1, shows error and warning LEDs, sends waiting leak alarms, sends `LIVE` every second call |
 | UV feedback | 5 s | Checks that lamps that are on give feedback |
 | Flow | 250 ms | Reads the pulse counters; the values are not used yet |
 | Level | 2.5 s | Reads the tank level and sets the production permission |
@@ -136,9 +136,11 @@ Callbacks share one task, so a slow callback delays all the others.
 |---|---|---|
 | `UART0_IRQHandler` | PC serial link | Receive queue and semaphore; empties the transmit queue |
 | `TIMER1_IRQHandler` | Conductivity signal edges | Sample buffer, then a semaphore after 20 samples |
-| `EINT3_IRQHandler` | GPIO inputs on ports 0 and 2 | The callback registered for that input (leak alarms) |
+| `EINT3_IRQHandler` | GPIO inputs on ports 0 and 2 | The callback registered for that input (sets the leak error) |
 | `SSP0_IRQHandler` | SPI transfer | Semaphore |
 | `I2C1_IRQHandler` | Level sensor transfer | Semaphore |
+
+All of these use priority `configAPP_INTERRUPT_PRIORITY` (6), set in `FreeRTOSConfig.h`. An interrupt that calls FreeRTOS must use 5 or a higher number. Never call `sendMsgToPC()` from an interrupt.
 
 ### Shared resources
 
@@ -171,7 +173,7 @@ sequenceDiagram
 
 ## 6. Serial protocol
 
-**PC to card:** `<` + command + `>` + two checksum characters + newline. The card does not check the checksum.
+**PC to card:** `<` + command + `>` + two checksum characters + newline. The card does not check the checksum. It ignores a message that has no `<` or `>`, is longer than 15 characters including the newline, or has lost its newline. It sends no reply in those cases.
 
 **Card to PC:** the same frame. The checksum is the low byte of the sum of all characters from `<` to `>`, as two uppercase hex digits.
 
@@ -272,7 +274,7 @@ Outputs stay on from the state that switches them on until Idle, except the perm
 | Outputs | `output_controller.c` keeps one 16-bit image and sends it to the MCZ33996 on each change. DO_12 to DO_15 switch together and drive UV lamp 1. DO_17 and DO_18 are direct pins for UV lamps 2 and 3 |
 | Conductivity | The DG409s select one of 6 reference resistors or 6 cells. Timer 1 times 20 signal edges, the middle values are averaged, and resistance is interpolated from the references |
 | Temperature | The ADS1118 scan is switched off, so the reported temperature stays at 25.0 |
-| Leak | A falling edge sets the error and sends the alarm at once |
+| Leak | A falling edge sets the error at once, inside the interrupt. The status timer then sends the alarm to the PC, within 750 ms, and tries again if it could not be sent |
 | UV feedback | A lamp that is on without feedback for 4 checks in a row (15 to 20 s) is switched off and raises an error |
 | Flow | Pulses are counted in hardware, but no flow rate or volume is calculated yet |
 
@@ -314,12 +316,9 @@ Found by reading the code. None has been checked on hardware, and none is fixed 
 
 | Problem | Effect | Where |
 |---|---|---|
-| UV feedback and leak reset read the wrong pins. `lSENSOR_Read()` takes a general input number 0 to 4, but is given `DI_1` to `DI_5` | UV feedback is read from general inputs 3 to 5, and leak reset checks general inputs 1 and 2 | `uvLight.c`, `leak.c`, `input.c` |
 | No watchdog, and no action when the PC link is lost | Outputs stay as they are if the firmware hangs or the PC disconnects | whole firmware |
-| Leak alarms call `sendMsgToPC()` from an interrupt, which takes a mutex | Not allowed in FreeRTOS; can corrupt the kernel or hang | `leak.c`, `uart.c` |
-| Interrupt priorities are never set, so all are 0, above the FreeRTOS limit of 5 | Interrupts that call FreeRTOS can corrupt its data | all interrupt drivers |
-| Received messages are not length checked (15-byte buffer) | A long or damaged message overwrites memory | `command_interface.c` |
 | The transmit queue holds 2-byte items but is used with 1-byte variables | Each byte sent reads, and each byte received from the queue writes, one byte too many | `config.c`, `uart.c` |
+| Leak detectors react only to a change | A leak already present when the detector is enabled is not reported until it is reset with `<RL..>` | `leak.c` |
 | Several tasks change the output image without a lock | A switch command can be lost if two happen together | `output_controller.c` |
 
 ### Function gaps
@@ -328,6 +327,7 @@ Found by reading the code. None has been checked on hardware, and none is fixed 
 |---|---|
 | The PC sends the RO pump as `<2N..>`, but the firmware expects `<2C..>` | The RO pump is never assigned, so Type 2 does not switch it |
 | Six timers are started before the scheduler, but the timer queue holds five | The Type 1 timer never starts (harmless today, as its callback is empty) |
+| The PC sends six digits for a cell constant of about 1.05 or more | The message is too long, so the card ignores it and keeps the old constant |
 | Step times are stored in 16 bits | Times above 65535 ms are cut short |
 | Stack overflow checking is off, and task stacks are small | An overflow would not be detected |
 | PWM1 counts flow pulses | It cannot also drive PWM outputs |
@@ -339,5 +339,6 @@ Found by reading the code. None has been checked on hardware, and none is fixed 
 | Add a PC command | `command_interface.c`, and `commands.h` in the PC application |
 | Change the Type 2 sequence | `SM_PureWater.c`. The `States` enum, the state map and all three event tables must stay in the same order |
 | Add a periodic job | A timer in `config.c`: add its number, raise `NUM_TIMERS`, and raise `configTIMER_QUEUE_LENGTH` |
+| Read an input | `lDI_Read(DI_x)` for any input, `lSENSOR_Read(SENSOR_x)` for general inputs 1 to 5 only |
 | Change a pin | The tables at the top of `input.c` or `output.c` |
 | Add an error | `ERROR_ID` in `status_indicator.h`. Any error also stops Type 2 |
