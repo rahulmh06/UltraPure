@@ -193,6 +193,7 @@ Numbers are hexadecimal. `nn` is two digits and `vvvvv` is five.
 | `<CA..>` to `<CF..>` | Level calibration (4 digits): full, empty, start, minimum, maximum, tank litres |
 | `<CG..>` `<Ca..>` `<Cb..>` | Cell constant, reference resistors, temperature reference |
 | `<VHXX>` `<VSXX>` `<VMXX>` `<VNXX>` | Hardware version, software version, model, serial number |
+| `<LIVE>` | Heartbeat answer. The PC app sends it each time it receives `LIVE`. No reply |
 | `<2@01>` `<2@00>` | Enable or disable Type 2. Disabling stops it and switches its outputs off |
 | `<21xx>` `<20xx>` | Start or stop Type 2. Start is ignored while Type 2 is disabled |
 | `<2Ann>` to `<2Gnn>` | Assign Type 2 outputs (section 7) |
@@ -206,7 +207,7 @@ Numbers are hexadecimal. `nn` is two digits and `vvvvv` is five.
 
 | Message | Meaning |
 |---|---|
-| `LIVE` | Heartbeat, every 1.5 s |
+| `LIVE` | Heartbeat, every 1.5 s. The PC must answer it |
 | `2{state\|ms\|` | Type 2 state number and step time |
 | `PRnn\|temp\|ohms\|` | Channel, temperature × 10, resistance |
 | `PL01\|level\|litres\|` | Level in tenths of a percent, tank size |
@@ -252,7 +253,7 @@ Outputs stay on from the state that switches them on until Idle, except the perm
 |---|---|---|---|
 | `A` | Feed pressure pump | `a` | Rinsing |
 | `B` | Feed water valve | `b` | Diversion |
-| `C` | RO pump | `c` | Diversion off (stored, not used) |
+| `C` | RO pump (on/off) | `c` | Diversion off (stored, not used) |
 | `D` | Rinsing valve | `d` | Pressure build |
 | `E` | Diversion valve | | |
 | `F` | Permeate valve | | |
@@ -261,6 +262,7 @@ Outputs stay on from the state that switches them on until Idle, except the perm
 **What stops it**
 - A stop command or disabling Type 2.
 - Any active error: leak, or UV feedback failure.
+- No valid message from the PC for 10 s (`PC_LINK_TIMEOUT_MS`). It stays stopped until the PC sends a new start.
 - Low feed pressure from the rinsing step onwards, if a sensor is assigned. This also sends `AP01`.
 
 **Tank level control.** Production is allowed when the level falls to the start level (80.0 %) and is blocked at the maximum (90.0 %). These are the defaults. It is also blocked whenever level measurement is off, so **the permeate valve never opens unless `<EV..>` has been sent**.
@@ -316,7 +318,8 @@ Found by reading the code. None has been checked on hardware, and none is fixed 
 
 | Problem | Effect | Where |
 |---|---|---|
-| No watchdog, and no action when the PC link is lost | Outputs stay as they are if the firmware hangs or the PC disconnects | whole firmware |
+| No watchdog | Outputs stay as they are if the firmware hangs | whole firmware |
+| Only Type 2 stops when the PC link is lost | Outputs switched on directly with `<ODnn>` stay on | `PureWaterControl.c` |
 | Leak detectors react only to a change | A leak already present when the detector is enabled is not reported until it is reset with `<RL..>` | `leak.c` |
 | Several tasks change the output image without a lock | A switch command can be lost if two happen together | `output_controller.c` |
 
@@ -324,7 +327,7 @@ Found by reading the code. None has been checked on hardware, and none is fixed 
 
 | Problem | Effect |
 |---|---|
-| The PC sends the RO pump as `<2N..>`, but the firmware expects `<2C..>` | The RO pump is never assigned, so Type 2 does not switch it |
+| The PC app reads the Type 2 enable setting only after the temperature compensation setting | If temperature compensation was never saved, the app disables Type 2 |
 | Six timers are started before the scheduler, but the timer queue holds five | The Type 1 timer never starts (harmless today, as its callback is empty) |
 | The PC sends six digits for a cell constant of about 1.05 or more | The message is too long, so the card ignores it and keeps the old constant |
 | Step times are stored in 16 bits | Times above 65535 ms are cut short |
