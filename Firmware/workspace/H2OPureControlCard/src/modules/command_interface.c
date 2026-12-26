@@ -25,6 +25,7 @@
 //#include "PureWaterControl.h"
 
 volatile uint8_t vrProcessBuffer[MAX_MESSAGE_SIZE];
+static uint8_t is_configured=0; // set when the PC has sent its settings
 volatile uint8_t semaphoreCount=0;
 
 void vTaskCmdInterface(void* pvParameters )
@@ -341,6 +342,7 @@ void vTaskCmdInterface(void* pvParameters )
 				break;
 
 			case '@':  // type 2 enable disable
+				is_configured = 1; // sent with every configuration
 				pureWater_enable(vrProcessBuffer[4]);
 				break;
 
@@ -395,6 +397,9 @@ void vTaskCmdInterface(void* pvParameters )
 				case 'L':
 					if((vrProcessBuffer[2] == 'I')&&(vrProcessBuffer[3] == 'V')&&(vrProcessBuffer[4] == 'E')){
 						com_count =COM_TOUT;
+
+						// not configured since reset: ask the PC for its settings
+						if(!is_configured) sendMsgToPC((uint8_t*)"CR01", 4, 15);
 
 						vrProcessBuffer[1] =0x06;
 						vrProcessBuffer[2] ='X';
