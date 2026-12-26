@@ -90,7 +90,7 @@ STATE_MAP_ENTRY_EX(ST_Idle)
 STATE_MAP_ENTRY_EX(ST_Completed)
 STATE_MAP_ENTRY_EX(ST_Failed)
 
-STATE_MAP_ENTRY_ALL_EX(ST_StartPureWater, GD_StartPureWater, 0, 0)
+STATE_MAP_ENTRY_ALL_EX((SM_StateFunc)ST_StartPureWater, (SM_GuardFunc)GD_StartPureWater, 0, 0)
 
 STATE_MAP_ENTRY_ALL_EX(ST_WaitForStartPureWater, 0, 0, EX_WaitForStartPureWater)
 
