@@ -8,6 +8,7 @@
 #include "input.h"
 #include "output_controller.h"
 #include "status_indicator.h"
+#include "command_interface.h"
 
 #include "FreeRTOS.h"
 #include "task.h"
@@ -169,7 +170,7 @@ void vTaskType2Control(void *pvType2Paramaters)
 					}
 				}
 
-				if(get_error()){
+				if(get_error() || is_pc_link_lost()){
 					SM_running_ = 0;
 					SM_Event(PureWaterSM, CFG_Cancel, NULL);
 				}

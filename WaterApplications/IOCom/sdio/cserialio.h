@@ -63,7 +63,6 @@ private:
     bool                        hartbeat_=false;
     bool                        log_communication_=false;
     bool                        log_heart_beat_=false;
-    bool                        reply_heart_beat_=false;
 
     mutable qint64              m_bytesToWrite = 0;
     deadline_timer_t            m_write_timeout = nullptr;

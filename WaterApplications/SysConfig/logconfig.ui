@@ -36,13 +36,6 @@
     </widget>
    </item>
    <item>
-    <widget class="QCheckBox" name="checkBox_replyheartbeat">
-     <property name="text">
-      <string>Reply heartbeat</string>
-     </property>
-    </widget>
-   </item>
-   <item>
     <widget class="QPushButton" name="pushButtonapply">
      <property name="text">
       <string>Apply</string>

@@ -23,6 +23,11 @@
 #include "stdint.h"
 
 #define MAX_MESSAGE_SIZE	15
+// Type 2 stops if no valid message arrives from the PC for this long.
+// The PC answers every LIVE message, which the card sends each 1.5 s.
+#define PC_LINK_TIMEOUT_MS 10000
+
 void vTaskCmdInterface(void* pvParameters );
+uint8_t is_pc_link_lost(void);
 
 #endif

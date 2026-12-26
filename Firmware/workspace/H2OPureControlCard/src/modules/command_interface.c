@@ -24,6 +24,17 @@
 
 volatile uint8_t vrProcessBuffer[MAX_MESSAGE_SIZE];
 
+static volatile uint32_t ulLastPcMessage = 0; // tick of the last valid message
+
+uint8_t is_pc_link_lost(void)
+{
+	// read this before the clock, so that a message arriving in between
+	// can't make the difference negative
+	uint32_t last = ulLastPcMessage;
+
+	return (xTaskGetTickCount() - last) > pdMS_TO_TICKS(PC_LINK_TIMEOUT_MS);
+}
+
 // Read one message, '<' to MSG_END, into vrProcessBuffer.
 // Returns its length, or 0 if it is damaged, too long or incomplete. Such a
 // message must not be processed.
@@ -75,6 +86,7 @@ void vTaskCmdInterface(void* pvParameters )
 		xSemaphoreTake(xSemaphoreRxUART,portMAX_DELAY);
 
 		if(uiReadMessage() == 0) continue; // ignore bad message
+		ulLastPcMessage = xTaskGetTickCount();
 
 		hex_val = 0;
 		ascii_ptr[0]='0';ascii_ptr[1]='0';ascii_ptr[2]='0';ascii_ptr[3]='0';ascii_ptr[4]='0';
@@ -82,6 +94,10 @@ void vTaskCmdInterface(void* pvParameters )
 		/* Switch Structure for interpreting command given by PC*/
 		switch(vrProcessBuffer[1])
 		{
+		// heartbeat answer from PC, no reply-----------
+		case 'L':
+			break;
+
 		// alarm generated-----------
 		case 'A':
 

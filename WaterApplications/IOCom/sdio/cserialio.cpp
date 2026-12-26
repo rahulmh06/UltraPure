@@ -22,7 +22,6 @@ CSerialInterface::CSerialInterface()
         settingsAdapter::read_bool(log_communication_, CFG_IO_LOG_COMMUNICATION);
         settingsAdapter::read_bool(log_heart_beat_, CFG_IO_LOG_HEARTBEAT);
         settingsAdapter::read_bool(hartbeat_, CFG_IO_HEARTBEAT);
-        settingsAdapter::read_bool(reply_heart_beat_, CFG_IO_REPLY_HEARTBEAT);
     }catch (const std::exception&) {}
 
     std::ofstream portinfofile;
@@ -297,7 +296,7 @@ void CSerialInterface::read_completion_handler(std::string packet)
                 FILE_LOG(TLogLevel::logRX) << packet;
             }                // for debug
             if(hartbeat_){reset_heartbeat_timer();}
-            if(reply_heart_beat_){write_begin("<LIVE>");}
+            write_begin("<LIVE>"); // always answer: the card stops Type 2 after 10 s without a message
         } else if (on_read) {
             if (log_communication_){
                 FILE_LOG(TLogLevel::logRX) << packet;

@@ -26,8 +26,6 @@ void logConfig::init_ui()
         ui->checkBox_enableheartbeat->setChecked(val);
         settingsAdapter::read_bool(val, CFG_IO_LOG_HEARTBEAT);
         ui->checkBox_logheartbeat->setChecked(val);
-        settingsAdapter::read_bool(val, CFG_IO_REPLY_HEARTBEAT);
-        ui->checkBox_replyheartbeat->setChecked(val);
     }catch(...){}
 }
 
@@ -36,7 +34,6 @@ void logConfig::on_pushButtonapply_clicked()
     settingsAdapter::write_bool(ui->checkBoxlogcommunication->isChecked(), CFG_IO_LOG_COMMUNICATION);
     settingsAdapter::write_bool(ui->checkBox_enableheartbeat->isChecked(), CFG_IO_HEARTBEAT);
     settingsAdapter::write_bool(ui->checkBox_logheartbeat->isChecked(), CFG_IO_LOG_HEARTBEAT);
-    settingsAdapter::write_bool(ui->checkBox_replyheartbeat->isChecked(), CFG_IO_REPLY_HEARTBEAT);
 }
 
 void logConfig::on_pushButton_close_clicked()
