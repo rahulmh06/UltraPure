@@ -327,9 +327,10 @@ Found by reading the code. None has been checked on hardware, and none is fixed 
 
 | Problem | Effect |
 |---|---|
-| The PC app reads the Type 2 enable setting only after the temperature compensation setting | If temperature compensation was never saved, the app disables Type 2 |
+| The PC app reads the Type 2 enable setting only after the temperature compensation setting | The app never saves temperature compensation, so on a new PC it always disables Type 2 |
 | Six timers are started before the scheduler, but the timer queue holds five | The Type 1 timer never starts (harmless today, as its callback is empty) |
 | The PC sends six digits for a cell constant of about 1.05 or more | The message is too long, so the card ignores it and keeps the old constant |
+| Numbers in reports are not padded, but the PC app expects fixed lengths | The app ignores every level and Type 2 state report, and conductivity below 10 MΩ. See the [PC app document](../../WaterApplications/doc/ARCHITECTURE.md#10-known-problems) |
 | Step times are stored in 16 bits | Times above 65535 ms are cut short |
 | Stack overflow checking is off, and task stacks are small | An overflow would not be detected |
 | PWM1 counts flow pulses | It cannot also drive PWM outputs |

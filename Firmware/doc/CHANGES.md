@@ -110,8 +110,9 @@ These were found by reading the code and are not fixed. The first four can affec
 | Leak detectors react only to a change | A leak already present when the detector is enabled is not reported until the detector is reset |
 | Several tasks change the outputs without a lock | A switch command can be lost if two happen together |
 | Stack overflow checking is off | An overflow would not be detected |
-| The PC app reads the Type 2 enable setting only after the temperature compensation setting | On a new PC, Type 2 stays disabled until temperature compensation has been saved once |
+| The PC app reads the Type 2 enable setting only after the temperature compensation setting | On a new PC, Type 2 stays disabled, because the app never saves the temperature compensation setting |
 | The PC app sends a cell constant of about 1.05 or more in a message that is too long | The card ignores it and keeps its old value |
+| The PC app accepts readings only at an exact length, and the card sends shorter ones | Tank level and Type 2 state never appear on the screen. Conductivity appears only from 10 MΩ upwards |
 | Step times are stored in 16 bits | A time above 65.5 s is cut short |
 | Type 1 (ultra pure water) logic is commented out | Type 1 does not control anything |
 
@@ -119,7 +120,7 @@ These were found by reading the code and are not fixed. The first four can affec
 
 ## Files changed
 
-The three pull requests change 28 files, not counting this one.
+The three pull requests change 28 files, not counting this one and `WaterApplications/doc/ARCHITECTURE.md`.
 
 | Area | Files |
 | --- | --- |
