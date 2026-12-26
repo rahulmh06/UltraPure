@@ -18,7 +18,8 @@
 uint8_t vrt2StatusBuffer[]={'2', '{', '0', '1', '|', '0', '0', '0', '0', '0', '|'};
 // 2 digit id, '|', 5 digit progress time, '|'
 
-uint8_t eventId_=0, SM_running_=0, is_type_2_enabled_='0';
+volatile uint8_t eventId_=0, is_type_2_enabled_='0'; // shared with command task
+uint8_t SM_running_=0;
 
 
 
@@ -104,6 +105,9 @@ void configure_type2_timing(uint8_t fnId, int value)
 //***********************************************************************
 void pureWater_event(uint8_t eventId)
 {
+	// while disabled accept only stop, so a start can't run later on enable
+	if((is_type_2_enabled_ == '0') && (eventId != '0')) return;
+
 	eventId_ = eventId;
 }
 
@@ -113,6 +117,9 @@ void pureWater_event(uint8_t eventId)
 void pureWater_enable(uint8_t en)
 {
 	is_type_2_enabled_ = en;
+
+	if(en == '0')
+		eventId_ = '0'; // stop, so that all outputs are switched off
 }
 
 //***********************************************************************
@@ -143,8 +150,8 @@ void vTaskType2Control(void *pvType2Paramaters)
 
 	while(1){
 
-		// execute only if type 2 is enabled
-		if(is_type_2_enabled_ != '0')
+		// execute only if type 2 is enabled, or to complete a pending stop
+		if((is_type_2_enabled_ != '0') || (eventId_ == '0'))
 		{
 			//check for wait state
 			if (CFG_IsPollActive()){
@@ -170,8 +177,16 @@ void vTaskType2Control(void *pvType2Paramaters)
 
 			// check external events---------------------
 			RUN_MODE *mode;
+			uint8_t event;
 
-			switch(eventId_){
+			// take the event and clear it in one step, so that a stop
+			// received while handling this one is not lost
+			taskENTER_CRITICAL();
+			event = eventId_;
+			eventId_ = '-';
+			taskEXIT_CRITICAL();
+
+			switch(event){
 			case '0':
 				mode = SM_XAlloc(sizeof(RUN_MODE));
 				*mode = STOP;
@@ -185,9 +200,6 @@ void vTaskType2Control(void *pvType2Paramaters)
 				SM_Event(PureWaterSM, CFG_Start, mode);
 				break;
 			}
-			eventId_ = '-';
-
-
 		}
 
 		//refresh rate control--------------------------
