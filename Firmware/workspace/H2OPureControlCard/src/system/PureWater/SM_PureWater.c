@@ -414,12 +414,10 @@ EXIT_DEFINE(Idle)
 /***********************************************************/
 GUARD_DEFINE(StandBy, unsigned int)
 {
-	BOOL ret=1;
-	if(PureWaterControlObj.run_mode != STOP){
-		execute_safe_stop();
+	if(pEventData != NULL){	// polling has no data
+		PureWaterControlObj.run_mode = *pEventData;  // capture run mode
 	}
-	PureWaterControlObj.run_mode = *pEventData;  // capture run mode
-	return ret;
+	return TRUE;
 }
 
 STATE_DEFINE(StandBy, NoEventData)
@@ -427,6 +425,9 @@ STATE_DEFINE(StandBy, NoEventData)
 	if((stat_t2.current_state==ST_IDLE) || (PureWaterControlObj.run_mode == RINSE) || PureWaterControlObj.run_mode ==SERVRUN) {
 		SM_InternalEvent(ST_CHECK_FEED_WATER, NULL); // immediate next state as came from Ideal or rinsing or service run
 	}else{
+		if(stat_t2.current_state != ST_STANDBY){
+			execute_safe_stop();	// was running, stop once
+		}
 		stat_t2.current_state=ST_STANDBY;
 		stat_t2.progressTime=0;
 
@@ -439,6 +440,9 @@ STATE_DEFINE(StandBy, NoEventData)
 
 EXIT_DEFINE(StandBy)
 {
+	// Action only on the way to the next step. On a stop nothing may be switched on.
+	if(self->newState != ST_CHECK_FEED_WATER) return;
+
 	init_t2_output(TRUE);			// output initialized
 	init_t2_input(TRUE);			// input initialized
 
@@ -493,6 +497,9 @@ STATE_DEFINE(CheckFeedWater, NoEventData)
 EXIT_DEFINE(CheckFeedWater)
 {
 	stat_t2.error&=~T2_GOOD_FEEDWATER;
+	// Action only on the way to the next step. On a stop nothing may be switched on.
+	if(self->newState != ST_RINSING) return;
+
 	// feed water valve on
 	if(stat_t2.error == T2_NO_ERROR){
 		if(PureWaterControlObj.FeedwaterValveID != MAX_DO){   //Feedwater solenoid valve (SV1)
@@ -518,6 +525,9 @@ STATE_DEFINE(Rinsing, NoEventData)
 
 EXIT_DEFINE(Rinsing)
 {
+	// Action only on the way to the next step. On a stop nothing may be switched on.
+	if(self->newState != ST_DIVERSION) return;
+
 	if(PureWaterControlObj.RO_PumpID != MAX_VERIABLE_SPEED_CHANNELS){	// P2 RO pump
 		lSET_VEROABLE_OUT_SPEED(PureWaterControlObj.RO_PumpID, PureWaterControlObj.RO_PumpID_percent);
 	}
@@ -548,6 +558,9 @@ STATE_DEFINE(Diversion, NoEventData)
 
 EXIT_DEFINE(Diversion)
 {
+	// Action only on the way to the next step. On a stop nothing may be switched on.
+	if(self->newState != ST_PERMEATE) return;
+
 	if(PureWaterControlObj.RinsingValveID != MAX_DO){ //concentrate solenoid valve (SV2)
 		lDO_OFF(PureWaterControlObj.RinsingValveID);
 	}
@@ -593,6 +606,9 @@ STATE_DEFINE(Permeate, NoEventData)
 
 EXIT_DEFINE(Permeate)
 {
+	// Action only on the way to the next step. On a stop nothing may be switched on.
+	if(self->newState != ST_PRODUCTION) return;
+
 	if(PureWaterControlObj.EDIValveID != MAX_DO){		// EDI Feed solenoid valve (SV4)
 		lDO_ON(PureWaterControlObj.EDIValveID);
 	}
