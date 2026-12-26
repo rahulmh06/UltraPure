@@ -9,9 +9,9 @@ int32_t set_L7987L_output(unsigned int id, uint32_t speed)
 		updatePulseWidth(id, speed); // set pwm width
 	
 		if(speed)
-			set_L7978L(id, 1);
+			set_L7987L(id, 1);
 		else
-			set_L7978L(id, 0);
+			set_L7987L(id, 0);
 		
 		return 0;
 }

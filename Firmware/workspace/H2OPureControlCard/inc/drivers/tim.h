@@ -35,9 +35,9 @@ void tim_TIM2_init(void);
 void tim_TIM2_stop(void);
 void tim_TIM2_start(void);
 
-void tim_PWM1_init(void);
-void tim_PWM1_stop(void);
-void tim_PWM1_start(void);
+void tim_TIM0_init(void);
+void tim_TIM0_stop(void);
+void tim_TIM0_start(void);
 
 // for conductivity
 void tim_TIM1_init(void);

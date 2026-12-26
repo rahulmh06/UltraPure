@@ -40,9 +40,14 @@ enum DO_STATUS_INFO{DODISABLED=0, DOENABLED};
 unsigned char DO_STAT[MAX_DO]={DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED, DODISABLED};
 
 // set / read  parameters speed for 4 channels
-unsigned short int uiveriable_speed_output[MAX_VERIABLE_SPEED_CHANNELS]={0, 0, 0, 0};
+unsigned short int uiveriable_speed_output[MAX_VERIABLE_SPEED_CHANNELS]={-1, -1, -1, -1};
 int32_t VERIABLE_OUT_START_TIME[MAX_VERIABLE_SPEED_CHANNELS];
 int32_t VERIABLE_OUT_WORKING_TIME[MAX_VERIABLE_SPEED_CHANNELS];
+
+enum AO_STATUS_INFO{AODISABLED=0, AOENABLED};
+unsigned char AO_STAT[MAX_VERIABLE_SPEED_CHANNELS]={AODISABLED, AODISABLED, AODISABLED, AODISABLED};
+
+
 
 // set speed for given relay
 enum SPEED_RELAY_INFO{RELAY_ID=0, RELAY_SPEED, RELAY_INFO_MAX};
@@ -245,7 +250,48 @@ int32_t lSET_RELAY_SPEED(uint32_t id, uint32_t speed)
 /***********************************************************************/
 
 /***********************************************************************/
-// veriable speed output control
+// Variable speed output control
+/***********************************************************************/
+/***********************************************************************/
+int32_t lAO_enable(unsigned int id)
+{
+	if(id >= MAX_VERIABLE_SPEED_CHANNELS){return 0;}
+
+	switch(id){
+	case VARIABLE_SPEED_OUT_1:
+	case VARIABLE_SPEED_OUT_2:
+	case VARIABLE_SPEED_OUT_3:
+	case VARIABLE_SPEED_OUT_4:
+		AO_STAT[id] = AOENABLED;
+		break;
+	default:
+		break;
+	}
+
+	return 0;
+}
+
+/***********************************************************************/
+int32_t lAO_disable(unsigned int id)
+{
+	if(id >= MAX_VERIABLE_SPEED_CHANNELS){return 0;}
+
+	lSET_VEROABLE_OUT_SPEED(id, 0);
+
+	switch(id){
+	case VARIABLE_SPEED_OUT_1:
+	case VARIABLE_SPEED_OUT_2:
+	case VARIABLE_SPEED_OUT_3:
+	case VARIABLE_SPEED_OUT_4:
+		AO_STAT[id] = AODISABLED;
+		break;
+	default:
+		break;
+	}
+
+	return 0;
+}
+
 /***********************************************************************/
 int32_t lSET_VEROABLE_OUT_SPEED(int32_t num, uint32_t speed)
 {
@@ -253,6 +299,11 @@ int32_t lSET_VEROABLE_OUT_SPEED(int32_t num, uint32_t speed)
 
 	if(speed > 1000){return 0;}
 
+	if(AO_STAT[num] != AOENABLED){return 0;}
+
+	if(uiveriable_speed_output[num] == speed){
+		return 0;
+	}
 	uiveriable_speed_output[num]=speed;
 
 	if(speed){

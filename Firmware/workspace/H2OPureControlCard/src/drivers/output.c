@@ -54,8 +54,10 @@ const int32_t DG409_PIN[MAX_DG409_PINS]={28, 30, 26, 22, 25};
 
 #define MAX_L7987L_PINS 4
 // L7987L---------------------
-const int32_t L7987L_PORT[MAX_L7987L_PINS]={1, 1,  1,  0};
-const int32_t L7987L_PIN[MAX_L7987L_PINS]={27, 28, 29, 0};
+//const int32_t L7987L_PORT[MAX_L7987L_PINS]={1, 1,  1,  0};
+//const int32_t L7987L_PIN[MAX_L7987L_PINS]={27, 28, 29, 0};
+const int32_t L7987L_PORT[MAX_L7987L_PINS]={2, 1,  1,  0};
+const int32_t L7987L_PIN[MAX_L7987L_PINS]={6, 28, 29, 0};
 // L7987L---------------------
 /***********************************************************************/
 int32_t	Out_status_LED_Initialise(void)
@@ -180,7 +182,7 @@ int32_t set_DG409(int32_t num, int32_t status)
 /*****************************************************************************/
 
 /*****************************************************************************/
-int32_t	Out_L7978L_Initialise(void)
+int32_t	Out_L7987L_Initialise(void)
 {
 	int32_t count;
 	for(count=0;count<MAX_L7987L_PINS;count++){
@@ -190,7 +192,7 @@ int32_t	Out_L7978L_Initialise(void)
 	return 0;
 }
 /*****************************************************************************/
-int32_t set_L7978L(int32_t num, int32_t status)
+int32_t set_L7987L(int32_t num, int32_t status)
 {
 	if(num >= MAX_L7987L_PINS) {
 		return 1;

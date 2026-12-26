@@ -24,8 +24,11 @@
 //#define LEAK_1 SENSOR8
 //#define LEAK_2 SENSOR7
 
-#define LEAK_1 DI_1
-#define LEAK_2 DI_2
+#define LEAK_1 DI_1 // fixed location
+#define LEAK_2 DI_2 // fixed location
+
+#define LEAK_DECT_1 '1'
+#define LEAK_DECT_2 '2'
 
 void leak_1_handler(unsigned int edge)
 {
@@ -46,11 +49,11 @@ void leak_2_handler(unsigned int edge)
 void enable_leakDetector(int leakId)
 {
 	switch(leakId){
-	case '1':
+	case LEAK_DECT_1:
 		// enable falling edge interrupt + register fp
 		registor_sensor(LEAK_1, FALLING_EDGE, leak_1_handler);
  		break;
-	case '2':
+	case LEAK_DECT_2:
 		// enable falling edge interrupt + register fp
 		registor_sensor(LEAK_2, FALLING_EDGE, leak_2_handler);
  		break;
@@ -60,13 +63,13 @@ void enable_leakDetector(int leakId)
 void disable_leakDetector(int leakId)
 {
 	switch(leakId){
-	case '1':
+	case LEAK_DECT_1:
 		// disable interrupt + remove fp
 		deRegistor_sensor(LEAK_1);
 		// clear global error flag
 		clear_error(LEAK_1_ERROR);
  		break;
-	case '2':
+	case LEAK_DECT_2:
 		// disable interrupt + remove fp
 		deRegistor_sensor(LEAK_2);
 		// clear global error flag
@@ -78,17 +81,17 @@ void disable_leakDetector(int leakId)
 void clear_leak_error(int leakId)
 {
 	switch(leakId){
-	case '1':
+	case LEAK_DECT_1:
 		clear_error(LEAK_1_ERROR);
  		//if not healthy report error
-		if(!lSENSOR_Read(LEAK_1)){
+		if(!lSENSOR_Read_internal(LEAK_1)){
 			leak_1_handler(0);
 		}
 		break;
-	case '2':
+	case LEAK_DECT_2:
 		clear_error(LEAK_2_ERROR);
  		//if not healthy report error
-		if(!lSENSOR_Read(LEAK_2)){
+		if(!lSENSOR_Read_internal(LEAK_2)){
 			leak_2_handler(0);
 		}
 		break;

@@ -28,11 +28,11 @@
 // LED3 -> warning
 // LED4 -> conductivity switching rate.
 // LED5 -> level update rate
-// LED6 ->
+// LED6 -> type 2
 
 
 const uint8_t vrLiveBuffer[]={'L','I','V','E'};
-
+volatile uint8_t com_count=0; //COM_TOUT
 //***************************************************************************/
 volatile uint32_t gbl_error=NO_ERROR, gbl_worning=NO_WORNING;
 //***************************************************************************/
@@ -48,11 +48,15 @@ void vUpdateStatusCallback( TimerHandle_t xTimer )
 	status ^= 0x01;
 	(status)? lLED_ON(LED1): lLED_OFF(LED1); // live indicator
 
-	(gbl_error)? lLED_ON(LED2): lLED_OFF(LED2); // error indicator
+//	(gbl_error)? lLED_ON(LED2): lLED_OFF(LED2); // error indicator
 
-	(gbl_worning)? lLED_ON(LED3): lLED_OFF(LED3); // warning indicator
+//	(gbl_worning)? lLED_ON(LED3): lLED_OFF(LED3); // warning indicator
 
-	if(status)sendMsgToPC((uint8_t*)&vrLiveBuffer[0], 4, 15);
+	if(com_count){
+		com_count--;
+//		if(status)
+			sendMsgToPC((uint8_t*)&vrLiveBuffer[0], 4, 15);
+	}
 }
 //***************************************************************************/
 

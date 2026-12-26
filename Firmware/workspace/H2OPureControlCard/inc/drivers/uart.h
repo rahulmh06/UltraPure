@@ -25,8 +25,8 @@
 #include "task.h"
 //#include "timers.h"
 
-#define RX_BUFSIZE 20
-#define TX_BUFSIZE 25
+#define RX_BUFSIZE 100 //20
+#define TX_BUFSIZE 100 //25
 #define MSG_END '\n'
 
 typedef enum
@@ -58,7 +58,7 @@ typedef enum
 uint32_t UARTInit( uint32_t PortNum, uint32_t baudrate, uint32_t ucDataBits, UARTParity_TypeDef parity);
 uint32_t sendMsgToPC(uint8_t* TxBfr, uint32_t pktSize, uint32_t waitTime);
 
-extern xQueueHandle xQueueUARTRxBuffer, xQueueUARTTxBuffer;
+extern xQueueHandle xQueueUARTRxBuffer, xQueueUARTTxBuffer, xQueueUARTTxBuffer2;
 extern xSemaphoreHandle xSemaphoreRxUART;
 extern xSemaphoreHandle xMutexTxUART;
 

@@ -33,7 +33,7 @@ typedef struct
 {
 	BOOL pollActive;
 
-	T1_RUN_MODE run_mode;
+	unsigned short run_mode;
 
 	unsigned short dispenceCount;
 	unsigned short ReserculationRunTime;

@@ -26,6 +26,7 @@
 #define PWM4 3
 #define PWM5 4
 #define PWM6 5
+#define PWM_PERIOD 6
 
 void initPWM(void);
 void updatePulseWidth(unsigned int pwmId, unsigned int persent_pulseWidth);

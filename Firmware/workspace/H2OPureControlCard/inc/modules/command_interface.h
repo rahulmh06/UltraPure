@@ -22,7 +22,7 @@
 
 #include "stdint.h"
 
-#define MAX_MESSAGE_SIZE	15
+#define MAX_MESSAGE_SIZE	20
 void vTaskCmdInterface(void* pvParameters );
 
 #endif

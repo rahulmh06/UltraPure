@@ -40,6 +40,7 @@
 //#include "leak.h"
 #include "uvLight.h"
 #include "flow.h"
+#include "Pressure.h"
 
 #include "MCZ33996.h"
 #include "ADS1118.h"
@@ -54,7 +55,6 @@
 #include "UltraPureWater/SM_ultraPureWater.h"
 
 #include "output_controller.h"
-
 
 
 xTimerHandle xTimers[NUM_TIMERS] = {NULL, NULL, NULL, NULL, NULL};
@@ -77,6 +77,12 @@ void initialize_command_initrface()
 	{
 		//QUENOTCREATED;
 	}
+
+	//	xQueueUARTTxBuffer2 = xQueueCreate(TX_BUFSIZE, sizeof(short));
+	//	if(xQueueUARTTxBuffer2 == NULL)
+	//	{
+	//		//QUENOTCREATED;
+	//	}
 
 	// create mutex for Tx serial data
 	xMutexTxUART = xSemaphoreCreateMutex();
@@ -204,33 +210,6 @@ void initialize_timeKeeper(void)
 	}
 }
 
-void initialize_periferals(void)
-{
-	//portBASE_TYPE state;
-
-	Out_MCZ33996_Initialise();	// initialize output-----------------------
-	reset_MCZ33996();
-	/****************************************************/
-	Out_UV2_UV3_Initialise();
-	/****************************************************/
-	//	Out_AD1118_Initialise();
-	//	release_AD1118();
-	//
-	//	state = xTaskCreate( vADS1118_scanTask, (const char *)"", configMINIMAL_STACK_SIZE, NULL, tskIDLE_PRIORITY, NULL ); //MODBUS
-	//	if(state == errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY){
-	//		//TASKNOTCREATED;
-	//		set_error(CONFIGURATION_ERROR);
-	//		return;
-	//	}
-	//
-	//	/****************************************************/
-	//	Out_L7978L_Initialise();
-	//
-	//	i2c2_init(MODE_100kbps, 3);
-	//
-	i2c1_init(MODE_100kbps, 3); //level meter
-}
-
 void initialize_level_measurement(void)
 {
 	// level measurement task------------------------
@@ -260,23 +239,56 @@ void initialize_flow_measurement()
 	//read_data(APPLICATION_FLOW_STATUS , &dummyRead);
 	//dummyRead=1; //for test remove
 	ulflow_initialise();
-//	if(dummyRead == LEAK_APPLICATION_ENABLE){
-		xTimers[FLOW_MANAGER] = xTimerCreate(( const char * ) "FlowMgr", /* A text name, purely to help debugging. */
-				flow_check_DONE_TIMER_PERIOD_MS,/* The timer period */
-				pdTRUE,/* This is a periodic timer, so xAutoReload is set to pdTRUE. */
-				( void * ) FLOW_MANAGER, /* the timer id */
-				vSwitchFlowCallback /* The callback function . */
-		);
+	//	if(dummyRead == LEAK_APPLICATION_ENABLE){
+	xTimers[FLOW_MANAGER] = xTimerCreate(( const char * ) "FlowMgr", /* A text name, purely to help debugging. */
+			flow_check_DONE_TIMER_PERIOD_MS,/* The timer period */
+			pdTRUE,/* This is a periodic timer, so xAutoReload is set to pdTRUE. */
+			( void * ) FLOW_MANAGER, /* the timer id */
+			vSwitchFlowCallback /* The callback function . */
+	);
 
-		if(xTimers[FLOW_MANAGER] == NULL) {
-			//TIMERNOTCREATED;
-		} else {
-			xTimerStart(xTimers[FLOW_MANAGER], 0 );
-		}
-//	}
+	if(xTimers[FLOW_MANAGER] == NULL) {
+		//TIMERNOTCREATED;
+	} else {
+		xTimerStart(xTimers[FLOW_MANAGER], 0 );
+	}
+
 
 }
 
+/****************************************************/
+//	Out_AD1118_Initialise();
+//	release_AD1118();
+//
+//	state = xTaskCreate( vADS1118_scanTask, (const char *)"", configMINIMAL_STACK_SIZE, NULL, tskIDLE_PRIORITY, NULL ); //MODBUS
+//	if(state == errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY){
+//		//TASKNOTCREATED;
+//		set_error(CONFIGURATION_ERROR);
+//		return;
+//	}
+//
+/****************************************************/
+
+void initialize_periferals(void)
+{
+	/****************************************************/
+	SSP_Init();
+	Out_MCZ33996_Initialise();	// initialize output
+	reset_MCZ33996();
+	/****************************************************/
+	Out_L7987L_Initialise(); // enable pins
+	initPWM();
+	/****************************************************/
+	//	Out_UV2_UV3_Initialise();
+	/****************************************************/
+	//	initialize_uv_feedback_monitor();
+	/****************************************************/
+	i2c1_init(MODE_100kbps, 3); //level meter
+	initialize_level_measurement();
+	/****************************************************/
+	init_pressure();
+	/****************************************************/
+}
 
 
 //********************************************************************************/
@@ -286,54 +298,60 @@ void initialize_flow_measurement()
 //This function is called by vInitialise function in main.*/
 void vConfigInit( void )
 {
-
 	/****************************************************/
 	Out_status_LED_Initialise();
 	/****************************************************/
 	initialize_status_indicator();
-	//	set_error(DUMMY_ERROR);
-	//	set_worning(DUMMY_WORNING);
 	/****************************************************/
 	init_input();
 	/****************************************************/
 	initialize_command_initrface();
-	/****************************************************/
-	// leak detector initialized
-	// on input initialse + command initilise
-	/****************************************************/
-	initialize_uv_feedback_monitor();
-	/****************************************************/
-	initialize_flow_measurement();
-	/****************************************************/
-	//	initialize_timeKeeper();
-	/****************************************************/
-	SSP_Init();
-	/****************************************************/
-	//	initPWM();
-	/****************************************************/
+	//	/****************************************************/
+	//	// leak detector initialized
+	//	// on input initialse + command initilise
+	//	/****************************************************/
+	//	//	initialize_timeKeeper();
+	//	/****************************************************/
 	initialize_periferals();
-	/****************************************************/
+	//	/****************************************************/
 	ulconductivity_initialise();
-	/****************************************************/
-	//	if(validate_signature()){// check for digital signature.
-	//return;
-	//	}
-	/****************************************************/
-	initialize_level_measurement();
-	/****************************************************/
+	//	/****************************************************/
+	//	//	if(validate_signature()){// check for digital signature.
+	//	//return;
+	//	//	}
+	//	/****************************************************/
 
 	/****************************************************/
+	/****************************************************/
+	//	/****************************************************/
+	initialize_flow_measurement();
+	// flow indicator?
+	//	/****************************************************/
 	initialize_type2_system();
 	initialize_type2_indicator();
-	///****************************************************/
-
-	/****************************************************/
-	initialize_type1_system();
-	initialize_type1_indicator();
-	///****************************************************/
+	//	/****************************************************/
+	//
+	//	/****************************************************/
+	//	initialize_type1_system();
+	//	initialize_type1_indicator();
+	//	//	///****************************************************/
 
 	return;
 }
+//	set_error(DUMMY_ERROR);
+//	set_worning(DUMMY_WORNING);
+
+
+//	for(int i=0;i<500;i++){
+//		lAO_enable(VARIABLE_SPEED_OUT_1);
+//		lSET_VEROABLE_OUT_SPEED(VARIABLE_SPEED_OUT_1,i);
+//		lAO_enable(VARIABLE_SPEED_OUT_2);
+//		lSET_VEROABLE_OUT_SPEED(VARIABLE_SPEED_OUT_2,i);
+//		lAO_enable(VARIABLE_SPEED_OUT_3);
+//		lSET_VEROABLE_OUT_SPEED(VARIABLE_SPEED_OUT_3,i);
+//		lAO_enable(VARIABLE_SPEED_OUT_4);
+//		lSET_VEROABLE_OUT_SPEED(VARIABLE_SPEED_OUT_4,i);
+//	}
 
 //// init uart 0----------------
 
