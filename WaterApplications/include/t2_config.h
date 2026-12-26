@@ -12,12 +12,11 @@
 #define CFG_T2_OUT_DIVERSION_VALVE  "app_settings.t2_out_diversion_valve"
 #define CFG_T2_OUT_PERMIATE_VALVE   "app_settings.t2_out_permiate_valve"
 #define CFG_T2_OUT_EDI_VALVE        "app_settings.t2_out_edi_valve"
+#define CFG_T2_OUT_RO_PUMP          "app_settings.t2_out_ro_pump"
 #define CFG_T2_RECIRCULATION_PUMP   "app_settings.t2_out_recirculation_pump"
 #define CFG_T2_RECIRCULATION_VALVE  "app_settings.t2_out_recirculation_valve"
 
 //output variable
-#define CFG_T2_OUT_RO_PUMP_VARY     "app_settings.t2_out_ro_pump_vary"
-#define CFG_T2_OUT_RO_PUMP_PERCENT  "app_settings.t2_out_ro_pump_percent"
 #define CFG_T2_OUT_EDI_CURRENT_VARY     "app_settings.t2_out_edi_current_vary"
 #define CFG_T2_OUT_EDI_CURRENT_PERCENT  "app_settings.t2_out_edi_current_percent"
 

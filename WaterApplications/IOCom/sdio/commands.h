@@ -19,6 +19,7 @@ enum class type2_OutId{
     DIVERSION_VALVE,
     PERMIAT_VALVE,
     EDI,
+    RO_PUMP,
     RECIRCULATION_PUMP,
     RECIRCULATION_VALVE
 };
@@ -30,7 +31,6 @@ enum class LEAKDETECTOR_Id{
 };
 
 enum class type2_VariableOutId{
-    RO_PUMP,
     EDI_CURRENT,
 };
 
@@ -136,6 +136,7 @@ enum class type2_timing{
 // t2 output id
 #define FEEDWATER_PRESSURE_PUMP_ID              "<2A"
 #define FEEDWATER_VALVE_ID                      "<2B"
+#define RO_PUMP_ID                              "<2C"
 #define RINSING_VALVE_ID                        "<2D"
 #define DIVERSION_VALVE_ID                      "<2E"
 #define PERMIAT_VALVE_ID                        "<2F"
@@ -143,7 +144,6 @@ enum class type2_timing{
 #define RECIRCULATION_PUMP_ID                   "<2H"
 #define RECIRCULATION_VALVE_ID                  "<2I"
 
-#define RO_PUMP_ID                              "<2N"
 #define EDI_CURRENT_ID                          "<2O"
 
 

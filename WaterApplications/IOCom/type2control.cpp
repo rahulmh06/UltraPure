@@ -43,13 +43,17 @@ void type2control::load_output_settings()
             set_type2_output(type2_OutId::RECIRCULATION_VALVE,valId);
         }catch(...){}
 
+        // simple on/off output. If it was never selected, tell the card it is not fitted
+        {
+            unsigned int valId = MAX_DO;
+            try{
+                settingsAdapter::read_uint(valId, CFG_T2_OUT_RO_PUMP);
+            }catch(...){ valId = MAX_DO; }
+            set_type2_output(type2_OutId::RO_PUMP,valId);
+        }
+
         try{
             unsigned int valId, value;
-            settingsAdapter::read_uint(valId, CFG_T2_OUT_RO_PUMP_VARY);
-            settingsAdapter::read_uint(value, CFG_T2_OUT_RO_PUMP_PERCENT);
-            set_type2_variable_output(type2_VariableOutId::RO_PUMP,valId, value);
-
-
             settingsAdapter::read_uint(valId, CFG_T2_OUT_EDI_CURRENT_VARY);
             settingsAdapter::read_uint(value, CFG_T2_OUT_EDI_CURRENT_PERCENT);
             if(sysconfig & (1<<EDIPRESENT_EN)){
@@ -267,6 +271,8 @@ void type2control::set_type2_output(type2_OutId select, unsigned int doID)
         pkt = FEEDWATER_PRESSURE_PUMP_ID;
     }else if(select == type2_OutId::FEEDWATER_VALVE){
         pkt = FEEDWATER_VALVE_ID;
+    }else if(select == type2_OutId::RO_PUMP){
+        pkt = RO_PUMP_ID;
     }else if(select == type2_OutId::RINSING_VALVE){
         pkt = RINSING_VALVE_ID;
     }else if(select == type2_OutId::DIVERSION_VALVE){
@@ -294,9 +300,7 @@ void type2control::set_type2_variable_output(type2_VariableOutId select, unsigne
 {
     char temp[25];
     std::string pkt;
-    if(select == type2_VariableOutId::RO_PUMP){
-        pkt = RO_PUMP_ID;
-    }else if(select == type2_VariableOutId::EDI_CURRENT){
+    if(select == type2_VariableOutId::EDI_CURRENT){
         pkt = EDI_CURRENT_ID;
     }
 
