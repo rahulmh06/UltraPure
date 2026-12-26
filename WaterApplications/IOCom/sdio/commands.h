@@ -203,6 +203,9 @@ enum class type2_timing{
 
 
 // ack
+// card -> pc: send the configuration again
+#define CONFIG_REQUEST                          "<CR01>"
+
 #define ACK                                     "*0\x06"
 
 //// SDIO constants------------

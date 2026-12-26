@@ -45,6 +45,14 @@ void CSDIO::ini()
 {
     io_device_.on_read = std::bind(&CSDIO::on_com_read, this, std::placeholders::_1);
     io_device_.on_error = std::bind(&CSDIO::on_com_error, this, std::placeholders::_1);
+    io_device_.on_link_lost = [this]{
+        on_com_event(IOSysControl::IO_EVENT::EVENT_LINK_LOST, "");
+    };
+    io_device_.on_link_restored = [this]{
+        state_=true;
+        on_com_event(IOSysControl::IO_EVENT::EVENT_CONNECTED, "Card connected again");
+        on_com_event(IOSysControl::IO_EVENT::EVENT_LINK_RESTORED, "");
+    };
 
     try{
         settingsAdapter::read_uint(baud_rate_, CFG_IO_DEF_SETTINGS_BAUD_RATE);
@@ -666,6 +674,11 @@ void CSDIO::reset_alarm(std::string alarm)
 
 void CSDIO::on_com_read(std::string packet)
 {
+    if(packet == CONFIG_REQUEST){ // the card was reset and has lost its settings
+        if(io_device_.is_idle()){load_io_settings();}
+        return;
+    }
+
     if(char(packet[1]) == '2'){
         if(char(packet[2]) =='{'){
             on_com_event(IOSysControl::IO_EVENT::TYPE2_STATE_STATUS, packet);

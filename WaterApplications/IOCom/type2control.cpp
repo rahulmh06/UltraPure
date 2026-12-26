@@ -234,6 +234,7 @@ void type2control::set_type2_system()
 
 void type2control::enable_recirculation(std::string stat)
 {
+    recirculation_ = stat;
     if(stat=="ON"){
         CSDIO::instance_.io_device_ << ENABLE_T2_RECIRCULATION;
     }else{
@@ -381,4 +382,5 @@ void type2control::load_type_2_config()
 
     load_conductivity_settings();
     set_temperature_comp(temp_comp_);
+    if(!recirculation_.empty()){enable_recirculation(recirculation_);}
 }

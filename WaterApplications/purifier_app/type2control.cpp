@@ -115,6 +115,15 @@ void type2Control::recirculation_stop()
 
 void type2Control::io_event_handler(IOSysControl::IO_EVENT event, std::string info)
 {
+    if(event == IOSysControl::IO_EVENT::EVENT_LINK_LOST){
+        setT2Status("NO LINK");
+        return;
+    }
+    if(event == IOSysControl::IO_EVENT::EVENT_LINK_RESTORED){
+        setT2Status(QString::fromStdString(state_map_["00"])); // until the card reports
+        return;
+    }
+
     //<2{02|00|007|>
     if((event == IOSysControl::IO_EVENT::TYPE2_STATE_STATUS)&&(info.size()==14)){
         // qDebug() << "t2_state: " << state_map_[info.substr(3,2)].c_str() << "t2 time: " << info.substr(9,3).c_str();

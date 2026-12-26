@@ -22,23 +22,9 @@
     </widget>
    </item>
    <item>
-    <widget class="QCheckBox" name="checkBox_enableheartbeat">
-     <property name="text">
-      <string>Enable Heartbeat</string>
-     </property>
-    </widget>
-   </item>
-   <item>
     <widget class="QCheckBox" name="checkBox_logheartbeat">
      <property name="text">
       <string>Log heartbeat</string>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QCheckBox" name="checkBox_replyheartbeat">
-     <property name="text">
-      <string>Reply heartbeat</string>
      </property>
     </widget>
    </item>
