@@ -9,6 +9,7 @@
 #include "level.h"
 #include "flow.h"
 #include "Pressure.h"
+#include "watchdog.h"
 
 // implemented
 //6. display incrementing time when executing switch off sequence in progress
@@ -337,6 +338,7 @@ void execute_safe_stop()
 	while(tout){
 		tout -= 500;
 		stat_t2.progressTime += 500;
+		watchdog_task_alive();
 		vTaskDelay(pdMS_TO_TICKS(500));
 	}
 
@@ -369,6 +371,7 @@ void execute_safe_stop()
 			}
 			tout -= 500;
 			stat_t2.progressTime += 500;
+			watchdog_task_alive();
 			vTaskDelay(pdMS_TO_TICKS(500));
 		}
 	}

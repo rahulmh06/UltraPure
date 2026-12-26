@@ -22,6 +22,7 @@
 #include "output_controller.h"
 #include "uart.h"
 #include "leak.h"
+#include "watchdog.h"
 #include "task.h"
 
 
@@ -53,6 +54,8 @@ void vUpdateStatusCallback( TimerHandle_t xTimer )
 //	(gbl_error)? lLED_ON(LED2): lLED_OFF(LED2); // error indicator
 
 //	(gbl_worning)? lLED_ON(LED3): lLED_OFF(LED3); // warning indicator
+
+	watchdog_update();
 
 	report_pending_leaks(); // leak alarms raised by the interrupt
 

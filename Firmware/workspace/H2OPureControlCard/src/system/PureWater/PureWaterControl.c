@@ -11,6 +11,7 @@
 #include "level.h"
 #include "Flow.h"
 #include "Pressure.h"
+#include "watchdog.h"
 
 #include "FreeRTOS.h"
 #include "task.h"
@@ -428,6 +429,8 @@ void vTaskType2Control(void *pvType2Paramaters)
 
 			}
 		}
+
+		watchdog_task_alive();
 
 		//refresh rate control--------------------------
 		vTaskDelay(TYPE_2_REFRESH_DELAY/portTICK_PERIOD_MS);

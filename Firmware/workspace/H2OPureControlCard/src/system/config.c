@@ -55,6 +55,7 @@
 #include "UltraPureWater/SM_ultraPureWater.h"
 
 #include "output_controller.h"
+#include "watchdog.h"
 
 
 xTimerHandle xTimers[NUM_TIMERS] = {NULL, NULL, NULL, NULL, NULL};
@@ -335,6 +336,8 @@ void vConfigInit( void )
 	//	initialize_type1_system();
 	//	initialize_type1_indicator();
 	//	//	///****************************************************/
+
+	init_watchdog(); // last, it starts counting at once
 
 	return;
 }
