@@ -141,6 +141,7 @@ void tim_TIM1_init(void)
 	LPC_TIM1->CCR |=(1<<3); 	// capture on rising edge.
 	LPC_TIM1->CCR |=(1<<5); // enable interrupt.
 	
+	NVIC_SetPriority(TIMER1_IRQn, configAPP_INTERRUPT_PRIORITY);
 	NVIC_EnableIRQ(TIMER1_IRQn);           /* Enable Timer1 Interrupt */  
 	LPC_TIM1->TCR = (1<<0);      /* Start timer by setting the Counter Enable*/
 }	

@@ -23,5 +23,6 @@
 void enable_leakDetector(int leakId);
 void disable_leakDetector(int leakId);
 void clear_leak_error(int leakId);
+void report_pending_leaks(void); // call from a task or timer callback, never from an interrupt
 
 #endif

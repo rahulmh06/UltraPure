@@ -139,6 +139,7 @@ portBASE_TYPE registor_sensor(int32_t sensorID, int32_t edge, f_ptr_t fp)
 	}
 
 	//enable interrupt
+	NVIC_SetPriority(EINT3_IRQn, configAPP_INTERRUPT_PRIORITY);
 	NVIC_EnableIRQ(EINT3_IRQn);
 
 	return pdPASS;
