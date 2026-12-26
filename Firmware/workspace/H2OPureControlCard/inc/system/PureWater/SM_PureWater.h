@@ -11,7 +11,11 @@
 // Declare the private instance of state machine
 SM_DECLARE(PureWaterSM)
 
-void init_UltraPureWaterSM(void);
+// state machine events (defined in SM_PureWater.c)
+EVENT_DECLARE(CFG_Start, NoEventData)
+EVENT_DECLARE(CFG_WaitStart, NoEventData)
+EVENT_DECLARE(CFG_Cancel, NoEventData)
+EVENT_DECLARE(CFG_Poll, NoEventData)
 
 BOOL CFG_IsPollActive(void);
 

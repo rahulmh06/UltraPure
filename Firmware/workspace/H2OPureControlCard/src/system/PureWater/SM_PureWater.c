@@ -116,7 +116,7 @@ BEGIN_STATE_MAP_EX(PureWaterControl)
 
 STATE_MAP_ENTRY_ALL_EX(ST_Idle, 0, 0, EX_Idle)  // ideal state
 
-STATE_MAP_ENTRY_ALL_EX(ST_StandBy, GD_StandBy, 0, EX_StandBy) // stand by state ( check level)
+STATE_MAP_ENTRY_ALL_EX(ST_StandBy, (SM_GuardFunc)GD_StandBy, 0, EX_StandBy) // stand by state ( check level)
 
 STATE_MAP_ENTRY_ALL_EX(ST_CheckFeedWater, 0, 0, EX_CheckFeedWater) // check feed water pressure state
 
