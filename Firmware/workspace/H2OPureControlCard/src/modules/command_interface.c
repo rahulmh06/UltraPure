@@ -24,13 +24,45 @@
 
 volatile uint8_t vrProcessBuffer[MAX_MESSAGE_SIZE];
 
+// Read one message, '<' to MSG_END, into vrProcessBuffer.
+// Returns its length, or 0 if it is damaged, too long or incomplete. Such a
+// message must not be processed.
+static unsigned int uiReadMessage(void)
+{
+	unsigned int uiMsgIndex = 0, i;
+	unsigned char ucRxChar, started = 0, closed = 0, valid = 1;
+
+	// clear the old message, so that a short one can't pick up its digits
+	for(i=0;i<MAX_MESSAGE_SIZE;i++) vrProcessBuffer[i] = 0;
+
+	while(pdPASS == xQueueReceive(xQueueUARTRxBuffer,&ucRxChar,50))
+	{
+		if(ucRxChar == '<'){ // always the start of a message, drop anything before it
+			uiMsgIndex = 0;
+			started = 1;
+			closed = 0;
+			valid = 1;
+		}else if(ucRxChar == '>'){
+			closed = 1;
+		}
+
+		if(uiMsgIndex < MAX_MESSAGE_SIZE){
+			vrProcessBuffer[uiMsgIndex++] = ucRxChar;
+		}else{
+			valid = 0; // too long
+		}
+
+		if(ucRxChar == MSG_END){
+			return (started && closed && valid) ? uiMsgIndex : 0;
+		}
+	}
+
+	return 0; // timeout, the end of the message was lost
+}
+
 
 void vTaskCmdInterface(void* pvParameters )
 {
-	/** Index for the loops */
-	unsigned int uiMsgIndex;
-	unsigned char ucRxChar;
-
 	unsigned char ascii_ptr[5];
 	unsigned int hex_val,hex_val2;
 
@@ -41,20 +73,8 @@ void vTaskCmdInterface(void* pvParameters )
 	{
 		//Take the counting semaphore from the UART Handler and process command one by one
 		xSemaphoreTake(xSemaphoreRxUART,portMAX_DELAY);
-		uiMsgIndex = 0;
 
-		do
-		{
-			// Receive the commands from Queue
-			if(pdPASS == xQueueReceive(xQueueUARTRxBuffer,&ucRxChar,50))
-			{
-				vrProcessBuffer[uiMsgIndex++] =  ucRxChar;
-			}
-			else
-			{
-				; // Queue full and timeout
-			}
-		}while(ucRxChar != MSG_END);  // check for End of Termination
+		if(uiReadMessage() == 0) continue; // ignore bad message
 
 		hex_val = 0;
 		ascii_ptr[0]='0';ascii_ptr[1]='0';ascii_ptr[2]='0';ascii_ptr[3]='0';ascii_ptr[4]='0';
