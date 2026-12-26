@@ -1,0 +1,375 @@
+\doxysection{ss\+::configuration Class Reference}
+\hypertarget{classss_1_1configuration}{}\label{classss_1_1configuration}\index{ss::configuration@{ss::configuration}}
+
+
+{\ttfamily \#include $<$configuration.\+h$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1}{resolve\+\_\+type}} \{ \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a3bf55c72c0aceb07eb8605657ca7a6e5}{resolve\+\_\+writable}}
+, \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a62bc825b43b369f7d2b111a265c57dea}{resolve\+\_\+read\+\_\+only}}
+, \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a4258db84a67132d35b29a8e8920a3faf}{resolve\+\_\+dont\+\_\+care}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classss_1_1configuration_a1baac2e16c273abd1f31a5e4461e16d7}{configuration}} ()
+\item 
+\mbox{\hyperlink{classss_1_1configuration_ab455972bfc31a3ecd07df5619ec00259}{\texorpdfstring{$\sim$}{\string~}configuration}} ()
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a2282f9b05b8f6a939a1a65482525b153}{resolve\+\_\+name}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&name, \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&place, \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&sett\+\_\+name, \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1}{resolve\+\_\+type}} resolve) const
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a0aa2d62c7ee46361eedd52e34b189fef}{get\+\_\+setting}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&place, const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&sett\+\_\+name, \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&value, \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&type)
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a893644662516d755640a4f87ce3bb1ef}{set\+\_\+setting}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&place, const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&sett\+\_\+name, const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&value, const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&type)
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a619fdd771d2546f4bb3b83d62920335f}{force\+\_\+setting\+\_\+to\+\_\+be\+\_\+const}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&name)
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_ab3bcae0f13c2556fde682a2744efc82f}{setting\+\_\+defaults}} (bool we\+\_\+are\+\_\+setting\+\_\+defaults)
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a9b7dadbd0ceec80d223799a729eab6a1}{add\+\_\+storage}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&storage\+\_\+name, \mbox{\hyperlink{classss_1_1setting__storage}{setting\+\_\+storage}} \texorpdfstring{$\ast$}{*}store)
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a73989b235716591cf19be46995132289}{remove\+\_\+storage}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&storage\+\_\+name)
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a66f3107ada96192330773c9e78adfaaf}{remove\+\_\+all\+\_\+storages}} ()
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a1c849a5765759bb18ab225f8be468f74}{save}} ()
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a543b0ff12eab0e393a51ffb7a5e6470d}{copy\+\_\+into}} (\mbox{\hyperlink{classss_1_1configuration}{configuration}} \&other)
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a1c957bc7be5e7d2bd5aefe6ad029b621}{copy\+\_\+into\+\_\+no\+\_\+overwrite}} (\mbox{\hyperlink{classss_1_1configuration}{configuration}} \&other)
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_ad93d34b21ce609ee5d1b2093c4d2c9c7}{add\+\_\+default\+\_\+value}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&name, \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&value, const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&type)
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_aa2cf22ac53bf24805c8674e088dfb5f1}{get\+\_\+default\+\_\+value}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&name, \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&value, \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&type, bool \&has\+\_\+default) const
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_a83f5e3982823caf70a35aad98b80bdd0}{add\+\_\+enum\+\_\+value}} (const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&type, int \mbox{\hyperlink{structss_1_1enum__}{enum\+\_\+}}, const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&str)
+\item 
+const \mbox{\hyperlink{classss_1_1enum__holder}{enum\+\_\+holder}} \& \mbox{\hyperlink{classss_1_1configuration_a51a5063c39c3c37246b9c2fd89aa9086}{enum\+\_\+holder\+\_\+}} () const
+\item 
+void \mbox{\hyperlink{classss_1_1configuration_afffac280d4e631fa88834bf1b38807d9}{set\+\_\+error\+\_\+handler}} (\mbox{\hyperlink{namespacess_a986942db4bc1b30355e8458addc134df}{error\+\_\+handler\+\_\+func}} func)
+\item 
+\mbox{\hyperlink{namespacess_a986942db4bc1b30355e8458addc134df}{error\+\_\+handler\+\_\+func}} \mbox{\hyperlink{classss_1_1configuration_aa368b58980eac0db6d602622c6aee9a2}{get\+\_\+error\+\_\+handler}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classss_1_1configuration}{configuration}} \& \mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{def}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1}\index{ss::configuration@{ss::configuration}!resolve\_type@{resolve\_type}}
+\index{resolve\_type@{resolve\_type}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{resolve\_type}{resolve\_type}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1} 
+enum \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1}{ss\+::configuration\+::resolve\+\_\+type}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{resolve\_writable@{resolve\_writable}!ss::configuration@{ss::configuration}}\index{ss::configuration@{ss::configuration}!resolve\_writable@{resolve\_writable}}}\Hypertarget{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a3bf55c72c0aceb07eb8605657ca7a6e5}\label{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a3bf55c72c0aceb07eb8605657ca7a6e5} 
+resolve\+\_\+writable&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{resolve\_read\_only@{resolve\_read\_only}!ss::configuration@{ss::configuration}}\index{ss::configuration@{ss::configuration}!resolve\_read\_only@{resolve\_read\_only}}}\Hypertarget{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a62bc825b43b369f7d2b111a265c57dea}\label{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a62bc825b43b369f7d2b111a265c57dea} 
+resolve\+\_\+read\+\_\+only&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{resolve\_dont\_care@{resolve\_dont\_care}!ss::configuration@{ss::configuration}}\index{ss::configuration@{ss::configuration}!resolve\_dont\_care@{resolve\_dont\_care}}}\Hypertarget{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a4258db84a67132d35b29a8e8920a3faf}\label{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a4258db84a67132d35b29a8e8920a3faf} 
+resolve\+\_\+dont\+\_\+care&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classss_1_1configuration_a1baac2e16c273abd1f31a5e4461e16d7}\index{ss::configuration@{ss::configuration}!configuration@{configuration}}
+\index{configuration@{configuration}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{configuration()}{configuration()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a1baac2e16c273abd1f31a5e4461e16d7} 
+ss\+::configuration\+::configuration (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classss_1_1configuration_ab455972bfc31a3ecd07df5619ec00259}\index{ss::configuration@{ss::configuration}!````~configuration@{\texorpdfstring{$\sim$}{\string~}configuration}}
+\index{````~configuration@{\texorpdfstring{$\sim$}{\string~}configuration}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}configuration()}{\string~configuration()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_ab455972bfc31a3ecd07df5619ec00259} 
+ss\+::configuration\+::\texorpdfstring{$\sim$}{\string~}configuration (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=325pt]{classss_1_1configuration_ab455972bfc31a3ecd07df5619ec00259_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classss_1_1configuration_ad93d34b21ce609ee5d1b2093c4d2c9c7}\index{ss::configuration@{ss::configuration}!add\_default\_value@{add\_default\_value}}
+\index{add\_default\_value@{add\_default\_value}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{add\_default\_value()}{add\_default\_value()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_ad93d34b21ce609ee5d1b2093c4d2c9c7} 
+void ss\+::configuration\+::add\+\_\+default\+\_\+value (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{name}{, }\item[{\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{value}{, }\item[{const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&}]{type}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classss_1_1configuration_a83f5e3982823caf70a35aad98b80bdd0}\index{ss::configuration@{ss::configuration}!add\_enum\_value@{add\_enum\_value}}
+\index{add\_enum\_value@{add\_enum\_value}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{add\_enum\_value()}{add\_enum\_value()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a83f5e3982823caf70a35aad98b80bdd0} 
+void ss\+::configuration\+::add\+\_\+enum\+\_\+value (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&}]{type}{, }\item[{int}]{enum\+\_\+}{, }\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{str}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_a83f5e3982823caf70a35aad98b80bdd0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_a9b7dadbd0ceec80d223799a729eab6a1}\index{ss::configuration@{ss::configuration}!add\_storage@{add\_storage}}
+\index{add\_storage@{add\_storage}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{add\_storage()}{add\_storage()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a9b7dadbd0ceec80d223799a729eab6a1} 
+void ss\+::configuration\+::add\+\_\+storage (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{storage\+\_\+name}{, }\item[{\mbox{\hyperlink{classss_1_1setting__storage}{setting\+\_\+storage}} \texorpdfstring{$\ast$}{*}}]{store}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_a9b7dadbd0ceec80d223799a729eab6a1_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_a543b0ff12eab0e393a51ffb7a5e6470d}\index{ss::configuration@{ss::configuration}!copy\_into@{copy\_into}}
+\index{copy\_into@{copy\_into}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{copy\_into()}{copy\_into()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a543b0ff12eab0e393a51ffb7a5e6470d} 
+void ss\+::configuration\+::copy\+\_\+into (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classss_1_1configuration}{configuration}} \&}]{other}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_a543b0ff12eab0e393a51ffb7a5e6470d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_a1c957bc7be5e7d2bd5aefe6ad029b621}\index{ss::configuration@{ss::configuration}!copy\_into\_no\_overwrite@{copy\_into\_no\_overwrite}}
+\index{copy\_into\_no\_overwrite@{copy\_into\_no\_overwrite}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{copy\_into\_no\_overwrite()}{copy\_into\_no\_overwrite()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a1c957bc7be5e7d2bd5aefe6ad029b621} 
+void ss\+::configuration\+::copy\+\_\+into\+\_\+no\+\_\+overwrite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classss_1_1configuration}{configuration}} \&}]{other}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_a1c957bc7be5e7d2bd5aefe6ad029b621_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}\index{ss::configuration@{ss::configuration}!def@{def}}
+\index{def@{def}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{def()}{def()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0} 
+\mbox{\hyperlink{classss_1_1configuration}{configuration}} \& ss\+::configuration\+::def (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_a51a5063c39c3c37246b9c2fd89aa9086}\index{ss::configuration@{ss::configuration}!enum\_holder\_@{enum\_holder\_}}
+\index{enum\_holder\_@{enum\_holder\_}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{enum\_holder\_()}{enum\_holder\_()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a51a5063c39c3c37246b9c2fd89aa9086} 
+const \mbox{\hyperlink{classss_1_1enum__holder}{enum\+\_\+holder}} \& ss\+::configuration\+::enum\+\_\+holder\+\_\+ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classss_1_1configuration_a619fdd771d2546f4bb3b83d62920335f}\index{ss::configuration@{ss::configuration}!force\_setting\_to\_be\_const@{force\_setting\_to\_be\_const}}
+\index{force\_setting\_to\_be\_const@{force\_setting\_to\_be\_const}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{force\_setting\_to\_be\_const()}{force\_setting\_to\_be\_const()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a619fdd771d2546f4bb3b83d62920335f} 
+void ss\+::configuration\+::force\+\_\+setting\+\_\+to\+\_\+be\+\_\+const (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{name}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_a619fdd771d2546f4bb3b83d62920335f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_aa2cf22ac53bf24805c8674e088dfb5f1}\index{ss::configuration@{ss::configuration}!get\_default\_value@{get\_default\_value}}
+\index{get\_default\_value@{get\_default\_value}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{get\_default\_value()}{get\_default\_value()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_aa2cf22ac53bf24805c8674e088dfb5f1} 
+void ss\+::configuration\+::get\+\_\+default\+\_\+value (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{name}{, }\item[{\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{value}{, }\item[{\mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&}]{type}{, }\item[{bool \&}]{has\+\_\+default}{}\end{DoxyParamCaption}) const}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=312pt]{classss_1_1configuration_aa2cf22ac53bf24805c8674e088dfb5f1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_aa368b58980eac0db6d602622c6aee9a2}\index{ss::configuration@{ss::configuration}!get\_error\_handler@{get\_error\_handler}}
+\index{get\_error\_handler@{get\_error\_handler}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{get\_error\_handler()}{get\_error\_handler()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_aa368b58980eac0db6d602622c6aee9a2} 
+\mbox{\hyperlink{namespacess_a986942db4bc1b30355e8458addc134df}{error\+\_\+handler\+\_\+func}} ss\+::configuration\+::get\+\_\+error\+\_\+handler (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_aa368b58980eac0db6d602622c6aee9a2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_a0aa2d62c7ee46361eedd52e34b189fef}\index{ss::configuration@{ss::configuration}!get\_setting@{get\_setting}}
+\index{get\_setting@{get\_setting}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{get\_setting()}{get\_setting()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a0aa2d62c7ee46361eedd52e34b189fef} 
+void ss\+::configuration\+::get\+\_\+setting (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{place}{, }\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{sett\+\_\+name}{, }\item[{\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{value}{, }\item[{\mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&}]{type}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_a0aa2d62c7ee46361eedd52e34b189fef_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=329pt]{classss_1_1configuration_a0aa2d62c7ee46361eedd52e34b189fef_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_a66f3107ada96192330773c9e78adfaaf}\index{ss::configuration@{ss::configuration}!remove\_all\_storages@{remove\_all\_storages}}
+\index{remove\_all\_storages@{remove\_all\_storages}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{remove\_all\_storages()}{remove\_all\_storages()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a66f3107ada96192330773c9e78adfaaf} 
+void ss\+::configuration\+::remove\+\_\+all\+\_\+storages (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=337pt]{classss_1_1configuration_a66f3107ada96192330773c9e78adfaaf_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_a73989b235716591cf19be46995132289}\index{ss::configuration@{ss::configuration}!remove\_storage@{remove\_storage}}
+\index{remove\_storage@{remove\_storage}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{remove\_storage()}{remove\_storage()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a73989b235716591cf19be46995132289} 
+void ss\+::configuration\+::remove\+\_\+storage (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{storage\+\_\+name}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_a73989b235716591cf19be46995132289_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=304pt]{classss_1_1configuration_a73989b235716591cf19be46995132289_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_a2282f9b05b8f6a939a1a65482525b153}\index{ss::configuration@{ss::configuration}!resolve\_name@{resolve\_name}}
+\index{resolve\_name@{resolve\_name}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{resolve\_name()}{resolve\_name()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a2282f9b05b8f6a939a1a65482525b153} 
+void ss\+::configuration\+::resolve\+\_\+name (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{name}{, }\item[{\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{place}{, }\item[{\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{sett\+\_\+name}{, }\item[{\mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1}{resolve\+\_\+type}}}]{resolve}{}\end{DoxyParamCaption}) const}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=304pt]{classss_1_1configuration_a2282f9b05b8f6a939a1a65482525b153_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=329pt]{classss_1_1configuration_a2282f9b05b8f6a939a1a65482525b153_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_a1c849a5765759bb18ab225f8be468f74}\index{ss::configuration@{ss::configuration}!save@{save}}
+\index{save@{save}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{save()}{save()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a1c849a5765759bb18ab225f8be468f74} 
+void ss\+::configuration\+::save (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_a1c849a5765759bb18ab225f8be468f74_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_afffac280d4e631fa88834bf1b38807d9}\index{ss::configuration@{ss::configuration}!set\_error\_handler@{set\_error\_handler}}
+\index{set\_error\_handler@{set\_error\_handler}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{set\_error\_handler()}{set\_error\_handler()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_afffac280d4e631fa88834bf1b38807d9} 
+void ss\+::configuration\+::set\+\_\+error\+\_\+handler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacess_a986942db4bc1b30355e8458addc134df}{error\+\_\+handler\+\_\+func}}}]{func}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=329pt]{classss_1_1configuration_afffac280d4e631fa88834bf1b38807d9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_a893644662516d755640a4f87ce3bb1ef}\index{ss::configuration@{ss::configuration}!set\_setting@{set\_setting}}
+\index{set\_setting@{set\_setting}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{set\_setting()}{set\_setting()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_a893644662516d755640a4f87ce3bb1ef} 
+void ss\+::configuration\+::set\+\_\+setting (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{place}{, }\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{sett\+\_\+name}{, }\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{value}{, }\item[{const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&}]{type}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classss_1_1configuration_a893644662516d755640a4f87ce3bb1ef_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=329pt]{classss_1_1configuration_a893644662516d755640a4f87ce3bb1ef_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1configuration_ab3bcae0f13c2556fde682a2744efc82f}\index{ss::configuration@{ss::configuration}!setting\_defaults@{setting\_defaults}}
+\index{setting\_defaults@{setting\_defaults}!ss::configuration@{ss::configuration}}
+\doxysubsubsection{\texorpdfstring{setting\_defaults()}{setting\_defaults()}}
+{\footnotesize\ttfamily \label{classss_1_1configuration_ab3bcae0f13c2556fde682a2744efc82f} 
+void ss\+::configuration\+::setting\+\_\+defaults (\begin{DoxyParamCaption}\item[{bool}]{we\+\_\+are\+\_\+setting\+\_\+defaults}{}\end{DoxyParamCaption})}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+settings\+Adapter/ss/\mbox{\hyperlink{settings_adapter_2ss_2configuration_8h}{configuration.\+h}}\item 
+settings\+Adapter/ss\+\_\+src/\mbox{\hyperlink{configuration_8cpp}{configuration.\+cpp}}\end{DoxyCompactItemize}

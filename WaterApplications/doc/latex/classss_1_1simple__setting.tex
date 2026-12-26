@@ -1,0 +1,140 @@
+\doxysection{ss\+::simple\+\_\+setting Class Reference}
+\hypertarget{classss_1_1simple__setting}{}\label{classss_1_1simple__setting}\index{ss::simple\_setting@{ss::simple\_setting}}
+
+
+{\ttfamily \#include $<$setting.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classss_1_1simple__setting_a921908baf6808fd0eb6063e2da3bea34}{simple\+\_\+setting}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&\mbox{\hyperlink{classss_1_1simple__setting_aa91106f99da7c5e39d0ccc1b5ecdef8a}{name}}, \mbox{\hyperlink{classss_1_1configuration}{configuration}} \&\mbox{\hyperlink{classss_1_1simple__setting_a70d492190282ed22a246d85fb41dea61}{conf}}=\mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{configuration\+::def}}(), bool is\+\_\+const=false)
+\item 
+\mbox{\hyperlink{classss_1_1simple__setting_a9a50beca203c3721af39fcece5a7a85f}{\texorpdfstring{$\sim$}{\string~}simple\+\_\+setting}} ()
+\item 
+{\footnotesize template$<$class type$>$ }\\\mbox{\hyperlink{classss_1_1simple__setting_a8f682ce36c9bf1de75f0d425f227d787}{operator type}} () const
+\item 
+{\footnotesize template$<$class type$>$ }\\\mbox{\hyperlink{classss_1_1simple__setting}{self\+\_\+type}} \& \mbox{\hyperlink{classss_1_1simple__setting_aaf1e174afb397bf4352f2da30331175a}{operator=}} (const type \&val)
+\item 
+\mbox{\hyperlink{classss_1_1simple__setting}{self\+\_\+type}} \& \mbox{\hyperlink{classss_1_1simple__setting_a6580e2ec43a94354b9afcff877dd0ac2}{operator=}} (const \mbox{\hyperlink{classss_1_1simple__setting}{self\+\_\+type}} \&other)
+\item 
+const \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classss_1_1simple__setting_a705535b3af75b8d11f7edfb5d7047604}{c\+\_\+str}} () const
+\item 
+const \mbox{\hyperlink{classss_1_1configuration}{configuration}} \& \mbox{\hyperlink{classss_1_1simple__setting_a70d492190282ed22a246d85fb41dea61}{conf}} () const
+\item 
+const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \& \mbox{\hyperlink{classss_1_1simple__setting_a68f2d351d6acc55bba4fa882da0b89c2}{place}} () const
+\item 
+const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \& \mbox{\hyperlink{classss_1_1simple__setting_aa91106f99da7c5e39d0ccc1b5ecdef8a}{name}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+represents a setting, with an unknown type, like setting("{}some\+\_\+name"{})
+
+The type of the setting is known only when used\+:
+
+// get string name = setting("{}user.\+name"{}); // type string string pass = setting("{}user.\+passw"{}); // type string long retries = setting("{}app.\+retries"{}); // type long
+
+// set setting("{}app.\+retries"{}) = 5; // type int setting("{}user.\+name"{}) = "{}\+John"{}; // type string setting("{}user.\+passw"{}) = "{}secret"{}; // type string
+
+\begin{DoxyRemark}{Remarks}
+
+\end{DoxyRemark}
+When you need to convert a setting to a C-\/string, use the .\doxylink{classss_1_1simple__setting_a705535b3af75b8d11f7edfb5d7047604}{c\+\_\+str()} function. However, use this with caution, since the returned value is temporary and will be destroyed when the setting goes out of scope. So, you should use this only to pass a value to a function (and the returned value will be destroyed after the function ends)
+
+Example\+: // ... function prototype details Get\+User\+Details(const char \texorpdfstring{$\ast$}{*} username);
+
+// // good usage
+
+details d = Get\+User\+Details(setting("{}user.\+name"{}).\doxylink{classss_1_1simple__setting_a705535b3af75b8d11f7edfb5d7047604}{c\+\_\+str()} );
+
+// bad usage const char \texorpdfstring{$\ast$}{*} username = setting("{}user.\+name"{}).\doxylink{classss_1_1simple__setting_a705535b3af75b8d11f7edfb5d7047604}{c\+\_\+str()}; // ... at this point, username points to uninitialized memory details d = Get\+User\+Details(username); 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classss_1_1simple__setting_a921908baf6808fd0eb6063e2da3bea34}\index{ss::simple\_setting@{ss::simple\_setting}!simple\_setting@{simple\_setting}}
+\index{simple\_setting@{simple\_setting}!ss::simple\_setting@{ss::simple\_setting}}
+\doxysubsubsection{\texorpdfstring{simple\_setting()}{simple\_setting()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__setting_a921908baf6808fd0eb6063e2da3bea34} 
+ss\+::simple\+\_\+setting\+::simple\+\_\+setting (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{name}{, }\item[{\mbox{\hyperlink{classss_1_1configuration}{configuration}} \&}]{conf}{ = {\ttfamily \mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{configuration\+::def}}()}, }\item[{bool}]{is\+\_\+const}{ = {\ttfamily false}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=319pt]{classss_1_1simple__setting_a921908baf6808fd0eb6063e2da3bea34_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1simple__setting_a9a50beca203c3721af39fcece5a7a85f}\index{ss::simple\_setting@{ss::simple\_setting}!````~simple\_setting@{\texorpdfstring{$\sim$}{\string~}simple\_setting}}
+\index{````~simple\_setting@{\texorpdfstring{$\sim$}{\string~}simple\_setting}!ss::simple\_setting@{ss::simple\_setting}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}simple\_setting()}{\string~simple\_setting()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__setting_a9a50beca203c3721af39fcece5a7a85f} 
+ss\+::simple\+\_\+setting\+::\texorpdfstring{$\sim$}{\string~}simple\+\_\+setting (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classss_1_1simple__setting_a705535b3af75b8d11f7edfb5d7047604}\index{ss::simple\_setting@{ss::simple\_setting}!c\_str@{c\_str}}
+\index{c\_str@{c\_str}!ss::simple\_setting@{ss::simple\_setting}}
+\doxysubsubsection{\texorpdfstring{c\_str()}{c\_str()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__setting_a705535b3af75b8d11f7edfb5d7047604} 
+const \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} ss\+::simple\+\_\+setting\+::c\+\_\+str (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classss_1_1simple__setting_a70d492190282ed22a246d85fb41dea61}\index{ss::simple\_setting@{ss::simple\_setting}!conf@{conf}}
+\index{conf@{conf}!ss::simple\_setting@{ss::simple\_setting}}
+\doxysubsubsection{\texorpdfstring{conf()}{conf()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__setting_a70d492190282ed22a246d85fb41dea61} 
+const \mbox{\hyperlink{classss_1_1configuration}{configuration}} \& ss\+::simple\+\_\+setting\+::conf (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{classss_1_1simple__setting_a70d492190282ed22a246d85fb41dea61_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1simple__setting_aa91106f99da7c5e39d0ccc1b5ecdef8a}\index{ss::simple\_setting@{ss::simple\_setting}!name@{name}}
+\index{name@{name}!ss::simple\_setting@{ss::simple\_setting}}
+\doxysubsubsection{\texorpdfstring{name()}{name()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__setting_aa91106f99da7c5e39d0ccc1b5ecdef8a} 
+const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \& ss\+::simple\+\_\+setting\+::name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{classss_1_1simple__setting_aa91106f99da7c5e39d0ccc1b5ecdef8a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1simple__setting_a8f682ce36c9bf1de75f0d425f227d787}\index{ss::simple\_setting@{ss::simple\_setting}!operator type@{operator type}}
+\index{operator type@{operator type}!ss::simple\_setting@{ss::simple\_setting}}
+\doxysubsubsection{\texorpdfstring{operator type()}{operator type()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__setting_a8f682ce36c9bf1de75f0d425f227d787} 
+template$<$class type$>$ \\
+ss\+::simple\+\_\+setting\+::operator type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classss_1_1simple__setting_a6580e2ec43a94354b9afcff877dd0ac2}\index{ss::simple\_setting@{ss::simple\_setting}!operator=@{operator=}}
+\index{operator=@{operator=}!ss::simple\_setting@{ss::simple\_setting}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classss_1_1simple__setting_a6580e2ec43a94354b9afcff877dd0ac2} 
+\mbox{\hyperlink{classss_1_1simple__setting}{self\+\_\+type}} \& ss\+::simple\+\_\+setting\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classss_1_1simple__setting}{self\+\_\+type}} \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classss_1_1simple__setting_aaf1e174afb397bf4352f2da30331175a}\index{ss::simple\_setting@{ss::simple\_setting}!operator=@{operator=}}
+\index{operator=@{operator=}!ss::simple\_setting@{ss::simple\_setting}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classss_1_1simple__setting_aaf1e174afb397bf4352f2da30331175a} 
+template$<$class type$>$ \\
+\mbox{\hyperlink{classss_1_1simple__setting}{self\+\_\+type}} \& ss\+::simple\+\_\+setting\+::operator= (\begin{DoxyParamCaption}\item[{const type \&}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classss_1_1simple__setting_a68f2d351d6acc55bba4fa882da0b89c2}\index{ss::simple\_setting@{ss::simple\_setting}!place@{place}}
+\index{place@{place}!ss::simple\_setting@{ss::simple\_setting}}
+\doxysubsubsection{\texorpdfstring{place()}{place()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__setting_a68f2d351d6acc55bba4fa882da0b89c2} 
+const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \& ss\+::simple\+\_\+setting\+::place (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+settings\+Adapter/ss/\mbox{\hyperlink{setting_8h}{setting.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,38 @@
+\doxysection{type2control.\+h}
+\hypertarget{_i_o_com_2type2control_8h_source}{}\label{_i_o_com_2type2control_8h_source}\index{IOCom/type2control.h@{IOCom/type2control.h}}
+\mbox{\hyperlink{_i_o_com_2type2control_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ TYPE2CONTROL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ TYPE2CONTROL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \#include\ "{}sdio/sdio.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{commands_8h}{sdio/commands.h}}"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtype2control_ad80b9426432c4bdce4610c566f63a102}{type2control}}}
+\DoxyCodeLine{00009\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ \ \ \ \ \mbox{\hyperlink{classtype2control_ad80b9426432c4bdce4610c566f63a102}{type2control}}();}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtype2control_a6c7d0fc5be9f8486cc71bf7b576f1c20}{load\_type\_2\_config}}();}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtype2control_af8857ecd87ea7a2d60fa4cf39be5bfb9}{set\_productionMode}}(\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ mode);\ \textcolor{comment}{//\ start-\/stop}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtype2control_a09c2a50268833bb5657d89937b642b96}{set\_temperature\_comp}}(std::string\ stat);}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{void}\ set\_type2\_system();\ \ \textcolor{comment}{//\ disable-\/enable}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_output\_settings();}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{void}\ set\_type2\_output(\mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392b}{type2\_OutId}}\ select,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ doID);\ \textcolor{comment}{//\ valve-\/relay\ id\ set.}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_input\_settings();}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ set\_type2\_input(\mbox{\hyperlink{commands_8h_aa955e9e49eb1a4fb2ed22849852ee9df}{type2\_InputId}}\ select,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ diID);\ \textcolor{comment}{//\ pressure\ sensor}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_timing();}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ set\_type2\_timings(\mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99}{type2\_timing}}\ select,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ value);\ \textcolor{comment}{//\ function\ timing}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_conductivity\_settings();}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00028\ \ \ \ \ std::string\ temp\_comp\_;}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{bool}\ sys\_t2\_enable\_=\textcolor{keyword}{false};}
+\DoxyCodeLine{00030\ \};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ TYPE2CONTROL\_H}}
+
+\end{DoxyCode}

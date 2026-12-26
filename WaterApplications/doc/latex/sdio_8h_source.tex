@@ -1,0 +1,196 @@
+\doxysection{sdio.\+h}
+\hypertarget{sdio_8h_source}{}\label{sdio_8h_source}\index{IOCom/sdio/sdio.h@{IOCom/sdio/sdio.h}}
+\mbox{\hyperlink{sdio_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CIO\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CIO\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \#include\ <functional>}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \#include\ <map>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{cserialio_8h}{cserialio.h}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}../include/SDIO/iosyscontrol.h"{}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{leakdetector_8h}{leakdetector.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{level__control_8h}{level\_control.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}type2control.h"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{type1control_8h}{type1control.h}}"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sysinfo_8h}{sysinfo.h}}"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ NONCOPYABLE(Type)\ Type(const\ Type\&)=delete;\ Type\&\ operator=(const\ Type\&)=delete}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }QObject;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{class\ }CSDIO}
+\DoxyCodeLine{00022\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \mbox{\hyperlink{sdio_8h_a5a3dc98c8a6adbd1ffae6972e5439cee}{NONCOPYABLE}}(CSDIO);}
+\DoxyCodeLine{00024\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00025\ \ \ \ \ CSDIO();}
+\DoxyCodeLine{00026\ \ \ \ \ \string~CSDIO();}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//\ enum\ IO\_EVENT\{}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ EVENT\_CONNECTED,}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ EVENT\_DISCONNECTED,}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ EVENT\_VERSION\_INFO}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{comment}{//\ \};}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ typedef\ std::function<void\ (IO\_EVENT,\ std::string)>\ IO\_EVENT\_HANDLER;}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a2f1458f8eb082c8c70697eb495939708}{register\_event\_handler}}(\textcolor{keyword}{const}\ std::string\&\ uid,\ \mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IOSysControl::IO\_EVENT\_HANDLER}}\ handler)\{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ io\_event\_callback\_[uid]\ =\ handler;}
+\DoxyCodeLine{00041\ \ \ \ \ \}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_aa5f328e2d91d2380e9739d5116f6f656}{clear\_event\_handler}}(\textcolor{keyword}{const}\ std::string\&\ uid)\{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(!io\_event\_callback\_.empty()\ \&\&\ io\_event\_callback\_.find(uid)\ !=\ io\_event\_callback\_.end())}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ io\_event\_callback\_.erase(uid);}
+\DoxyCodeLine{00046\ \ \ \ \ \}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ enum\ class\ control\{}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ CONTROL\_UNDEFINED,}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ CONTROL\_OFF,}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ CONTROL\_ON,}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ CONTROL\_RINSING,}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ CONTROL\_DISINFECTION}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{comment}{//\ \};}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ enum\ class\ type2\_OutId\{}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ FEEDWATER\_PRESSURE\_PUMP,}}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ FEEDWATER\_VALVE,}}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ RO\_PUMP,}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ RINSING\_VALVE,}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ DIVERSION\_VALVE,}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ PERMIAT\_VALVE,}}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ EDI}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{comment}{//\ \};}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{comment}{//\ enum\ class\ type2\_InputId\{}}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ PRESSURE\_SENSOR}}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ \};}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{comment}{//\ enum\ class\ type2\_timing\{}}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ RINSING\_VALVE\_ON\_TIME,}}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ DIVERSION\_VALVE\_ON\_TIME,}}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ DIVERSION\_VALVE\_OFF\_TIME,}}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ PRESSURE\_BUILD\_TIME}}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{comment}{//\ \};}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267}{type1\_OutId}}\{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267ab6739f53979b04e981e9b8abf35369c3}{TANK\_PRESSURE\_PUMP}},}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a16e4398580a3189b27b4a9e5fc6bb093}{FEEDWATER\_VALVE}},}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a9358778e9fb4a5276a1b98d9917fc87e}{ULTRA\_PURE\_PUMP}},}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267ae21fb4c982147b1dce8f0a9bcac9afd8}{UV\_LIGHT}},}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267aafc2773194aff57de07b499a91ae4681}{RINSING\_VALVE}},}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a47901e3cbda46f1c4e552d1c77b02ef9}{PRODUCT\_VALVE}}}
+\DoxyCodeLine{00086\ \ \ \ \ \};}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017}{type1\_timing}}\{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a13a1d92ee94aae8b5673cbed10cdeb4f}{DISPENCING\_COUNT}},}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a12df1b043ac42099930948c9aff5280e}{RECURSION\_RUN\_TIME}},}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017af569509c23cccab298cd97133ad34636}{RECURSION\_PAUSE\_TIME}},}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a6b3b5ad27731b19ef14c17097215c5ce}{T1\_RINSING\_VALVE\_ON\_TIME}}}
+\DoxyCodeLine{00094\ \ \ \ \ \};}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219ee}{type1\_function}}\{}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea785165142f4501778b39e8843361842e}{CONTROL\_UNDEFINED}},}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219eeafa177138f94a7ea01f549b1aa7893d03}{SYSTEM}},}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea65ef91313d4ee7c866a1c9afb4c7853b}{RECURSION}},}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea6994206aa5146e62315e61b6ecf6f56b}{TOC}}}
+\DoxyCodeLine{00101\ \ \ \ \ \};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a0d0a74ee77d308f21c21bd5629022560}{enable\_leak\_detection}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ value);}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a989ba04fb0d81e3ec2768abc528f3f41}{ack\_leak\_alarm}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a8d9da04dff5c6dacf43f869e2d5a86ab}{set\_digital\_output}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ value);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a4390e9b9d300eaac9b7bfa4efd56e9b9}{ack\_uvfb\_alarm}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a4911be243d37129fd297898677d7d8f2}{enable\_cell\_measurement}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ value);}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_ae1c330a15218800b2d96314bc19f5bcf}{enable\_cell\_temperature\_comp}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ value);}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_aaffba1361a4f140ed178f26cecd8d8fb}{enable\_dispaly\_cell\_data}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ value);}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_af3b318ca8111c37ab97bb25d986b835e}{calibrate\_cell\_constant}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_aab4f70e778d863067495acd8d590d761}{set\_cell\_referance\_resistor}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a94545a214dca2c8c94fd813580e7fa45}{set\_temperature\_referance\_resistor}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{comment}{//-\/-\/-\/-\/type\ 2\ production\ control}}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{comment}{//\ void\ set\_type2\_system(control\ mode);\ //enable-\/disable}}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{comment}{//\ void\ set\_productionMode(control\ mode);\ //\ start-\/stop}}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{comment}{//\ void\ set\_type2\_output(type2\_OutId\ select,\ unsigned\ int\ doID);\ //\ valve-\/relay\ id\ set.}}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{comment}{//\ void\ set\_type2\_input(type2\_InputId\ select,\ unsigned\ int\ diID);\ //\ pressure\ sensor}}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ void\ set\_type2\_timings(type2\_timing\ select,\ unsigned\ int\ value);\ //\ function\ timing}}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{comment}{//-\/-\/-\/-\/type\ 1\ production\ control}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a69f8576a58c55b80eac6b119395042dc}{set\_type1\_system\_function}}(\mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219ee}{type1\_function}}\ fnc,\ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ mode);}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a1ab3c0d3fb0a872a75233951744eb648}{set\_dispenceMode}}(\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ mode);}
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a9c9c21b44f14823d7f55b3e3d0c080de}{set\_type1\_output}}(\mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267}{type1\_OutId}}\ select,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ doID);}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a7167d60b85cd30f8b44b4ef9064def3b}{set\_type1\_timings}}(\mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017}{type1\_timing}}\ select,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ value);}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{comment}{//==========================}}
+\DoxyCodeLine{00142\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a31bcc425509a46a3c5214933d6e0aa83}{ini}}();}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a1215b666c6a6c985894846eaee27d7c8}{fini}}();}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_aa01d62dc39abb60d71354503a1904259}{get\_sys\_info}}(std::string\ query);}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_aac15200d685db8c2c62755f0f42db5c6}{set\_sys\_info}}(std::string\ infoType,\ std::string\ info);}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a8a3148cc317284b5a0e73acc7bfcf4da}{get\_port\_list}}(std::string\ \&portList);}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a555e2fbb8fe328b55c2edeb67584b3d3}{enable\_digital\_output}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ value);}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a37786b4c095a7641c699c00546b0d740}{enable\_uvfb\_detection}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ value);}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_s_d_i_o_a7992d97f36fe478d38180ddfcdf47eb5}{enable\_temp\_comp}}(std::string\ stat);}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{comment}{//\ void\ set\_on\_interrupt\_handler(void\ *handler);}}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{comment}{//\ void\ clr\_on\_interrupt\_handler()\ \{on\_interrupt\_event\_handler\_\ =\ NULL;\}}}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00157\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_io\_settings();}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordtype}{void}\ send\_ack(std::string\ data);}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_com\_read(std::string\ packet);}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_com\_error(std::string\ error\_string);}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_com\_event(\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IOSysControl::IO\_EVENT}}\ event,\ std::string\ eventInfo);}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keyword}{static}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ CSDIO\ \mbox{\hyperlink{class_c_s_d_i_o_ae50adcfcdd2239ad850ee7bd9b787700}{instance\_}};}
+\DoxyCodeLine{00167\ \ \ \ \ \mbox{\hyperlink{class_c_serial_interface}{CSerialInterface}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a1446939a0572df033e0a91d07aca6049}{io\_device\_}};}
+\DoxyCodeLine{00168\ \ \ \ \ \mbox{\hyperlink{classtype2control}{type2control}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a8e8f70398707a51cf523e5b88fe19bcb}{tp2\_}};}
+\DoxyCodeLine{00169\ \ \ \ \ \mbox{\hyperlink{classlevel__control}{level\_control}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_s_d_i_o_a6e6ccc6cfd02ecdd3d6945ce30464579}{level\_}};}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{comment}{//\ QObject*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ on\_interrupt\_event\_handler\_;}}
+\DoxyCodeLine{00173\ \ \ \ \ std::map<std::string,\ IOSysControl::IO\_EVENT\_HANDLER>\ io\_event\_callback\_;}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \ \ \ \ std::string\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ com\_port\_;}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ baud\_rate\_;}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ state\_=\textcolor{keyword}{false};}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00180\ \ \ \ \ \mbox{\hyperlink{classleakdetector}{leakdetector}}\ \ \ \ lkdtr\_;}
+\DoxyCodeLine{00181\ \ \ \ \ \mbox{\hyperlink{classtype1control}{type1control}}\ \ \ \ tp1\_;}
+\DoxyCodeLine{00182\ \ \ \ \ \mbox{\hyperlink{classsysinfo}{sysinfo}}\ \ \ \ \ \ \ \ \ sysinfo\_;}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{keywordtype}{void}\ configure\_system\_output();}
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{keywordtype}{void}\ set\_all\_output\_lo();}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordtype}{void}\ test\_output\_hi();}
+\DoxyCodeLine{00187\ \};}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CIO\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,12 @@
+../src/drivers/output.c:61:9:Out_status_LED_Initialise	16	static
+../src/drivers/output.c:71:9:set_LED	16	static
+../src/drivers/output.c:84:9:Out_UV2_UV3_Initialise	16	static
+../src/drivers/output.c:94:9:set_UV2_UV3	16	static
+../src/drivers/output.c:108:9:Out_MCZ33996_Initialise	16	static
+../src/drivers/output.c:118:9:set_MCZ33996	16	static
+../src/drivers/output.c:133:9:Out_AD1118_Initialise	16	static
+../src/drivers/output.c:143:9:set_AD1118	16	static
+../src/drivers/output.c:158:9:Out_DG409_Initialise	16	static
+../src/drivers/output.c:168:9:set_DG409	16	static
+../src/drivers/output.c:183:9:Out_L7978L_Initialise	16	static
+../src/drivers/output.c:193:9:set_L7978L	16	static

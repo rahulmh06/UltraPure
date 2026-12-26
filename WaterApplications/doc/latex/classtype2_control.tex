@@ -1,0 +1,251 @@
+\doxysection{type2\+Control Class Reference}
+\hypertarget{classtype2_control}{}\label{classtype2_control}\index{type2Control@{type2Control}}
+
+
+{\ttfamily \#include $<$type2control.\+h$>$}
+
+
+
+Inheritance diagram for type2\+Control\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=152pt]{classtype2_control__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for type2\+Control\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=152pt]{classtype2_control__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classtype2_control_ae1c2fe62f224ea7f652e61c91e78fa24}{t2\+Status\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classtype2_control_a21164b8e46682338f8635b0bfb7e905f}{t2\+Timing\+Changed}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classtype2_control_ab42d1f687947c48b0dd09b78af993fa9}{type2\+Control}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+\mbox{\hyperlink{classtype2_control_a343c2b649cbba95ed3c21d3031ea7318}{\texorpdfstring{$\sim$}{\string~}type2\+Control}} ()
+\item 
+void \mbox{\hyperlink{classtype2_control_a551c37091cf81dbfae22c11bf82bbc4d}{start}} ()
+\item 
+void \mbox{\hyperlink{classtype2_control_a45a555e960ad79cc358bd1eb231ee4ba}{stop}} ()
+\item 
+void \mbox{\hyperlink{classtype2_control_a8bc7a6100eb3b6243bd4f3f33c3273f7}{io\+\_\+event\+\_\+handler}} (\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IOSys\+Control\+::\+IO\+\_\+\+EVENT}} event, std\+::string info)
+\item 
+const QString \& \mbox{\hyperlink{classtype2_control_aa6897116a419e35b3c03956fe39b6902}{t2\+Status}} () const
+\item 
+void \mbox{\hyperlink{classtype2_control_aef925e3b8bf423744414d3a0bf340c84}{set\+T2\+Status}} (QString new\+T2\+Status)
+\item 
+const QString \& \mbox{\hyperlink{classtype2_control_a8b289440636305dad8d4776760f2ec1c}{t2\+Timing}} () const
+\item 
+void \mbox{\hyperlink{classtype2_control_a6197cced5d9c6f0034c0ab1baf572899}{set\+T2\+Timing}} (QString new\+T2\+Timing)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Properties}
+\begin{DoxyCompactItemize}
+\item 
+QString \mbox{\hyperlink{classtype2_control_a56ee6d36ac57f3240da6cea3298d157d}{t2\+Status}}
+\item 
+QString \mbox{\hyperlink{classtype2_control_aad5153b750e3c436378c651fd9b67089}{t2\+Timing}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classtype2_control_ab42d1f687947c48b0dd09b78af993fa9}\index{type2Control@{type2Control}!type2Control@{type2Control}}
+\index{type2Control@{type2Control}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{type2Control()}{type2Control()}}
+{\footnotesize\ttfamily \label{classtype2_control_ab42d1f687947c48b0dd09b78af993fa9} 
+type2\+Control\+::type2\+Control (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_ab42d1f687947c48b0dd09b78af993fa9_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtype2_control_a343c2b649cbba95ed3c21d3031ea7318}\index{type2Control@{type2Control}!````~type2Control@{\texorpdfstring{$\sim$}{\string~}type2Control}}
+\index{````~type2Control@{\texorpdfstring{$\sim$}{\string~}type2Control}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}type2Control()}{\string~type2Control()}}
+{\footnotesize\ttfamily \label{classtype2_control_a343c2b649cbba95ed3c21d3031ea7318} 
+type2\+Control\+::\texorpdfstring{$\sim$}{\string~}type2\+Control (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_a343c2b649cbba95ed3c21d3031ea7318_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtype2_control_a8bc7a6100eb3b6243bd4f3f33c3273f7}\index{type2Control@{type2Control}!io\_event\_handler@{io\_event\_handler}}
+\index{io\_event\_handler@{io\_event\_handler}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{io\_event\_handler()}{io\_event\_handler()}}
+{\footnotesize\ttfamily \label{classtype2_control_a8bc7a6100eb3b6243bd4f3f33c3273f7} 
+void type2\+Control\+::io\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IOSys\+Control\+::\+IO\+\_\+\+EVENT}}}]{event}{, }\item[{std\+::string}]{info}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_a8bc7a6100eb3b6243bd4f3f33c3273f7_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_a8bc7a6100eb3b6243bd4f3f33c3273f7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtype2_control_aef925e3b8bf423744414d3a0bf340c84}\index{type2Control@{type2Control}!setT2Status@{setT2Status}}
+\index{setT2Status@{setT2Status}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{setT2Status()}{setT2Status()}}
+{\footnotesize\ttfamily \label{classtype2_control_aef925e3b8bf423744414d3a0bf340c84} 
+void type2\+Control\+::set\+T2\+Status (\begin{DoxyParamCaption}\item[{QString}]{new\+T2\+Status}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_aef925e3b8bf423744414d3a0bf340c84_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_aef925e3b8bf423744414d3a0bf340c84_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtype2_control_a6197cced5d9c6f0034c0ab1baf572899}\index{type2Control@{type2Control}!setT2Timing@{setT2Timing}}
+\index{setT2Timing@{setT2Timing}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{setT2Timing()}{setT2Timing()}}
+{\footnotesize\ttfamily \label{classtype2_control_a6197cced5d9c6f0034c0ab1baf572899} 
+void type2\+Control\+::set\+T2\+Timing (\begin{DoxyParamCaption}\item[{QString}]{new\+T2\+Timing}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_a6197cced5d9c6f0034c0ab1baf572899_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_a6197cced5d9c6f0034c0ab1baf572899_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtype2_control_a551c37091cf81dbfae22c11bf82bbc4d}\index{type2Control@{type2Control}!start@{start}}
+\index{start@{start}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}}
+{\footnotesize\ttfamily \label{classtype2_control_a551c37091cf81dbfae22c11bf82bbc4d} 
+void type2\+Control\+::start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_a551c37091cf81dbfae22c11bf82bbc4d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtype2_control_a45a555e960ad79cc358bd1eb231ee4ba}\index{type2Control@{type2Control}!stop@{stop}}
+\index{stop@{stop}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{stop()}{stop()}}
+{\footnotesize\ttfamily \label{classtype2_control_a45a555e960ad79cc358bd1eb231ee4ba} 
+void type2\+Control\+::stop (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_a45a555e960ad79cc358bd1eb231ee4ba_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtype2_control_aa6897116a419e35b3c03956fe39b6902}\index{type2Control@{type2Control}!t2Status@{t2Status}}
+\index{t2Status@{t2Status}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{t2Status()}{t2Status()}}
+{\footnotesize\ttfamily \label{classtype2_control_aa6897116a419e35b3c03956fe39b6902} 
+const QString \& type2\+Control\+::t2\+Status (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classtype2_control_ae1c2fe62f224ea7f652e61c91e78fa24}\index{type2Control@{type2Control}!t2StatusChanged@{t2StatusChanged}}
+\index{t2StatusChanged@{t2StatusChanged}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{t2StatusChanged}{t2StatusChanged}}
+{\footnotesize\ttfamily \label{classtype2_control_ae1c2fe62f224ea7f652e61c91e78fa24} 
+void type2\+Control\+::t2\+Status\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_ae1c2fe62f224ea7f652e61c91e78fa24_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtype2_control_a8b289440636305dad8d4776760f2ec1c}\index{type2Control@{type2Control}!t2Timing@{t2Timing}}
+\index{t2Timing@{t2Timing}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{t2Timing()}{t2Timing()}}
+{\footnotesize\ttfamily \label{classtype2_control_a8b289440636305dad8d4776760f2ec1c} 
+const QString \& type2\+Control\+::t2\+Timing (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classtype2_control_a21164b8e46682338f8635b0bfb7e905f}\index{type2Control@{type2Control}!t2TimingChanged@{t2TimingChanged}}
+\index{t2TimingChanged@{t2TimingChanged}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{t2TimingChanged}{t2TimingChanged}}
+{\footnotesize\ttfamily \label{classtype2_control_a21164b8e46682338f8635b0bfb7e905f} 
+void type2\+Control\+::t2\+Timing\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtype2_control_a21164b8e46682338f8635b0bfb7e905f_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Property Documentation}
+\Hypertarget{classtype2_control_a56ee6d36ac57f3240da6cea3298d157d}\index{type2Control@{type2Control}!t2Status@{t2Status}}
+\index{t2Status@{t2Status}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{t2Status}{t2Status}}
+{\footnotesize\ttfamily \label{classtype2_control_a56ee6d36ac57f3240da6cea3298d157d} 
+QString type2\+Control\+::t2\+Status\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classtype2_control_aad5153b750e3c436378c651fd9b67089}\index{type2Control@{type2Control}!t2Timing@{t2Timing}}
+\index{t2Timing@{t2Timing}!type2Control@{type2Control}}
+\doxysubsubsection{\texorpdfstring{t2Timing}{t2Timing}}
+{\footnotesize\ttfamily \label{classtype2_control_aad5153b750e3c436378c651fd9b67089} 
+QString type2\+Control\+::t2\+Timing\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+purifier\+\_\+app/\mbox{\hyperlink{purifier__app_2type2control_8h}{type2control.\+h}}\item 
+build/\+Desktop\+\_\+\+Qt\+\_\+5\+\_\+15\+\_\+2\+\_\+\+MSVC2019\+\_\+64bit-\/\+Debug/purifier\+\_\+app/debug/\mbox{\hyperlink{moc__type2control_8cpp}{moc\+\_\+type2control.\+cpp}}\item 
+purifier\+\_\+app/\mbox{\hyperlink{purifier__app_2type2control_8cpp}{type2control.\+cpp}}\end{DoxyCompactItemize}

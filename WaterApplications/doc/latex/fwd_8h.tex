@@ -1,0 +1,102 @@
+\doxysection{settings\+Adapter/ss/fwd.h File Reference}
+\hypertarget{fwd_8h}{}\label{fwd_8h}\index{settingsAdapter/ss/fwd.h@{settingsAdapter/ss/fwd.h}}
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include "{}ss/ts.\+h"{}}\newline
+{\ttfamily \#include $<$typeinfo$>$}\newline
+{\ttfamily \#include "{}ss/error.\+h"{}}\newline
+{\ttfamily \#include "{}ss/util.\+h"{}}\newline
+Include dependency graph for fwd.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{fwd_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{fwd_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structss_1_1variant}{ss\+::variant}}
+\item 
+struct \mbox{\hyperlink{structss_1_1typeinfo}{ss\+::typeinfo}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacess}{ss}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{fwd_8h_a4ade260a2c17153fd33d040adb6ef177}{SETTING\+\_\+\+CHAR}}~char
+\item 
+\#define \mbox{\hyperlink{fwd_8h_aed97d980f3be49605d10fd0e22408230}{SS\+\_\+\+DONT\+\_\+\+USE\+\_\+\+BOOST}}
+\item 
+\#define \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(x)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef \mbox{\hyperlink{fwd_8h_a4ade260a2c17153fd33d040adb6ef177}{SETTING\+\_\+\+CHAR}} \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{ss\+::char\+\_\+t}}
+\item 
+typedef std\+::basic\+\_\+string$<$ \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} $>$ \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{ss\+::string}}
+\item 
+typedef std\+::basic\+\_\+istringstream$<$ \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} $>$ \mbox{\hyperlink{namespacess_a784fb7860cd0a7951a45fdfeded4a52e}{ss\+::istringstream}}
+\item 
+typedef std\+::basic\+\_\+ostringstream$<$ \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} $>$ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ss\+::ostringstream}}
+\item 
+typedef std\+::basic\+\_\+stringstream$<$ \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} $>$ \mbox{\hyperlink{namespacess_a2fe2c3c3d56376d5e7a983f4bf3a268a}{ss\+::stringstream}}
+\item 
+typedef std\+::basic\+\_\+ifstream$<$ \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} $>$ \mbox{\hyperlink{namespacess_acd93a6809be2076c9bb08dcbea6ce952}{ss\+::ifstream}}
+\item 
+typedef std\+::basic\+\_\+ofstream$<$ \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} $>$ \mbox{\hyperlink{namespacess_afe921822861bb669e3a74acffa011142}{ss\+::ofstream}}
+\item 
+typedef std\+::basic\+\_\+fstream$<$ \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} $>$ \mbox{\hyperlink{namespacess_a17b38e39518ad4901099c1e4017f2c79}{ss\+::fstream}}
+\item 
+typedef void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespacess_a986942db4bc1b30355e8458addc134df}{ss\+::error\+\_\+handler\+\_\+func}}) (int, const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{namespacess_a249fd96857ec4cb4d4ae6c6bbdd72422}{ss\+::operator==}} (const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&a, const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&b)
+\item 
+bool \mbox{\hyperlink{namespacess_a47865768b3f6b63b8dc1bacaab21cc38}{ss\+::operator!=}} (const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&a, const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&b)
+\item 
+bool \mbox{\hyperlink{namespacess_a8dc2d8a51b3a2d1733d3ba31de62dd18}{ss\+::operator$<$}} (const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&a, const \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}} \&b)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{fwd_8h_a4ade260a2c17153fd33d040adb6ef177}\index{fwd.h@{fwd.h}!SETTING\_CHAR@{SETTING\_CHAR}}
+\index{SETTING\_CHAR@{SETTING\_CHAR}!fwd.h@{fwd.h}}
+\doxysubsubsection{\texorpdfstring{SETTING\_CHAR}{SETTING\_CHAR}}
+{\footnotesize\ttfamily \label{fwd_8h_a4ade260a2c17153fd33d040adb6ef177} 
+\#define SETTING\+\_\+\+CHAR~char}
+
+\Hypertarget{fwd_8h_aed97d980f3be49605d10fd0e22408230}\index{fwd.h@{fwd.h}!SS\_DONT\_USE\_BOOST@{SS\_DONT\_USE\_BOOST}}
+\index{SS\_DONT\_USE\_BOOST@{SS\_DONT\_USE\_BOOST}!fwd.h@{fwd.h}}
+\doxysubsubsection{\texorpdfstring{SS\_DONT\_USE\_BOOST}{SS\_DONT\_USE\_BOOST}}
+{\footnotesize\ttfamily \label{fwd_8h_aed97d980f3be49605d10fd0e22408230} 
+\#define SS\+\_\+\+DONT\+\_\+\+USE\+\_\+\+BOOST}
+
+\Hypertarget{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}\index{fwd.h@{fwd.h}!TTEXT@{TTEXT}}
+\index{TTEXT@{TTEXT}!fwd.h@{fwd.h}}
+\doxysubsubsection{\texorpdfstring{TTEXT}{TTEXT}}
+{\footnotesize\ttfamily \label{fwd_8h_ab256988737db5a264fe88213fa6c1dfd} 
+\#define TTEXT(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{x}
+
+\end{DoxyCode}

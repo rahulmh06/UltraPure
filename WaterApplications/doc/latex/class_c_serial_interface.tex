@@ -1,0 +1,175 @@
+\doxysection{CSerial\+Interface Class Reference}
+\hypertarget{class_c_serial_interface}{}\label{class_c_serial_interface}\index{CSerialInterface@{CSerialInterface}}
+
+
+{\ttfamily \#include $<$cserialio.\+h$>$}
+
+
+
+Inheritance diagram for CSerial\+Interface\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{class_c_serial_interface__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for CSerial\+Interface\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{class_c_serial_interface__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \{ \mbox{\hyperlink{class_c_serial_interface_ac7f6359a2d407e0adb05cd7f8f9fce66a1850ba1d4a7aab1d3caa26cebc197c1e}{packet\+\_\+size}} = 16
+, \mbox{\hyperlink{class_c_serial_interface_ac7f6359a2d407e0adb05cd7f8f9fce66acd8552a058b3009f40759f3ef1da5a1c}{heart\+\_\+beat\+\_\+interval\+\_\+ms}} =3000
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_c_serial_interface_ac02268f0a51b072daaade7d1abc93519}{CSerial\+Interface}} ()
+\item 
+void \mbox{\hyperlink{class_c_serial_interface_a2754b986d4357b7a0d5e1e2d8309817e}{init}} (std\+::string port, unsigned int baud=115200)
+\item 
+void \mbox{\hyperlink{class_c_serial_interface_a396cd45952b89c1c5c408ded736feed7}{fini}} ()
+\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{class_c_serial_interface_a0bc02e5497b839364e62043d016a43b5}{get\+\_\+port\+\_\+list}} ()
+\item 
+\mbox{\hyperlink{class_c_serial_interface}{CSerial\+Interface}} \& \mbox{\hyperlink{class_c_serial_interface_ae6924c125545fcfb590493b8c798a29e}{operator$<$$<$}} (const char \texorpdfstring{$\ast$}{*}buffer)
+\item 
+\mbox{\hyperlink{class_c_serial_interface_a8fa0d4b25d0a0351420a76f0f8e3f929}{\texorpdfstring{$\sim$}{\string~}\+CSerial\+Interface}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::function$<$ void(std\+::string)$>$ \mbox{\hyperlink{class_c_serial_interface_acebfabc39b4235e9c404572026bbf72d}{on\+\_\+read}}
+\item 
+std\+::function$<$ void(std\+::string)$>$ \mbox{\hyperlink{class_c_serial_interface_a054ea4a571f9c45f7ba50797d66d4ea0}{on\+\_\+error}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_c_serial_interface_ac7f6359a2d407e0adb05cd7f8f9fce66}\doxysubsubsection{\texorpdfstring{anonymous enum}{anonymous enum}}
+{\footnotesize\ttfamily \label{class_c_serial_interface_ac7f6359a2d407e0adb05cd7f8f9fce66} 
+anonymous enum}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{packet\_size@{packet\_size}!CSerialInterface@{CSerialInterface}}\index{CSerialInterface@{CSerialInterface}!packet\_size@{packet\_size}}}\Hypertarget{class_c_serial_interface_ac7f6359a2d407e0adb05cd7f8f9fce66a1850ba1d4a7aab1d3caa26cebc197c1e}\label{class_c_serial_interface_ac7f6359a2d407e0adb05cd7f8f9fce66a1850ba1d4a7aab1d3caa26cebc197c1e} 
+packet\+\_\+size&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{heart\_beat\_interval\_ms@{heart\_beat\_interval\_ms}!CSerialInterface@{CSerialInterface}}\index{CSerialInterface@{CSerialInterface}!heart\_beat\_interval\_ms@{heart\_beat\_interval\_ms}}}\Hypertarget{class_c_serial_interface_ac7f6359a2d407e0adb05cd7f8f9fce66acd8552a058b3009f40759f3ef1da5a1c}\label{class_c_serial_interface_ac7f6359a2d407e0adb05cd7f8f9fce66acd8552a058b3009f40759f3ef1da5a1c} 
+heart\+\_\+beat\+\_\+interval\+\_\+ms&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_c_serial_interface_ac02268f0a51b072daaade7d1abc93519}\index{CSerialInterface@{CSerialInterface}!CSerialInterface@{CSerialInterface}}
+\index{CSerialInterface@{CSerialInterface}!CSerialInterface@{CSerialInterface}}
+\doxysubsubsection{\texorpdfstring{CSerialInterface()}{CSerialInterface()}}
+{\footnotesize\ttfamily \label{class_c_serial_interface_ac02268f0a51b072daaade7d1abc93519} 
+CSerial\+Interface\+::\+CSerial\+Interface (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_c_serial_interface_ac02268f0a51b072daaade7d1abc93519_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_c_serial_interface_ac02268f0a51b072daaade7d1abc93519_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_c_serial_interface_a8fa0d4b25d0a0351420a76f0f8e3f929}\index{CSerialInterface@{CSerialInterface}!````~CSerialInterface@{\texorpdfstring{$\sim$}{\string~}CSerialInterface}}
+\index{````~CSerialInterface@{\texorpdfstring{$\sim$}{\string~}CSerialInterface}!CSerialInterface@{CSerialInterface}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}CSerialInterface()}{\string~CSerialInterface()}}
+{\footnotesize\ttfamily \label{class_c_serial_interface_a8fa0d4b25d0a0351420a76f0f8e3f929} 
+CSerial\+Interface\+::\texorpdfstring{$\sim$}{\string~}\+CSerial\+Interface (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=314pt]{class_c_serial_interface_a8fa0d4b25d0a0351420a76f0f8e3f929_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_c_serial_interface_a396cd45952b89c1c5c408ded736feed7}\index{CSerialInterface@{CSerialInterface}!fini@{fini}}
+\index{fini@{fini}!CSerialInterface@{CSerialInterface}}
+\doxysubsubsection{\texorpdfstring{fini()}{fini()}}
+{\footnotesize\ttfamily \label{class_c_serial_interface_a396cd45952b89c1c5c408ded736feed7} 
+void CSerial\+Interface\+::fini (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=314pt]{class_c_serial_interface_a396cd45952b89c1c5c408ded736feed7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_c_serial_interface_a0bc02e5497b839364e62043d016a43b5}\index{CSerialInterface@{CSerialInterface}!get\_port\_list@{get\_port\_list}}
+\index{get\_port\_list@{get\_port\_list}!CSerialInterface@{CSerialInterface}}
+\doxysubsubsection{\texorpdfstring{get\_port\_list()}{get\_port\_list()}}
+{\footnotesize\ttfamily \label{class_c_serial_interface_a0bc02e5497b839364e62043d016a43b5} 
+std\+::vector$<$ std\+::string $>$ CSerial\+Interface\+::get\+\_\+port\+\_\+list (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_c_serial_interface_a2754b986d4357b7a0d5e1e2d8309817e}\index{CSerialInterface@{CSerialInterface}!init@{init}}
+\index{init@{init}!CSerialInterface@{CSerialInterface}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{class_c_serial_interface_a2754b986d4357b7a0d5e1e2d8309817e} 
+void CSerial\+Interface\+::init (\begin{DoxyParamCaption}\item[{std\+::string}]{port}{, }\item[{unsigned int}]{baud}{ = {\ttfamily 115200}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_serial_interface_ae6924c125545fcfb590493b8c798a29e}\index{CSerialInterface@{CSerialInterface}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!CSerialInterface@{CSerialInterface}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}}
+{\footnotesize\ttfamily \label{class_c_serial_interface_ae6924c125545fcfb590493b8c798a29e} 
+\mbox{\hyperlink{class_c_serial_interface}{CSerial\+Interface}} \& CSerial\+Interface\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{buffer}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_c_serial_interface_ae6924c125545fcfb590493b8c798a29e_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_c_serial_interface_a054ea4a571f9c45f7ba50797d66d4ea0}\index{CSerialInterface@{CSerialInterface}!on\_error@{on\_error}}
+\index{on\_error@{on\_error}!CSerialInterface@{CSerialInterface}}
+\doxysubsubsection{\texorpdfstring{on\_error}{on\_error}}
+{\footnotesize\ttfamily \label{class_c_serial_interface_a054ea4a571f9c45f7ba50797d66d4ea0} 
+std\+::function$<$void(std\+::string)$>$ CSerial\+Interface\+::on\+\_\+error}
+
+\Hypertarget{class_c_serial_interface_acebfabc39b4235e9c404572026bbf72d}\index{CSerialInterface@{CSerialInterface}!on\_read@{on\_read}}
+\index{on\_read@{on\_read}!CSerialInterface@{CSerialInterface}}
+\doxysubsubsection{\texorpdfstring{on\_read}{on\_read}}
+{\footnotesize\ttfamily \label{class_c_serial_interface_acebfabc39b4235e9c404572026bbf72d} 
+std\+::function$<$void(std\+::string)$>$ CSerial\+Interface\+::on\+\_\+read}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+IOCom/sdio/\mbox{\hyperlink{cserialio_8h}{cserialio.\+h}}\item 
+IOCom/sdio/\mbox{\hyperlink{cserialio_8cpp}{cserialio.\+cpp}}\end{DoxyCompactItemize}

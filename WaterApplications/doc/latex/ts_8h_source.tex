@@ -1,0 +1,141 @@
+\doxysection{ts.\+h}
+\hypertarget{ts_8h_source}{}\label{ts_8h_source}\index{settingsAdapter/ss/ts.h@{settingsAdapter/ss/ts.h}}
+\mbox{\hyperlink{ts_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#if\ !defined(SS\_TS\_H)}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ SS\_TS\_H}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#if\ \_MSC\_VER\ >\ 1000}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_MSC\_VER\ >\ 1000}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#undef\ SS\_IS\_THREAD\_SAFE}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#undef\ SS\_TS\_WIN}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#undef\ SS\_TS\_BOOST}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ SETTING\_NOT\_THREAD\_SAFE\ }\textcolor{comment}{/*MODIFIED\ -\/\ added*/}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#ifdef\ SETTING\_NOT\_THREAD\_SAFE}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ not\ thread\ safe}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#elif\ defined(SETTING\_THREAD\_SAFE\_USE\_BOOST)}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ SS\_IS\_THREAD\_SAFE}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ SS\_TS\_BOOST}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#elif\ defined(SETTING\_THREAD\_SAFE\_USE\_WIN)}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ SS\_IS\_THREAD\_SAFE}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ SS\_TS\_WIN}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ default\ -\/\ thread\ safe,\ use\ Win\ Threads}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ SS\_IS\_THREAD\_SAFE}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ SS\_TS\_WIN}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{comment}{//\ thread-\/safe\ issues.}}
+\DoxyCodeLine{00047\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{\ \textcolor{keyword}{namespace\ }detail\ \{}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifdef\ SS\_IS\_THREAD\_SAFE}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#ifdef\ SS\_TS\_WIN}}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ on\ Win32,\ use\ critical\ section}}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \}\ \}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#include\ <windows.h>}}
+\DoxyCodeLine{00054\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{structss_1_1detail_1_1critical__section}{critical\_section}}\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ critical\_section\ \&\ operator\ =(\textcolor{keyword}{const}\ critical\_section\ \&\ Not\_Implemented);}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ critical\_section(\textcolor{keyword}{const}\ critical\_section\ \&\ From);}
+\DoxyCodeLine{00058\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ critical\_section()}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ InitializeCriticalSection(GetCriticalSectionPtr());}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ Lock()}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ EnterCriticalSection(GetCriticalSectionPtr());}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ Unlock()}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LeaveCriticalSection(GetCriticalSectionPtr());}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{operator}\ LPCRITICAL\_SECTION()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ GetCriticalSectionPtr();\ \}}
+\DoxyCodeLine{00072\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ LPCRITICAL\_SECTION\ GetCriticalSectionPtr()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00074\ \textcolor{keyword}{\ \ \ \ \ \ \ \ \ \ \ }\{}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&m\_cs;}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00077\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ critical\ section\ itself}}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{mutable}\ CRITICAL\_SECTION\ m\_cs;}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00085\ \textcolor{comment}{\ *\ \ allows\ automatic\ Locking/\ Unlocking\ of\ a\ Resource,}}
+\DoxyCodeLine{00086\ \textcolor{comment}{\ *\ \ protected\ by\ a\ Critical\ Section:}}
+\DoxyCodeLine{00087\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classss_1_1detail_1_1scoped__lock}{scoped\_lock}}}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ scoped\_lock\ operator=(scoped\_lock\ \&\ Not\_Implemented);}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ scoped\_lock(\textcolor{keyword}{const}\ scoped\_lock\ \&\ Not\_Implemented);}
+\DoxyCodeLine{00092\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ scoped\_lock(critical\_section\ \&\ csResource)\ :\ m\_csResource(csResource)}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_csResource.Lock();}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classss_1_1detail_1_1scoped__lock_a09034e6acd1c1bc521a5c430b5254b10}{\string~scoped\_lock}}()}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_csResource.Unlock();}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00101\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ critical\_section\ \&\ m\_csResource;}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#elif\ defined(SS\_TS\_BOOST)}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#include\ <boost/thread/recursive\_mutex.hpp>}}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ boost::recursive\_mutex\ \mbox{\hyperlink{structss_1_1detail_1_1critical__section}{critical\_section}};}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ boost::recursive\_mutex::scoped\_lock\ \mbox{\hyperlink{classss_1_1detail_1_1scoped__lock}{scoped\_lock}};}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#error\ Invalid\ thread\ safety\ option}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00117\ \textcolor{comment}{//\ not\ thread-\/safe}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structss_1_1detail_1_1critical__section}{critical\_section}}\ \{\};}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }scoped\_lock\ \{}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ scoped\_lock(\textcolor{keyword}{const}\ scoped\_lock\&);}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ operator=(\textcolor{keyword}{const}\ scoped\_lock\&);}
+\DoxyCodeLine{00124\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classss_1_1detail_1_1scoped__lock_a7dd014b8371ccaf6a52d95b3ec71fb5f}{scoped\_lock}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1detail_1_1critical__section}{critical\_section}}\ \&)}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classss_1_1detail_1_1scoped__lock_a09034e6acd1c1bc521a5c430b5254b10}{\string~scoped\_lock}}()}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \}\ \}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

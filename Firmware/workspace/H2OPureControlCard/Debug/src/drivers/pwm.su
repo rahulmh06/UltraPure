@@ -1,0 +1,2 @@
+../src/drivers/pwm.c:25:6:initPWM	4	static
+../src/drivers/pwm.c:68:6:updatePulseWidth	16	static

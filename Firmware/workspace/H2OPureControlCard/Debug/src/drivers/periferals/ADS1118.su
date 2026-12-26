@@ -1,0 +1,6 @@
+../src/drivers/periferals/ADS1118.c:22:9:select_AD1118_1	8	static
+../src/drivers/periferals/ADS1118.c:29:9:select_AD1118_2	8	static
+../src/drivers/periferals/ADS1118.c:36:9:release_AD1118	8	static
+../src/drivers/periferals/ADS1118.c:43:6:registor_ADS1118_resultCallback	16	static
+../src/drivers/periferals/ADS1118.c:49:6:vADS1118_scanTask	16	static
+../src/drivers/periferals/ADS1118.c:58:6:get_next_ADS1118_input	32	static

@@ -1,0 +1,50 @@
+Task list file format
+The filename extension must be .tasks for Qt Creator to recognize a file as a task list file.
+
+Each line in a task list file is treated as a tab-separated list of strings with \t, \n, and \\ used as escape characters. The strings are used to create one task per line. The lines can have one of the following formats:
+
+description
+type\tdescription
+file\ttype\tdescription
+file\tline\ttype\tdescription
+The task type can have one of the following values:
+
+A string starting with err, which displays the error icon in the beginning of the line
+A string starting with warn, which displays the warning icon
+Any other value, which sets the task type to Unknown and does not display an icon
+The values are not case sensitive.
+
+Lines starting with the hash mark character (#) in the first column are ignored.
+
+If the file path is given as a relative path, it is based on the parent directory of the task list file.
+
+
+07-12-24
+
+todo: read configuration file at init and load all settings
+1. output enable configuration
+    valve
+    relay
+2. set default output
+    valve
+    relay
+    //---------------------------------
+3. uv feedback
+    uv feedback enable
+    uv feedback alarm
+    //-----------------------------
+4. leak detector
+    enable - on init -> done
+    alarm
+    //-------------------------------
+5. convert boost asio to qt serial port
+    //-------------------
+6. conductivity
+//-------------------
+7. level
+//-----------------------
+8. flow
+//---------------------
+9 type 1
+//-----------------
+10 type 2

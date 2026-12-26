@@ -1,0 +1,4 @@
+D:\Rahul Oturkar\Firmware\workspace\CMSIS_CORE_LPC17xx\inc/core_cm3.h:1323:22:NVIC_EnableIRQ	16	static
+../src/drivers/uart.c:47:6:UART0_IRQHandler	16	static
+../src/drivers/uart.c:120:10:sendMsgToPC	40	static
+../src/drivers/uart.c:206:10:UARTInit	40	static

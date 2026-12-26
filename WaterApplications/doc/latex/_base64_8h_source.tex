@@ -1,0 +1,79 @@
+\doxysection{Base64.\+h}
+\hypertarget{_base64_8h_source}{}\label{_base64_8h_source}\index{settingsAdapter/encode\_decode/Base64.h@{settingsAdapter/encode\_decode/Base64.h}}
+\mbox{\hyperlink{_base64_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ BASE64\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ BASE64\_H}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ Base64.h\ -\/\ declares\ class\ that\ encodes\ binary\ data\ into\ a\ string\ \ //}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ ver\ 2.0\ \ \ \ and\ decodes\ the\ string\ back\ to\ binary\ data\ \ \ \ \ \ \ \ \ \ \ \ \ //}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ //}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Language:\ \ \ \ Visual\ C++,\ ver\ 7.1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ //}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ Platfrom:\ \ \ \ Dell\ Dimension\ 8300,\ Windows\ XP,\ SP1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ //}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ Application:\ CSE687\ -\/\ Object\ Oriented\ Design,\ Spring\ 2004\ \ \ \ \ \ \ \ \ //}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ Author:\ \ \ \ \ \ Jim\ Fawcett,\ CST\ 2-\/187,\ Syracuse\ University\ \ \ \ \ \ \ \ \ \ //}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ (315)\ 443-\/3948,\ jfawcett@twcny.rr.com\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ //}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ based\ on:\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ //}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//*********************************************************************}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//*\ C\_Base64\ -\/\ a\ simple\ base64\ encoder\ and\ decoder.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//*}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//*\ \ \ \ \ Copyright\ (c)\ 1999,\ Bob\ Withers\ -\/\ bwit@pobox.com}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//*}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//*\ This\ code\ may\ be\ freely\ used\ for\ any\ purpose,\ either\ personal}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//*\ or\ commercial,\ provided\ the\ authors\ copyright\ notice\ remains}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//*\ intact.}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//*********************************************************************}}
+\DoxyCodeLine{00023\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ Module\ Operation:}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ \ =================}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ The\ Base64\ class\ provides\ static\ encode\ and\ decode\ functions\ that}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ \ use\ base64\ encoding\ to\ render\ a\ vector\ of\ bytes\ into\ a\ std::string}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ \ of\ ASCII\ characters\ and\ back\ again.\ \ This\ supports\ the\ transmission}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ \ of\ binary\ data\ as\ XML\ messages.}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ \ Public\ Interface:}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ \ =================}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ *\ \ std::vector<char>\ vBytes;}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ *\ \ //\ vBytes\ filed,\ perhaps\ from\ a\ file}}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ *\ \ std::string\ encodedString\ =\ Base64::encode(vBytes);}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ *\ \ //\ do\ something\ with\ string,\ perhaps\ send\ as\ XML\ message}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ *\ \ std::vector<char>\ vDecodedBytes\ =\ Base64::decode(encodedMsg);}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00039\ \textcolor{comment}{\ *\ \ Build\ Process:}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ *\ \ ==============}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ *\ \ Required\ files\ -\/\ Base64.h,\ Base64.cpp}}
+\DoxyCodeLine{00042\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00043\ \textcolor{comment}{\ *\ \ compiler\ command\ -\/\ cl\ /EHsc\ /DTEST\_BASE64\ Base64.cpp}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ *\ \ Maintenance\ History:}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\ *\ \ ====================}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ *\ \ ver\ 1.0\ :\ 25\ Mar\ 04}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ *\ \ -\/\ first\ release,\ based\ on\ code\ by\ Bob\ Withers}}
+\DoxyCodeLine{00049\ \textcolor{comment}{\ *\ \ ver\ 2.0\ :\ 20\ Apr\ 04}}
+\DoxyCodeLine{00050\ \textcolor{comment}{\ *\ \ -\/\ changed\ interface\ from\ std::strings\ for\ both\ input\ and\ output}}
+\DoxyCodeLine{00051\ \textcolor{comment}{\ *\ \ \ \ to\ std::vector<char>\ for\ binary\ data\ and\ std::string\ for\ its}}
+\DoxyCodeLine{00052\ \textcolor{comment}{\ *\ \ \ \ endcoding.\ \ Test\ stub\ shows\ how\ to\ use\ this\ to\ encode\ binary}}
+\DoxyCodeLine{00053\ \textcolor{comment}{\ *\ \ \ \ files.}}
+\DoxyCodeLine{00054\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00055\ \textcolor{comment}{\ *\ \ Planned\ Modifications:}}
+\DoxyCodeLine{00056\ \textcolor{comment}{\ *\ \ ======================}}
+\DoxyCodeLine{00057\ \textcolor{comment}{\ *\ \ -\/\ add\ functions\ to\ support\ chunking\ of\ large\ files}}
+\DoxyCodeLine{00058\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{comment}{//}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_base64}{Base64}}}
+\DoxyCodeLine{00065\ \{}
+\DoxyCodeLine{00066\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00067\ \ \ \textcolor{keyword}{static}\ std::string\ \mbox{\hyperlink{class_base64_a46a35de9fb25cf1f5967aa18750681f2}{encode}}(\textcolor{keyword}{const}\ std::vector<char>\&\ data);}
+\DoxyCodeLine{00068\ \ \ \textcolor{keyword}{static}\ std::vector<char>\ \mbox{\hyperlink{class_base64_ac855ee8e9d51cd7a344dd44fc12dbf60}{decode}}(\textcolor{keyword}{const}\ std::string\&\ data);}
+\DoxyCodeLine{00069\ \ \ \textcolor{keyword}{static}\ std::string\ \mbox{\hyperlink{class_base64_a245c63b16ccf7d99d0f43f09fdd0b4a9}{encodeFromFile}}(\textcolor{keyword}{const}\ std::string\&\ inFileName);}
+\DoxyCodeLine{00070\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_base64_a7a7ba72cab6b01a22c7f679c46512570}{decodeToFile}}(}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ outFileName,\ \textcolor{keyword}{const}\ std::string\&\ encodedString}
+\DoxyCodeLine{00072\ \ \ );}
+\DoxyCodeLine{00073\ \};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

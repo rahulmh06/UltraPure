@@ -1,0 +1,120 @@
+/*
+ * uvLight.c
+ *
+ *  Created on: 02-Apr-2021
+ *      Author: Rahul
+ */
+
+#include "uvLight.h"
+#include "uart.h"
+//#include "output.h"
+//#include "output_controller.h"
+
+
+enum UV_FB_ENABLE{UVFBDISABLED=0, UVFBENABLED};
+unsigned char UV_FB_STAT[UV_MAX]={UVFBDISABLED, UVFBDISABLED, UVFBDISABLED};
+
+enum UV_STAT{UVOFF=0, UVON};
+unsigned char UV_STAT[UV_MAX]={UVOFF, UVOFF, UVOFF};
+
+
+// this is called periodically to update the status to pc
+void vMonitorUVFeedbackCallback( TimerHandle_t xTimer)
+{
+
+	//static int32_t status;
+
+	/* Optionally do something if the pxTimer parameter is NULL. */
+	configASSERT( pxTimer );
+
+	// check uv 1 fb enabled
+	// check uv light on
+	// check uv 1 error flag is on
+	// raise the error
+		// set error flag
+		// update alarm to pc
+
+//	sendMsgToPC((uint8_t*)"AU01", 4, 15);
+//	sendMsgToPC((uint8_t*)"AU02", 4, 15);
+//	sendMsgToPC((uint8_t*)"AU03", 4, 15);
+
+}
+
+int32_t enable_uv_feedbak(int uvfbId)
+{
+	if(uvfbId >= UVFB_MAX){return 0;}
+
+	switch(uvfbId){
+	case '1':
+		UV_FB_STAT[UV_1] = UVFBENABLED;
+ 		break;
+	case '2':
+		UV_FB_STAT[UV_2] = UVFBENABLED;
+ 		break;
+	case '3':
+		UV_FB_STAT[UV_3] = UVFBENABLED;
+ 		break;
+	default:
+		break;
+	}
+	return 0;
+}
+
+int32_t disable_uv_feedbak(int uvfbId)
+{
+	if(uvfbId >= UVFB_MAX){return 0;}
+
+	switch(uvfbId){
+	case '1':
+		UV_FB_STAT[UV_1] = UVFBDISABLED;
+ 		break;
+	case '2':
+		UV_FB_STAT[UV_2] = UVFBDISABLED;
+ 		break;
+	case '3':
+		UV_FB_STAT[UV_3] = UVFBDISABLED;
+ 		break;
+	default:
+		break;
+	}
+	return 0;
+}
+
+//void enable_uv(int uvId)
+//{
+//	// initialize variables for selected uv
+//}
+//
+//void disable_uv(int uvId)
+//{
+//	// disable selected uv
+//}
+//
+//void uv_start(int uvId)
+//{
+//	//uv on
+//	switch(uvId){
+//	case 0x31:
+//
+//		break;
+//	case 0x32:
+//
+//		break;
+//	case 0x33:
+//		break;
+//	default:
+//		break;
+//	}
+//}
+//
+//void uv_stop(int uvId)
+//{
+//	//uv off
+//}
+//
+//int report_total_burning_hours(int uvId)
+//{
+//	// report working hours for selected uv
+//	return 10;
+//}
+

@@ -1,0 +1,49 @@
+\doxysection{IOCom/sdio/sdio.h File Reference}
+\hypertarget{sdio_8h}{}\label{sdio_8h}\index{IOCom/sdio/sdio.h@{IOCom/sdio/sdio.h}}
+{\ttfamily \#include "{}cserialio.\+h"{}}\newline
+{\ttfamily \#include "{}../include/\+SDIO/iosyscontrol.\+h"{}}\newline
+{\ttfamily \#include "{}leakdetector.\+h"{}}\newline
+{\ttfamily \#include "{}level\+\_\+control.\+h"{}}\newline
+{\ttfamily \#include "{}type2control.\+h"{}}\newline
+{\ttfamily \#include "{}type1control.\+h"{}}\newline
+{\ttfamily \#include "{}sysinfo.\+h"{}}\newline
+Include dependency graph for sdio.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{sdio_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{sdio_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_c_s_d_i_o}{CSDIO}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{sdio_8h_a5a3dc98c8a6adbd1ffae6972e5439cee}{NONCOPYABLE}}(Type)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{sdio_8h_a5a3dc98c8a6adbd1ffae6972e5439cee}\index{sdio.h@{sdio.h}!NONCOPYABLE@{NONCOPYABLE}}
+\index{NONCOPYABLE@{NONCOPYABLE}!sdio.h@{sdio.h}}
+\doxysubsubsection{\texorpdfstring{NONCOPYABLE}{NONCOPYABLE}}
+{\footnotesize\ttfamily \label{sdio_8h_a5a3dc98c8a6adbd1ffae6972e5439cee} 
+\#define NONCOPYABLE(\begin{DoxyParamCaption}\item[{}]{Type}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Type(\textcolor{keyword}{const}\ Type\&)=\textcolor{keyword}{delete};\ Type\&\ operator=(\textcolor{keyword}{const}\ Type\&)=\textcolor{keyword}{delete}}
+
+\end{DoxyCode}

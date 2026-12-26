@@ -1,0 +1,20 @@
+<map id="purifier_app/type2control.cpp" name="purifier_app/type2control.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="158,5,346,32"/>
+<area shape="rect" id="Node000002" href="$purifier__app_2type2control_8h.html" title=" " alt="" coords="98,80,201,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,35,181,73,178,68,233,30"/>
+<area shape="rect" id="Node000005" href="$iosyscontrol_8h.html" title=" " alt="" coords="168,155,365,181"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="256,32,267,139,261,139,251,33"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="289,80,359,107"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="266,31,303,67,299,71,263,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,155,75,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="132,109,73,148,70,144,129,105"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="98,155,144,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="147,108,134,141,129,139,142,106"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="171,105,235,144,232,149,168,109"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="83,229,216,272"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="250,184,193,223,190,218,247,180"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="240,237,293,264"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="269,182,269,222,264,222,264,182"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="317,237,395,264"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="282,180,333,225,329,229,279,184"/>
+</map>

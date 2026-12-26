@@ -1,0 +1,217 @@
+\doxysection{include/log/log.h File Reference}
+\hypertarget{log_8h}{}\label{log_8h}\index{include/log/log.h@{include/log/log.h}}
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$QDate\+Time$>$}\newline
+Include dependency graph for log.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=338pt]{log_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=310pt]{log_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_log}{Log$<$ T $>$}}
+\item 
+class \mbox{\hyperlink{class_output2_f_i_l_e}{Output2\+FILE}}
+\item 
+class \mbox{\hyperlink{class_f_i_l_e_log}{FILELog}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{log_8h_a34823d79567394ed3d93d45af3e19abf}{FILELOG\+\_\+\+DECLSPEC}}
+\item 
+\#define \mbox{\hyperlink{log_8h_a6c6bb5efb42799004bfb0e047598c185}{FILELOG\+\_\+\+MAX\+\_\+\+LEVEL}}~\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1dddb4c419a69585a6d6f34add649d22}{TLog\+Level\+::log\+DEBUG4}}
+\item 
+\#define \mbox{\hyperlink{log_8h_ad0de4260ab1f1fe62f457d2a1299e536}{FILE\+\_\+\+LOG}}(\mbox{\hyperlink{classlevel}{level}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLog\+Level}} \{ \newline
+\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a00c5d522f5edc558893e379e82e60b2c}{log\+ERROR}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778accc9591e30f70a2ca02d7db6d0af934b}{log\+WARNING}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af89bc4b50a7582d62dab3ae5445698d5}{log\+INFO}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac70f598f6c3b872ac51b0b7e93e7ac7d}{log\+RX}}
+, \newline
+\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d3d8d34b47ae41c2dd44c559f508ae2}{log\+Prn\+RX}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a0fbd1fb46068b857590516901e598d44}{log\+Ser\+RX}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a63c3d86941f3fb30119a0449d8572f3c}{log\+TX}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a3dd512c52e2a055f0460669f3b092dc9}{log\+Prn\+TX}}
+, \newline
+\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a625739cf5105e3d0ef9247bba6b33d29}{log\+Ser\+TX}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d808294d75c0d93ee6ed0eb22d8c43c}{log\+PHARMACODE}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac33e84cec2c3405f3bf02f2888d7a7a2}{log\+BARCODE}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1787d6cbd85d82c8a30f89b4c525d088}{log\+DATAMATRIX}}
+, \newline
+\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a8f89a422350ffb99fcdeb613bac6143b}{log\+LIQUIDLEVEL}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778aa5d41e3de49f70499713ad819ba3905a}{log\+OCV}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a69b83bdec07714d74533b7e9ca0a3302}{log\+BYPASS}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a46ea721098beda683ca9488c58fee1b4}{log\+PRESENCE}}
+, \newline
+\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a4b33d057d0f91f940c883d3c480233d0}{log\+DEBUG}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af6da08fabae7e669dec50dd23fd78afe}{log\+DEBUG1}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a55c17ce3f32801f3848439cc9bdc271e}{log\+DEBUG2}}
+, \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ae3717b2042272078bee9af7ed2f1489f}{log\+DEBUG3}}
+, \newline
+\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1dddb4c419a69585a6d6f34add649d22}{log\+DEBUG4}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{log_8h_af90a9d943a7fb800048cdfb29a177f30}{Now\+Time}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{log_8h_ad0de4260ab1f1fe62f457d2a1299e536}\index{log.h@{log.h}!FILE\_LOG@{FILE\_LOG}}
+\index{FILE\_LOG@{FILE\_LOG}!log.h@{log.h}}
+\doxysubsubsection{\texorpdfstring{FILE\_LOG}{FILE\_LOG}}
+{\footnotesize\ttfamily \label{log_8h_ad0de4260ab1f1fe62f457d2a1299e536} 
+\#define FILE\+\_\+\+LOG(\begin{DoxyParamCaption}\item[{}]{\mbox{\hyperlink{classlevel}{level}}}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ >\ \mbox{\hyperlink{log_8h_a6c6bb5efb42799004bfb0e047598c185}{FILELOG\_MAX\_LEVEL}})\ ;\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ >\ \mbox{\hyperlink{class_log_a7e74a1454fd3d52a408eaa1c04ab4d23}{FILELog::ReportingLevel}}()\ ||\ !\mbox{\hyperlink{class_output2_f_i_l_e_a10f20b32157af0d88e5ad9710f2dbd6e}{Output2FILE::Stream}}())\ ;\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{else}\ \mbox{\hyperlink{class_f_i_l_e_log}{FILELog}}().\mbox{\hyperlink{class_log_a12ec4dcec5ebdb1e27ff1da0b3026759}{Get}}(\mbox{\hyperlink{classlevel}{level}})}
+
+\end{DoxyCode}
+\Hypertarget{log_8h_a34823d79567394ed3d93d45af3e19abf}\index{log.h@{log.h}!FILELOG\_DECLSPEC@{FILELOG\_DECLSPEC}}
+\index{FILELOG\_DECLSPEC@{FILELOG\_DECLSPEC}!log.h@{log.h}}
+\doxysubsubsection{\texorpdfstring{FILELOG\_DECLSPEC}{FILELOG\_DECLSPEC}}
+{\footnotesize\ttfamily \label{log_8h_a34823d79567394ed3d93d45af3e19abf} 
+\#define FILELOG\+\_\+\+DECLSPEC}
+
+\Hypertarget{log_8h_a6c6bb5efb42799004bfb0e047598c185}\index{log.h@{log.h}!FILELOG\_MAX\_LEVEL@{FILELOG\_MAX\_LEVEL}}
+\index{FILELOG\_MAX\_LEVEL@{FILELOG\_MAX\_LEVEL}!log.h@{log.h}}
+\doxysubsubsection{\texorpdfstring{FILELOG\_MAX\_LEVEL}{FILELOG\_MAX\_LEVEL}}
+{\footnotesize\ttfamily \label{log_8h_a6c6bb5efb42799004bfb0e047598c185} 
+\#define FILELOG\+\_\+\+MAX\+\_\+\+LEVEL~\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1dddb4c419a69585a6d6f34add649d22}{TLog\+Level\+::log\+DEBUG4}}}
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}\index{log.h@{log.h}!TLogLevel@{TLogLevel}}
+\index{TLogLevel@{TLogLevel}!log.h@{log.h}}
+\doxysubsubsection{\texorpdfstring{TLogLevel}{TLogLevel}}
+{\footnotesize\ttfamily \label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778} 
+enum class \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLog\+Level}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logERROR@{logERROR}!log.h@{log.h}}\index{log.h@{log.h}!logERROR@{logERROR}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a00c5d522f5edc558893e379e82e60b2c}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a00c5d522f5edc558893e379e82e60b2c} 
+log\+ERROR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logWARNING@{logWARNING}!log.h@{log.h}}\index{log.h@{log.h}!logWARNING@{logWARNING}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778accc9591e30f70a2ca02d7db6d0af934b}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778accc9591e30f70a2ca02d7db6d0af934b} 
+log\+WARNING&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logINFO@{logINFO}!log.h@{log.h}}\index{log.h@{log.h}!logINFO@{logINFO}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af89bc4b50a7582d62dab3ae5445698d5}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af89bc4b50a7582d62dab3ae5445698d5} 
+log\+INFO&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logRX@{logRX}!log.h@{log.h}}\index{log.h@{log.h}!logRX@{logRX}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac70f598f6c3b872ac51b0b7e93e7ac7d}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac70f598f6c3b872ac51b0b7e93e7ac7d} 
+log\+RX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logPrnRX@{logPrnRX}!log.h@{log.h}}\index{log.h@{log.h}!logPrnRX@{logPrnRX}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d3d8d34b47ae41c2dd44c559f508ae2}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d3d8d34b47ae41c2dd44c559f508ae2} 
+log\+Prn\+RX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logSerRX@{logSerRX}!log.h@{log.h}}\index{log.h@{log.h}!logSerRX@{logSerRX}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a0fbd1fb46068b857590516901e598d44}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a0fbd1fb46068b857590516901e598d44} 
+log\+Ser\+RX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logTX@{logTX}!log.h@{log.h}}\index{log.h@{log.h}!logTX@{logTX}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a63c3d86941f3fb30119a0449d8572f3c}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a63c3d86941f3fb30119a0449d8572f3c} 
+log\+TX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logPrnTX@{logPrnTX}!log.h@{log.h}}\index{log.h@{log.h}!logPrnTX@{logPrnTX}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a3dd512c52e2a055f0460669f3b092dc9}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a3dd512c52e2a055f0460669f3b092dc9} 
+log\+Prn\+TX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logSerTX@{logSerTX}!log.h@{log.h}}\index{log.h@{log.h}!logSerTX@{logSerTX}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a625739cf5105e3d0ef9247bba6b33d29}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a625739cf5105e3d0ef9247bba6b33d29} 
+log\+Ser\+TX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logPHARMACODE@{logPHARMACODE}!log.h@{log.h}}\index{log.h@{log.h}!logPHARMACODE@{logPHARMACODE}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d808294d75c0d93ee6ed0eb22d8c43c}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d808294d75c0d93ee6ed0eb22d8c43c} 
+log\+PHARMACODE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logBARCODE@{logBARCODE}!log.h@{log.h}}\index{log.h@{log.h}!logBARCODE@{logBARCODE}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac33e84cec2c3405f3bf02f2888d7a7a2}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac33e84cec2c3405f3bf02f2888d7a7a2} 
+log\+BARCODE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logDATAMATRIX@{logDATAMATRIX}!log.h@{log.h}}\index{log.h@{log.h}!logDATAMATRIX@{logDATAMATRIX}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1787d6cbd85d82c8a30f89b4c525d088}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1787d6cbd85d82c8a30f89b4c525d088} 
+log\+DATAMATRIX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logLIQUIDLEVEL@{logLIQUIDLEVEL}!log.h@{log.h}}\index{log.h@{log.h}!logLIQUIDLEVEL@{logLIQUIDLEVEL}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a8f89a422350ffb99fcdeb613bac6143b}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a8f89a422350ffb99fcdeb613bac6143b} 
+log\+LIQUIDLEVEL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logOCV@{logOCV}!log.h@{log.h}}\index{log.h@{log.h}!logOCV@{logOCV}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778aa5d41e3de49f70499713ad819ba3905a}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778aa5d41e3de49f70499713ad819ba3905a} 
+log\+OCV&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logBYPASS@{logBYPASS}!log.h@{log.h}}\index{log.h@{log.h}!logBYPASS@{logBYPASS}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a69b83bdec07714d74533b7e9ca0a3302}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a69b83bdec07714d74533b7e9ca0a3302} 
+log\+BYPASS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logPRESENCE@{logPRESENCE}!log.h@{log.h}}\index{log.h@{log.h}!logPRESENCE@{logPRESENCE}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a46ea721098beda683ca9488c58fee1b4}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a46ea721098beda683ca9488c58fee1b4} 
+log\+PRESENCE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logDEBUG@{logDEBUG}!log.h@{log.h}}\index{log.h@{log.h}!logDEBUG@{logDEBUG}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a4b33d057d0f91f940c883d3c480233d0}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a4b33d057d0f91f940c883d3c480233d0} 
+log\+DEBUG&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logDEBUG1@{logDEBUG1}!log.h@{log.h}}\index{log.h@{log.h}!logDEBUG1@{logDEBUG1}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af6da08fabae7e669dec50dd23fd78afe}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af6da08fabae7e669dec50dd23fd78afe} 
+log\+DEBUG1&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logDEBUG2@{logDEBUG2}!log.h@{log.h}}\index{log.h@{log.h}!logDEBUG2@{logDEBUG2}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a55c17ce3f32801f3848439cc9bdc271e}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a55c17ce3f32801f3848439cc9bdc271e} 
+log\+DEBUG2&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logDEBUG3@{logDEBUG3}!log.h@{log.h}}\index{log.h@{log.h}!logDEBUG3@{logDEBUG3}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ae3717b2042272078bee9af7ed2f1489f}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ae3717b2042272078bee9af7ed2f1489f} 
+log\+DEBUG3&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{logDEBUG4@{logDEBUG4}!log.h@{log.h}}\index{log.h@{log.h}!logDEBUG4@{logDEBUG4}}}\Hypertarget{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1dddb4c419a69585a6d6f34add649d22}\label{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1dddb4c419a69585a6d6f34add649d22} 
+log\+DEBUG4&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{log_8h_af90a9d943a7fb800048cdfb29a177f30}\index{log.h@{log.h}!NowTime@{NowTime}}
+\index{NowTime@{NowTime}!log.h@{log.h}}
+\doxysubsubsection{\texorpdfstring{NowTime()}{NowTime()}}
+{\footnotesize\ttfamily \label{log_8h_af90a9d943a7fb800048cdfb29a177f30} 
+std\+::string Now\+Time (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=228pt]{log_8h_af90a9d943a7fb800048cdfb29a177f30_icgraph}
+\end{center}
+\end{figure}

@@ -1,0 +1,638 @@
+\doxysection{level Class Reference}
+\hypertarget{classlevel}{}\label{classlevel}\index{level@{level}}
+
+
+{\ttfamily \#include $<$level.\+h$>$}
+
+
+
+Inheritance diagram for level\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=132pt]{classlevel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for level\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=132pt]{classlevel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classlevel_aa42a317a537143babefcb94964ecc7af}{save\+Lvel\+Settings}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classlevel_a6f0dd4b2aabe838a1b42abecb4b5b02f}{level\+Percent\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classlevel_ac797d01969413eb559daf1b8b8fc61f9}{level\+Volume\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classlevel_a38d601a82efbe8f2c51efeaf1cbf77fb}{level\+Raw\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classlevel_a3be71bed16eb136813f6687191f8f5cd}{level\+Empty\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classlevel_acab731c68cb66b3fcdf281564547edb4}{level\+Full\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classlevel_aefe6ec9ea22feb5c366833095352be17}{level\+Start\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classlevel_a6a73cdf038f26fb7d279dd223de3c497}{level\+Max\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classlevel_a3bba38f93a40fee2148c483a19f632f9}{level\+Min\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classlevel_a99bcab7e6b00fc4fbeccb96532cf58d8}{level\+Over\+Flow\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classlevel_a38c917e5e413dc929830dcf514353ed9}{level\+Liters\+Changed}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classlevel_a53065cf24e50b02344ea0bf83922e00a}{level}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+\mbox{\hyperlink{classlevel_af942f56e9db99a5246f919a2a687edb7}{\texorpdfstring{$\sim$}{\string~}level}} ()
+\item 
+void \mbox{\hyperlink{classlevel_a524e08ae32aa07527238e4f8c33a3db4}{io\+\_\+event\+\_\+handler}} (\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IOSys\+Control\+::\+IO\+\_\+\+EVENT}} event, std\+::string info)
+\item 
+void \mbox{\hyperlink{classlevel_a8ef65db5c0691e0a1458b2c6b23e5490}{init\+\_\+ui}} ()
+\item 
+const QString \& \mbox{\hyperlink{classlevel_a69eead5a56f9a695a95db18285ade8cf}{level\+Percent}} () const
+\item 
+void \mbox{\hyperlink{classlevel_a2a7e1436133d30b90b86fdcca34a6fad}{set\+Level\+Percent}} (QString new\+Level\+Percent)
+\item 
+const QString \& \mbox{\hyperlink{classlevel_af655e2d7413ec7f4ee7cc6b3841117f4}{level\+Volume}} () const
+\item 
+void \mbox{\hyperlink{classlevel_abfe9cedc8811bd306d7515fb020e8419}{set\+Level\+Volume}} (QString new\+Level\+Volume)
+\item 
+const QString \& \mbox{\hyperlink{classlevel_a48f8f528d223562bff168aa280f806e6}{level\+Raw}} () const
+\item 
+void \mbox{\hyperlink{classlevel_aee711c847badc6d54e0d5010428d4938}{set\+Level\+Raw}} (QString new\+Level\+Raw)
+\item 
+const QString \& \mbox{\hyperlink{classlevel_af3e7de0202e4b9e2b6f1b843cf3210cb}{level\+Empty}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classlevel_ad05766b7474b10bb2d8a155192d38885}{set\+Level\+Empty}} (QString new\+Level\+Empty)
+\item 
+const QString \& \mbox{\hyperlink{classlevel_a4157247994910ecaa27857a83952ec50}{level\+Full}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classlevel_ae6a3f6ea01c27754d39b068ef26e6f5b}{set\+Level\+Full}} (QString new\+Level\+Full)
+\item 
+const QString \& \mbox{\hyperlink{classlevel_a75a7c693e997d55054dcda5090f53f59}{level\+Start}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classlevel_a89771d8e987548c6ec116b7f93f71865}{set\+Level\+Start}} (QString new\+Level\+Start)
+\item 
+const QString \& \mbox{\hyperlink{classlevel_a37dd4acad33bf311e36289693d3721ce}{level\+Max}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classlevel_aa5d0892bca16a66f9148ec2d6ba94b9e}{set\+Level\+Max}} (QString new\+Level\+Max)
+\item 
+const QString \& \mbox{\hyperlink{classlevel_a4238e8918dcc7c0f03aa359963fc7968}{level\+Min}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classlevel_ab338aed040c3ca87407ed04d736590fc}{set\+Level\+Min}} (QString new\+Level\+Min)
+\item 
+const QString \& \mbox{\hyperlink{classlevel_a950f8d0ce92bfa54f374fe24ff13b3d4}{level\+Over\+Flow}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classlevel_a13d456b785a49b7bf65757f62ea7d8d5}{set\+Level\+Over\+Flow}} (QString new\+Level\+Over\+Flow)
+\item 
+const QString \& \mbox{\hyperlink{classlevel_a9312497b1a202165cf7e10689d98e489}{level\+Liters}} () const
+\item 
+void \mbox{\hyperlink{classlevel_afff94b2d5325d63524b283d185657a5c}{set\+Level\+Liters}} (QString new\+Level\+Liters)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Properties}
+\begin{DoxyCompactItemize}
+\item 
+QString \mbox{\hyperlink{classlevel_a4c1751c77f9a3c7fe68c92b7ca7835a9}{level\+Percent}}
+\item 
+QString \mbox{\hyperlink{classlevel_ad29be30ac8a94ad907e5f6736ade9fdc}{level\+Volume}}
+\item 
+QString \mbox{\hyperlink{classlevel_aee981c1c2cbfc5c2526db2ec448e7f42}{level\+Raw}}
+\item 
+QString \mbox{\hyperlink{classlevel_a8cde1adbc4f2c28455e9ecaee61f2924}{level\+Empty}}
+\item 
+QString \mbox{\hyperlink{classlevel_a77e6be5cecf37c913ea568e30d26c0ed}{level\+Full}}
+\item 
+QString \mbox{\hyperlink{classlevel_a868a54abd5c54d2541461412c00e3f75}{level\+Start}}
+\item 
+QString \mbox{\hyperlink{classlevel_a9318cc76cb7d5674a1baf4f4f2e8e37b}{level\+Max}}
+\item 
+QString \mbox{\hyperlink{classlevel_af599948f1cc0456cfadd7be69a17ea07}{level\+Min}}
+\item 
+QString \mbox{\hyperlink{classlevel_a76be9e29f203acbfa07aec32f4b52bb8}{level\+Liters}}
+\item 
+QString \mbox{\hyperlink{classlevel_ac270366defe59bd596f9b7febd6704b2}{level\+Over\+Flow}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classlevel_a53065cf24e50b02344ea0bf83922e00a}\index{level@{level}!level@{level}}
+\index{level@{level}!level@{level}}
+\doxysubsubsection{\texorpdfstring{level()}{level()}}
+{\footnotesize\ttfamily \label{classlevel_a53065cf24e50b02344ea0bf83922e00a} 
+level\+::level (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_a53065cf24e50b02344ea0bf83922e00a_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_af942f56e9db99a5246f919a2a687edb7}\index{level@{level}!````~level@{\texorpdfstring{$\sim$}{\string~}level}}
+\index{````~level@{\texorpdfstring{$\sim$}{\string~}level}!level@{level}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}level()}{\string~level()}}
+{\footnotesize\ttfamily \label{classlevel_af942f56e9db99a5246f919a2a687edb7} 
+level\+::\texorpdfstring{$\sim$}{\string~}level (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=287pt]{classlevel_af942f56e9db99a5246f919a2a687edb7_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classlevel_a8ef65db5c0691e0a1458b2c6b23e5490}\index{level@{level}!init\_ui@{init\_ui}}
+\index{init\_ui@{init\_ui}!level@{level}}
+\doxysubsubsection{\texorpdfstring{init\_ui()}{init\_ui()}}
+{\footnotesize\ttfamily \label{classlevel_a8ef65db5c0691e0a1458b2c6b23e5490} 
+void level\+::init\+\_\+ui (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_a8ef65db5c0691e0a1458b2c6b23e5490_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a524e08ae32aa07527238e4f8c33a3db4}\index{level@{level}!io\_event\_handler@{io\_event\_handler}}
+\index{io\_event\_handler@{io\_event\_handler}!level@{level}}
+\doxysubsubsection{\texorpdfstring{io\_event\_handler()}{io\_event\_handler()}}
+{\footnotesize\ttfamily \label{classlevel_a524e08ae32aa07527238e4f8c33a3db4} 
+void level\+::io\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IOSys\+Control\+::\+IO\+\_\+\+EVENT}}}]{event}{, }\item[{std\+::string}]{info}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_a524e08ae32aa07527238e4f8c33a3db4_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=294pt]{classlevel_a524e08ae32aa07527238e4f8c33a3db4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_af3e7de0202e4b9e2b6f1b843cf3210cb}\index{level@{level}!levelEmpty@{levelEmpty}}
+\index{levelEmpty@{levelEmpty}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelEmpty()}{levelEmpty()}}
+{\footnotesize\ttfamily \label{classlevel_af3e7de0202e4b9e2b6f1b843cf3210cb} 
+const QString \& level\+::level\+Empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classlevel_a3be71bed16eb136813f6687191f8f5cd}\index{level@{level}!levelEmptyChanged@{levelEmptyChanged}}
+\index{levelEmptyChanged@{levelEmptyChanged}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelEmptyChanged}{levelEmptyChanged}}
+{\footnotesize\ttfamily \label{classlevel_a3be71bed16eb136813f6687191f8f5cd} 
+void level\+::level\+Empty\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_a3be71bed16eb136813f6687191f8f5cd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a4157247994910ecaa27857a83952ec50}\index{level@{level}!levelFull@{levelFull}}
+\index{levelFull@{levelFull}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelFull()}{levelFull()}}
+{\footnotesize\ttfamily \label{classlevel_a4157247994910ecaa27857a83952ec50} 
+const QString \& level\+::level\+Full (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classlevel_acab731c68cb66b3fcdf281564547edb4}\index{level@{level}!levelFullChanged@{levelFullChanged}}
+\index{levelFullChanged@{levelFullChanged}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelFullChanged}{levelFullChanged}}
+{\footnotesize\ttfamily \label{classlevel_acab731c68cb66b3fcdf281564547edb4} 
+void level\+::level\+Full\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=328pt]{classlevel_acab731c68cb66b3fcdf281564547edb4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a9312497b1a202165cf7e10689d98e489}\index{level@{level}!levelLiters@{levelLiters}}
+\index{levelLiters@{levelLiters}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelLiters()}{levelLiters()}}
+{\footnotesize\ttfamily \label{classlevel_a9312497b1a202165cf7e10689d98e489} 
+const QString \& level\+::level\+Liters (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classlevel_a38c917e5e413dc929830dcf514353ed9}\index{level@{level}!levelLitersChanged@{levelLitersChanged}}
+\index{levelLitersChanged@{levelLitersChanged}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelLitersChanged}{levelLitersChanged}}
+{\footnotesize\ttfamily \label{classlevel_a38c917e5e413dc929830dcf514353ed9} 
+void level\+::level\+Liters\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=345pt]{classlevel_a38c917e5e413dc929830dcf514353ed9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a37dd4acad33bf311e36289693d3721ce}\index{level@{level}!levelMax@{levelMax}}
+\index{levelMax@{levelMax}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelMax()}{levelMax()}}
+{\footnotesize\ttfamily \label{classlevel_a37dd4acad33bf311e36289693d3721ce} 
+const QString \& level\+::level\+Max (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classlevel_a6a73cdf038f26fb7d279dd223de3c497}\index{level@{level}!levelMaxChanged@{levelMaxChanged}}
+\index{levelMaxChanged@{levelMaxChanged}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelMaxChanged}{levelMaxChanged}}
+{\footnotesize\ttfamily \label{classlevel_a6a73cdf038f26fb7d279dd223de3c497} 
+void level\+::level\+Max\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=334pt]{classlevel_a6a73cdf038f26fb7d279dd223de3c497_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a4238e8918dcc7c0f03aa359963fc7968}\index{level@{level}!levelMin@{levelMin}}
+\index{levelMin@{levelMin}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelMin()}{levelMin()}}
+{\footnotesize\ttfamily \label{classlevel_a4238e8918dcc7c0f03aa359963fc7968} 
+const QString \& level\+::level\+Min (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classlevel_a3bba38f93a40fee2148c483a19f632f9}\index{level@{level}!levelMinChanged@{levelMinChanged}}
+\index{levelMinChanged@{levelMinChanged}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelMinChanged}{levelMinChanged}}
+{\footnotesize\ttfamily \label{classlevel_a3bba38f93a40fee2148c483a19f632f9} 
+void level\+::level\+Min\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=328pt]{classlevel_a3bba38f93a40fee2148c483a19f632f9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a950f8d0ce92bfa54f374fe24ff13b3d4}\index{level@{level}!levelOverFlow@{levelOverFlow}}
+\index{levelOverFlow@{levelOverFlow}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelOverFlow()}{levelOverFlow()}}
+{\footnotesize\ttfamily \label{classlevel_a950f8d0ce92bfa54f374fe24ff13b3d4} 
+const QString \& level\+::level\+Over\+Flow (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classlevel_a99bcab7e6b00fc4fbeccb96532cf58d8}\index{level@{level}!levelOverFlowChanged@{levelOverFlowChanged}}
+\index{levelOverFlowChanged@{levelOverFlowChanged}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelOverFlowChanged}{levelOverFlowChanged}}
+{\footnotesize\ttfamily \label{classlevel_a99bcab7e6b00fc4fbeccb96532cf58d8} 
+void level\+::level\+Over\+Flow\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_a99bcab7e6b00fc4fbeccb96532cf58d8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a69eead5a56f9a695a95db18285ade8cf}\index{level@{level}!levelPercent@{levelPercent}}
+\index{levelPercent@{levelPercent}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelPercent()}{levelPercent()}}
+{\footnotesize\ttfamily \label{classlevel_a69eead5a56f9a695a95db18285ade8cf} 
+const QString \& level\+::level\+Percent (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classlevel_a6f0dd4b2aabe838a1b42abecb4b5b02f}\index{level@{level}!levelPercentChanged@{levelPercentChanged}}
+\index{levelPercentChanged@{levelPercentChanged}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelPercentChanged}{levelPercentChanged}}
+{\footnotesize\ttfamily \label{classlevel_a6f0dd4b2aabe838a1b42abecb4b5b02f} 
+void level\+::level\+Percent\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_a6f0dd4b2aabe838a1b42abecb4b5b02f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a48f8f528d223562bff168aa280f806e6}\index{level@{level}!levelRaw@{levelRaw}}
+\index{levelRaw@{levelRaw}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelRaw()}{levelRaw()}}
+{\footnotesize\ttfamily \label{classlevel_a48f8f528d223562bff168aa280f806e6} 
+const QString \& level\+::level\+Raw (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classlevel_a38d601a82efbe8f2c51efeaf1cbf77fb}\index{level@{level}!levelRawChanged@{levelRawChanged}}
+\index{levelRawChanged@{levelRawChanged}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelRawChanged}{levelRawChanged}}
+{\footnotesize\ttfamily \label{classlevel_a38d601a82efbe8f2c51efeaf1cbf77fb} 
+void level\+::level\+Raw\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_a38d601a82efbe8f2c51efeaf1cbf77fb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a75a7c693e997d55054dcda5090f53f59}\index{level@{level}!levelStart@{levelStart}}
+\index{levelStart@{levelStart}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelStart()}{levelStart()}}
+{\footnotesize\ttfamily \label{classlevel_a75a7c693e997d55054dcda5090f53f59} 
+const QString \& level\+::level\+Start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classlevel_aefe6ec9ea22feb5c366833095352be17}\index{level@{level}!levelStartChanged@{levelStartChanged}}
+\index{levelStartChanged@{levelStartChanged}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelStartChanged}{levelStartChanged}}
+{\footnotesize\ttfamily \label{classlevel_aefe6ec9ea22feb5c366833095352be17} 
+void level\+::level\+Start\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=339pt]{classlevel_aefe6ec9ea22feb5c366833095352be17_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_af655e2d7413ec7f4ee7cc6b3841117f4}\index{level@{level}!levelVolume@{levelVolume}}
+\index{levelVolume@{levelVolume}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelVolume()}{levelVolume()}}
+{\footnotesize\ttfamily \label{classlevel_af655e2d7413ec7f4ee7cc6b3841117f4} 
+const QString \& level\+::level\+Volume (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classlevel_ac797d01969413eb559daf1b8b8fc61f9}\index{level@{level}!levelVolumeChanged@{levelVolumeChanged}}
+\index{levelVolumeChanged@{levelVolumeChanged}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelVolumeChanged}{levelVolumeChanged}}
+{\footnotesize\ttfamily \label{classlevel_ac797d01969413eb559daf1b8b8fc61f9} 
+void level\+::level\+Volume\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_ac797d01969413eb559daf1b8b8fc61f9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_aa42a317a537143babefcb94964ecc7af}\index{level@{level}!saveLvelSettings@{saveLvelSettings}}
+\index{saveLvelSettings@{saveLvelSettings}!level@{level}}
+\doxysubsubsection{\texorpdfstring{saveLvelSettings}{saveLvelSettings}}
+{\footnotesize\ttfamily \label{classlevel_aa42a317a537143babefcb94964ecc7af} 
+void level\+::save\+Lvel\+Settings (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+\Hypertarget{classlevel_ad05766b7474b10bb2d8a155192d38885}\index{level@{level}!setLevelEmpty@{setLevelEmpty}}
+\index{setLevelEmpty@{setLevelEmpty}!level@{level}}
+\doxysubsubsection{\texorpdfstring{setLevelEmpty()}{setLevelEmpty()}}
+{\footnotesize\ttfamily \label{classlevel_ad05766b7474b10bb2d8a155192d38885} 
+void level\+::set\+Level\+Empty (\begin{DoxyParamCaption}\item[{QString}]{new\+Level\+Empty}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_ad05766b7474b10bb2d8a155192d38885_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_ae6a3f6ea01c27754d39b068ef26e6f5b}\index{level@{level}!setLevelFull@{setLevelFull}}
+\index{setLevelFull@{setLevelFull}!level@{level}}
+\doxysubsubsection{\texorpdfstring{setLevelFull()}{setLevelFull()}}
+{\footnotesize\ttfamily \label{classlevel_ae6a3f6ea01c27754d39b068ef26e6f5b} 
+void level\+::set\+Level\+Full (\begin{DoxyParamCaption}\item[{QString}]{new\+Level\+Full}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=329pt]{classlevel_ae6a3f6ea01c27754d39b068ef26e6f5b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_afff94b2d5325d63524b283d185657a5c}\index{level@{level}!setLevelLiters@{setLevelLiters}}
+\index{setLevelLiters@{setLevelLiters}!level@{level}}
+\doxysubsubsection{\texorpdfstring{setLevelLiters()}{setLevelLiters()}}
+{\footnotesize\ttfamily \label{classlevel_afff94b2d5325d63524b283d185657a5c} 
+void level\+::set\+Level\+Liters (\begin{DoxyParamCaption}\item[{QString}]{new\+Level\+Liters}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=345pt]{classlevel_afff94b2d5325d63524b283d185657a5c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_aa5d0892bca16a66f9148ec2d6ba94b9e}\index{level@{level}!setLevelMax@{setLevelMax}}
+\index{setLevelMax@{setLevelMax}!level@{level}}
+\doxysubsubsection{\texorpdfstring{setLevelMax()}{setLevelMax()}}
+{\footnotesize\ttfamily \label{classlevel_aa5d0892bca16a66f9148ec2d6ba94b9e} 
+void level\+::set\+Level\+Max (\begin{DoxyParamCaption}\item[{QString}]{new\+Level\+Max}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=334pt]{classlevel_aa5d0892bca16a66f9148ec2d6ba94b9e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_ab338aed040c3ca87407ed04d736590fc}\index{level@{level}!setLevelMin@{setLevelMin}}
+\index{setLevelMin@{setLevelMin}!level@{level}}
+\doxysubsubsection{\texorpdfstring{setLevelMin()}{setLevelMin()}}
+{\footnotesize\ttfamily \label{classlevel_ab338aed040c3ca87407ed04d736590fc} 
+void level\+::set\+Level\+Min (\begin{DoxyParamCaption}\item[{QString}]{new\+Level\+Min}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=329pt]{classlevel_ab338aed040c3ca87407ed04d736590fc_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a13d456b785a49b7bf65757f62ea7d8d5}\index{level@{level}!setLevelOverFlow@{setLevelOverFlow}}
+\index{setLevelOverFlow@{setLevelOverFlow}!level@{level}}
+\doxysubsubsection{\texorpdfstring{setLevelOverFlow()}{setLevelOverFlow()}}
+{\footnotesize\ttfamily \label{classlevel_a13d456b785a49b7bf65757f62ea7d8d5} 
+void level\+::set\+Level\+Over\+Flow (\begin{DoxyParamCaption}\item[{QString}]{new\+Level\+Over\+Flow}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_a13d456b785a49b7bf65757f62ea7d8d5_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a2a7e1436133d30b90b86fdcca34a6fad}\index{level@{level}!setLevelPercent@{setLevelPercent}}
+\index{setLevelPercent@{setLevelPercent}!level@{level}}
+\doxysubsubsection{\texorpdfstring{setLevelPercent()}{setLevelPercent()}}
+{\footnotesize\ttfamily \label{classlevel_a2a7e1436133d30b90b86fdcca34a6fad} 
+void level\+::set\+Level\+Percent (\begin{DoxyParamCaption}\item[{QString}]{new\+Level\+Percent}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_a2a7e1436133d30b90b86fdcca34a6fad_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_a2a7e1436133d30b90b86fdcca34a6fad_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_aee711c847badc6d54e0d5010428d4938}\index{level@{level}!setLevelRaw@{setLevelRaw}}
+\index{setLevelRaw@{setLevelRaw}!level@{level}}
+\doxysubsubsection{\texorpdfstring{setLevelRaw()}{setLevelRaw()}}
+{\footnotesize\ttfamily \label{classlevel_aee711c847badc6d54e0d5010428d4938} 
+void level\+::set\+Level\+Raw (\begin{DoxyParamCaption}\item[{QString}]{new\+Level\+Raw}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=337pt]{classlevel_aee711c847badc6d54e0d5010428d4938_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_aee711c847badc6d54e0d5010428d4938_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_a89771d8e987548c6ec116b7f93f71865}\index{level@{level}!setLevelStart@{setLevelStart}}
+\index{setLevelStart@{setLevelStart}!level@{level}}
+\doxysubsubsection{\texorpdfstring{setLevelStart()}{setLevelStart()}}
+{\footnotesize\ttfamily \label{classlevel_a89771d8e987548c6ec116b7f93f71865} 
+void level\+::set\+Level\+Start (\begin{DoxyParamCaption}\item[{QString}]{new\+Level\+Start}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=339pt]{classlevel_a89771d8e987548c6ec116b7f93f71865_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classlevel_abfe9cedc8811bd306d7515fb020e8419}\index{level@{level}!setLevelVolume@{setLevelVolume}}
+\index{setLevelVolume@{setLevelVolume}!level@{level}}
+\doxysubsubsection{\texorpdfstring{setLevelVolume()}{setLevelVolume()}}
+{\footnotesize\ttfamily \label{classlevel_abfe9cedc8811bd306d7515fb020e8419} 
+void level\+::set\+Level\+Volume (\begin{DoxyParamCaption}\item[{QString}]{new\+Level\+Volume}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_abfe9cedc8811bd306d7515fb020e8419_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classlevel_abfe9cedc8811bd306d7515fb020e8419_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Property Documentation}
+\Hypertarget{classlevel_a8cde1adbc4f2c28455e9ecaee61f2924}\index{level@{level}!levelEmpty@{levelEmpty}}
+\index{levelEmpty@{levelEmpty}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelEmpty}{levelEmpty}}
+{\footnotesize\ttfamily \label{classlevel_a8cde1adbc4f2c28455e9ecaee61f2924} 
+QString level\+::level\+Empty\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classlevel_a77e6be5cecf37c913ea568e30d26c0ed}\index{level@{level}!levelFull@{levelFull}}
+\index{levelFull@{levelFull}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelFull}{levelFull}}
+{\footnotesize\ttfamily \label{classlevel_a77e6be5cecf37c913ea568e30d26c0ed} 
+QString level\+::level\+Full\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classlevel_a76be9e29f203acbfa07aec32f4b52bb8}\index{level@{level}!levelLiters@{levelLiters}}
+\index{levelLiters@{levelLiters}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelLiters}{levelLiters}}
+{\footnotesize\ttfamily \label{classlevel_a76be9e29f203acbfa07aec32f4b52bb8} 
+QString level\+::level\+Liters\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classlevel_a9318cc76cb7d5674a1baf4f4f2e8e37b}\index{level@{level}!levelMax@{levelMax}}
+\index{levelMax@{levelMax}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelMax}{levelMax}}
+{\footnotesize\ttfamily \label{classlevel_a9318cc76cb7d5674a1baf4f4f2e8e37b} 
+QString level\+::level\+Max\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classlevel_af599948f1cc0456cfadd7be69a17ea07}\index{level@{level}!levelMin@{levelMin}}
+\index{levelMin@{levelMin}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelMin}{levelMin}}
+{\footnotesize\ttfamily \label{classlevel_af599948f1cc0456cfadd7be69a17ea07} 
+QString level\+::level\+Min\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classlevel_ac270366defe59bd596f9b7febd6704b2}\index{level@{level}!levelOverFlow@{levelOverFlow}}
+\index{levelOverFlow@{levelOverFlow}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelOverFlow}{levelOverFlow}}
+{\footnotesize\ttfamily \label{classlevel_ac270366defe59bd596f9b7febd6704b2} 
+QString level\+::level\+Over\+Flow\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classlevel_a4c1751c77f9a3c7fe68c92b7ca7835a9}\index{level@{level}!levelPercent@{levelPercent}}
+\index{levelPercent@{levelPercent}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelPercent}{levelPercent}}
+{\footnotesize\ttfamily \label{classlevel_a4c1751c77f9a3c7fe68c92b7ca7835a9} 
+QString level\+::level\+Percent\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classlevel_aee981c1c2cbfc5c2526db2ec448e7f42}\index{level@{level}!levelRaw@{levelRaw}}
+\index{levelRaw@{levelRaw}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelRaw}{levelRaw}}
+{\footnotesize\ttfamily \label{classlevel_aee981c1c2cbfc5c2526db2ec448e7f42} 
+QString level\+::level\+Raw\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classlevel_a868a54abd5c54d2541461412c00e3f75}\index{level@{level}!levelStart@{levelStart}}
+\index{levelStart@{levelStart}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelStart}{levelStart}}
+{\footnotesize\ttfamily \label{classlevel_a868a54abd5c54d2541461412c00e3f75} 
+QString level\+::level\+Start\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classlevel_ad29be30ac8a94ad907e5f6736ade9fdc}\index{level@{level}!levelVolume@{levelVolume}}
+\index{levelVolume@{levelVolume}!level@{level}}
+\doxysubsubsection{\texorpdfstring{levelVolume}{levelVolume}}
+{\footnotesize\ttfamily \label{classlevel_ad29be30ac8a94ad907e5f6736ade9fdc} 
+QString level\+::level\+Volume\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+purifier\+\_\+app/\mbox{\hyperlink{level_8h}{level.\+h}}\item 
+build/\+Desktop\+\_\+\+Qt\+\_\+5\+\_\+15\+\_\+2\+\_\+\+MSVC2019\+\_\+64bit-\/\+Debug/purifier\+\_\+app/debug/\mbox{\hyperlink{moc__level_8cpp}{moc\+\_\+level.\+cpp}}\item 
+purifier\+\_\+app/\mbox{\hyperlink{level_8cpp}{level.\+cpp}}\end{DoxyCompactItemize}

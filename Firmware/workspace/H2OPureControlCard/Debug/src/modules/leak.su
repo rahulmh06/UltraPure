@@ -1,0 +1,5 @@
+../src/modules/leak.c:30:6:leak_1_handler	16	static
+../src/modules/leak.c:38:6:leak_2_handler	16	static
+../src/modules/leak.c:46:6:enable_leakDetector	16	static
+../src/modules/leak.c:60:6:disable_leakDetector	16	static
+../src/modules/leak.c:78:6:clear_leak_error	16	static

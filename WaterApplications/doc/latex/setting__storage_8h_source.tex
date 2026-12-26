@@ -1,0 +1,209 @@
+\doxysection{setting\+\_\+storage.\+h}
+\hypertarget{setting__storage_8h_source}{}\label{setting__storage_8h_source}\index{settingsAdapter/ss/setting\_storage.h@{settingsAdapter/ss/setting\_storage.h}}
+\mbox{\hyperlink{setting__storage_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ setting\_storage.h:\ storage\ base\ class}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#if\ !defined(SS\_SETTING\_STORAGE\_H)}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ SS\_SETTING\_STORAGE\_H}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#if\ \_MSC\_VER\ >\ 1000}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_MSC\_VER\ >\ 1000}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{fwd_8h}{ss/fwd.h}}"{}}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <assert.h>}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{}
+\DoxyCodeLine{00032\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classss_1_1configuration}{configuration}};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ *\ \ Represents\ a\ storage\ when\ settings\ are\ persisted.}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ *\ \ You\ should\ note\ that\ a\ configuration\ can\ consist\ of\ more\ than\ one\ storage.}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00039\ \textcolor{comment}{\ *\ \ Abstract\ class.}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ *\ \ Note\ that\ you\ always\ create\ an\ setting\ storage\ with\ new.\ It\ will\ be\ destroyed\ by\ default}}
+\DoxyCodeLine{00042\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00043\ \textcolor{comment}{\ *\ \ Example:}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ *\ \ def\_cfg.add\_storage("{}"{},\ new\ file\_storage(...));}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00046\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classss_1_1setting__storage_a8c4087ac2def316599d1a078e7c2431e}{setting\_storage}}}
+\DoxyCodeLine{00047\ \{}
+\DoxyCodeLine{00048\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00049\ \mbox{\hyperlink{classss_1_1setting__storage_a8c4087ac2def316599d1a078e7c2431e}{setting\_storage}}()\ :\ m\_use\_count(0),\ m\_conf(0)}
+\DoxyCodeLine{00050\ \{}
+\DoxyCodeLine{00051\ \}}
+\DoxyCodeLine{00052\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00053\ \textcolor{comment}{//\ Destructor}}
+\DoxyCodeLine{00054\ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classss_1_1setting__storage_a00fd6ebe91ae73a2e739c790c525973f}{\string~setting\_storage}}()}
+\DoxyCodeLine{00055\ \{}
+\DoxyCodeLine{00056\ \}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00059\ \textcolor{comment}{//\ saves\ all\ (modified)\ settings;}}
+\DoxyCodeLine{00060\ \textcolor{comment}{//\ useful\ in\ case\ your\ storage\ class\ has\ a\ caching\ mechanism)}}
+\DoxyCodeLine{00061\ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_a62cf5b9d86daa3a21ffc375bdd65e6ff}{save}}(\ )\ =\ 0;}
+\DoxyCodeLine{00062\ \textcolor{comment}{//\ returns\ a\ setting\ as\ a\ string.\ In\ case\ an\ error\ appears,\ sets\ the\ 'error'\ string}}
+\DoxyCodeLine{00063\ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_a196350270925159ef93b7ac5a231c33f}{get\_setting}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ \mbox{\hyperlink{classss_1_1setting__storage_a989523e91733c1e41cd00be2d38a53d7}{name}},\ \textcolor{keywordtype}{string}\ \&\ value,\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\&)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00064\ \textcolor{comment}{//\ sets\ a\ setting.\ In\ case\ an\ error\ appears,\ sets\ the\ 'error'\ string}}
+\DoxyCodeLine{00065\ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_aa8797b79adfb94d9356ade4899949c57}{set\_setting}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ \mbox{\hyperlink{classss_1_1setting__storage_a989523e91733c1e41cd00be2d38a53d7}{name}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ value,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\&)\ =\ 0;}
+\DoxyCodeLine{00066\ \textcolor{comment}{//\ enumerates\ all\ settings.\ If\ an\ error\ occurs,\ just\ sets\ the\ error\ string.}}
+\DoxyCodeLine{00067\ \textcolor{comment}{//}}
+\DoxyCodeLine{00068\ \textcolor{comment}{//\ note\ that\ some\ of\ the\ settings\ might\ still\ be\ valid,\ even\ if\ the\ error\ string\ is\ set}}
+\DoxyCodeLine{00069\ \textcolor{comment}{//\ (for\ example,\ some\ of\ the\ registry\ settings\ cannot\ be\ read,\ while\ most\ of\ them\ were\ successfully\ read)}}
+\DoxyCodeLine{00070\ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_a67aff7e367231d60ec081fa07efee3f6}{enum\_settings}}(std::map<string,\ string>\ \&\ values)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00071\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{comment}{//\ by\ default,\ we\ cannot\ enumerate\ the\ settings}}
+\DoxyCodeLine{00073\ \ \ \ \ values.clear();}
+\DoxyCodeLine{00074\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_ad7f8495d3f383a831608a449783a6f52}{set\_error}}(\mbox{\hyperlink{namespacess_1_1err_a4b5ade24a33c8e437a0414c592267131a58a56be32750223e56f56ef5c3b03972}{err::cannot\_enum\_settings}},\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}cannot\ enumerate\ settings"{}}));}
+\DoxyCodeLine{00075\ \}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00078\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_a9f59a244b0ea5fa4a829c5c9a73265b3}{use}}()}
+\DoxyCodeLine{00079\ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \{\ \mbox{\hyperlink{classss_1_1setting__storage_a1b39b9c97b1d92e009738b85a18a0b27}{scoped\_lock}}\ lk(m\_use\_cs);}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ ++m\_use\_count;\ \}}
+\DoxyCodeLine{00082\ \}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_a0c489f24a3d189761bc2ea2125851ea4}{un\_use}}()}
+\DoxyCodeLine{00085\ \{}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{int}\ count;}
+\DoxyCodeLine{00087\ \ \ \ \ \{\ \mbox{\hyperlink{classss_1_1setting__storage_a1b39b9c97b1d92e009738b85a18a0b27}{scoped\_lock}}\ lk(m\_use\_cs);}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ count\ =\ -\/-\/m\_use\_count;\ \}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ delete\_if\_needed(count);}
+\DoxyCodeLine{00091\ \}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_ae0e99d6321561c236f6e36255a55ad55}{do\_save}}()}
+\DoxyCodeLine{00094\ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{comment}{//\ client\ has\ already\ called\ use()}}
+\DoxyCodeLine{00096\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_a1b39b9c97b1d92e009738b85a18a0b27}{scoped\_lock}}\ lk(m\_cs);}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_a62cf5b9d86daa3a21ffc375bdd65e6ff}{save}}();}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{comment}{//\ client\ will\ call\ un\_use()}}
+\DoxyCodeLine{00100\ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_a4d6c9617306339b4d9c750ed7f51f42f}{do\_get\_setting}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ \mbox{\hyperlink{classss_1_1setting__storage_a989523e91733c1e41cd00be2d38a53d7}{name}},\ \textcolor{keywordtype}{string}\ \&\ value,\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\&\ t)}
+\DoxyCodeLine{00103\ \{}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ client\ has\ already\ called\ use()}}
+\DoxyCodeLine{00105\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_a1b39b9c97b1d92e009738b85a18a0b27}{scoped\_lock}}\ lk(m\_cs);}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_a196350270925159ef93b7ac5a231c33f}{get\_setting}}(\mbox{\hyperlink{classss_1_1setting__storage_a989523e91733c1e41cd00be2d38a53d7}{name}},\ value,\ t);}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//\ client\ will\ call\ un\_use()}}
+\DoxyCodeLine{00109\ \}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_a5047ac321a3079bb04b0799feb6f7b81}{do\_set\_setting}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ \mbox{\hyperlink{classss_1_1setting__storage_a989523e91733c1e41cd00be2d38a53d7}{name}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ value,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\&\ t)}
+\DoxyCodeLine{00112\ \{}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{comment}{//\ client\ has\ already\ called\ use()}}
+\DoxyCodeLine{00114\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_a1b39b9c97b1d92e009738b85a18a0b27}{scoped\_lock}}\ lk(m\_cs);}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_aa8797b79adfb94d9356ade4899949c57}{set\_setting}}(\mbox{\hyperlink{classss_1_1setting__storage_a989523e91733c1e41cd00be2d38a53d7}{name}},\ value,\ t);}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{comment}{//\ client\ will\ call\ un\_use()}}
+\DoxyCodeLine{00118\ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_a3e5d5c7dd7cad5ffd623972fcb97d4f3}{do\_enum\_settings}}(std::map<string,\ string>\ \&\ values)}
+\DoxyCodeLine{00121\ \{}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{comment}{//\ client\ has\ already\ called\ use()}}
+\DoxyCodeLine{00123\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_a1b39b9c97b1d92e009738b85a18a0b27}{scoped\_lock}}\ lk(m\_cs);}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_a67aff7e367231d60ec081fa07efee3f6}{enum\_settings}}(values);}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{comment}{//\ client\ will\ call\ un\_use()}}
+\DoxyCodeLine{00127\ \}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_a463250deb9870ffa1ef6d6a56d30eb73}{parent}}(\mbox{\hyperlink{classss_1_1configuration}{configuration}}\ *conf)}
+\DoxyCodeLine{00131\ \{}
+\DoxyCodeLine{00132\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_a1b39b9c97b1d92e009738b85a18a0b27}{scoped\_lock}}\ lk(m\_cs);}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{comment}{//\ you\ should\ set\ this\ only\ once!}}
+\DoxyCodeLine{00135\ \ \ \ \ assert(!m\_conf);}
+\DoxyCodeLine{00136\ \ \ \ \ m\_conf\ =\ conf;}
+\DoxyCodeLine{00137\ \}}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \mbox{\hyperlink{classss_1_1configuration}{configuration}}\ *\mbox{\hyperlink{classss_1_1setting__storage_aa600120031642705d805fcabfb620af1}{parent}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00140\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{keywordflow}{return}\ m\_conf;}
+\DoxyCodeLine{00142\ \}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \textcolor{comment}{//\ in\ the\ configuration\ -\/\ the\ name\ of\ this\ setting\ storage}}
+\DoxyCodeLine{00145\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_a989523e91733c1e41cd00be2d38a53d7}{name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ n)}
+\DoxyCodeLine{00146\ \{}
+\DoxyCodeLine{00147\ \ \ \ \ \mbox{\hyperlink{classss_1_1setting__storage_a1b39b9c97b1d92e009738b85a18a0b27}{scoped\_lock}}\ lk(m\_cs);}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \ \ m\_name\ =\ n;}
+\DoxyCodeLine{00150\ \}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00153\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1setting__storage_ad7f8495d3f383a831608a449783a6f52}{set\_error}}(\textcolor{keywordtype}{int}\ err\_code,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ error)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00154\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{comment}{//\ already\ in\ scoped\ lock}}
+\DoxyCodeLine{00156\ \ \ \ \ m\_conf-\/>get\_error\_handler()(err\_code,\ error);}
+\DoxyCodeLine{00157\ \}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00160\ \textcolor{keywordtype}{string}\ name()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00161\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00162\ \ \ \ \ \mbox{\hyperlink{classscoped__lock}{scoped\_lock}}\ lk(m\_cs);}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{keywordflow}{return}\ m\_name;}
+\DoxyCodeLine{00165\ \}}
+\DoxyCodeLine{00166\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00167\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{classss_1_1setting__storage_a93299b97391f1bf695ee2f9e3541840d}{full\_setting\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ sett\_name)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00168\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}{detail::full\_setting\_name}}(\mbox{\hyperlink{classss_1_1setting__storage_a989523e91733c1e41cd00be2d38a53d7}{name}}(),\ sett\_name);}
+\DoxyCodeLine{00170\ \}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00173\ \textcolor{keywordtype}{void}\ delete\_if\_needed(\textcolor{keywordtype}{int}\ count)}
+\DoxyCodeLine{00174\ \{}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{keywordflow}{if}\ (count\ <=\ 0)}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ \textcolor{keyword}{this};}
+\DoxyCodeLine{00177\ \}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00181\ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classss_1_1detail_1_1scoped__lock}{::ss::detail::scoped\_lock}}\ \mbox{\hyperlink{classss_1_1setting__storage_a1b39b9c97b1d92e009738b85a18a0b27}{scoped\_lock}};}
+\DoxyCodeLine{00182\ \mbox{\hyperlink{structss_1_1detail_1_1critical__section}{::ss::detail::critical\_section}}\ \&\ \mbox{\hyperlink{classss_1_1setting__storage_aa0282ce55dcb77709a2fadb4c7899039}{cs}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_cs;\ \}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00185\ \textcolor{comment}{//\ note:\ we\ use\ 2\ critical\ sections\ :}}
+\DoxyCodeLine{00186\ \textcolor{comment}{//\ m\_use\_cs\ -\/\ to\ increase/decrease\ whenever\ the\ setting\ is\ used}}
+\DoxyCodeLine{00187\ \textcolor{comment}{//\ m\_cs\ \ \ \ \ -\/\ to\ provide\ thread-\/safety\ of\ the\ class's\ operations}}
+\DoxyCodeLine{00188\ \textcolor{comment}{//}}
+\DoxyCodeLine{00189\ \textcolor{comment}{//\ we\ could\ use\ only\ one\ critical\ section,\ but\ then\ just\ calling\ use()/un\_use()\ could\ take\ too\ long}}
+\DoxyCodeLine{00190\ \textcolor{comment}{//\ if\ another\ thread\ is\ doing\ an\ operation\ (save,\ get\_setting,\ etc)}}
+\DoxyCodeLine{00191\ mutable\ ::ss::detail::critical\_section\ m\_use\_cs;}
+\DoxyCodeLine{00192\ \textcolor{comment}{//\ how\ many\ times\ is\ this\ setting\ used?}}
+\DoxyCodeLine{00193\ \textcolor{keywordtype}{int}\ m\_use\_count;}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ mutable\ ::ss::detail::critical\_section\ m\_cs;}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00197\ \textcolor{keyword}{mutable}\ \mbox{\hyperlink{classss_1_1configuration}{configuration}}\ *m\_conf;}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00199\ \textcolor{keywordtype}{string}\ m\_name;}
+\DoxyCodeLine{00200\ \};}
+\DoxyCodeLine{00201\ \}}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

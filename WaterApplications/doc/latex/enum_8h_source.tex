@@ -1,0 +1,118 @@
+\doxysection{enum.\+h}
+\hypertarget{enum_8h_source}{}\label{enum_8h_source}\index{settingsAdapter/ss/enum.h@{settingsAdapter/ss/enum.h}}
+\mbox{\hyperlink{enum_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#ifndef\ SS\_ENUM\_H}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ SS\_ENUM\_H}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{}
+\DoxyCodeLine{00025\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ Enum-\/to-\/string\ convertion\ rules:}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ \ the\ string\ must:}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ \ -\/\ start\ with\ a\ letter\ (a-\/z,A-\/Z)}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ \ -\/\ must\ not\ contain\ ANY\ spaces}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ \ -\/\ must\ not\ contain\ any\ quotations\ ('\ or\ "{})}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ \ -\/\ must\ not\ contain\ the\ '\(\backslash\)\(\backslash\)'\ character}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ *\ \ Examples:}}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ *\ \ yes}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ *\ \ no}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ *\ \ this\_is\_ok}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ *\ \ light\_cyan}}
+\DoxyCodeLine{00039\ \textcolor{comment}{\ *\ \ green-\/orange}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ *\ @remarks}}
+\DoxyCodeLine{00042\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00043\ \textcolor{comment}{\ *\ \ We\ don't\ need\ thread-\/safety\ -\/\ the\ enums\ are\ added\ in\ init\_settings(),\ then,\ all\ we\ use\ is\ getter\ functions}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classss_1_1enum__holder}{enum\_holder}}\ \{}
+\DoxyCodeLine{00047\ \textcolor{keyword}{typedef}\ std::map<string,\ int>\ string\_to\_int\_coll;}
+\DoxyCodeLine{00048\ \textcolor{keyword}{typedef}\ std::map<int,\ string>\ int\_to\_string\_coll;}
+\DoxyCodeLine{00049\ \textcolor{keyword}{struct\ }info\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ string\_to\_int\_coll\ \ str\_to\_int;}
+\DoxyCodeLine{00051\ \ \ \ \ int\_to\_string\_coll\ \ int\_to\_str;}
+\DoxyCodeLine{00052\ \};}
+\DoxyCodeLine{00053\ \textcolor{keyword}{typedef}\ std::map<typeinfo,\ info>\ enum\_coll;}
+\DoxyCodeLine{00054\ enum\_coll\ m\_enums;}
+\DoxyCodeLine{00055\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00056\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1enum__holder_af600f45b0e41465ec68b6bd05b899656}{add\_enum}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ type,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structss_1_1enum__}{enum\_}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ str)}
+\DoxyCodeLine{00057\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ m\_enums[type].str\_to\_int[str]\ =\ \mbox{\hyperlink{structss_1_1enum__}{enum\_}};}
+\DoxyCodeLine{00059\ \ \ \ \ m\_enums[type].int\_to\_str[\mbox{\hyperlink{structss_1_1enum__}{enum\_}}]\ =\ str;}
+\DoxyCodeLine{00060\ \}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classss_1_1enum__holder_a83dbeb3ceea61171e1787af3e24a0875}{is\_enum}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ type)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00063\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordflow}{return}\ m\_enums.find(type)\ !=\ m\_enums.end();}
+\DoxyCodeLine{00065\ \}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classss_1_1enum__holder_ae430947bd767996900855472d65d14c2}{get\_enum}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ type,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ str,\ \textcolor{keywordtype}{int}\ \&\ result)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00068\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00069\ \ \ \ \ result\ =\ -\/1;}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{bool}\ enum\_found\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00071\ \ \ \ \ enum\_coll::const\_iterator\ found\ =\ m\_enums.find(type);}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordflow}{if}\ (found\ !=\ m\_enums.end())\ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ string\_to\_int\_coll::const\_iterator\ enum\_it\ =\ found-\/>second.str\_to\_int.find(str);}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (enum\_it\ !=\ found-\/>second.str\_to\_int.end())\ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ enum\_found\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ enum\_it-\/>second;}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00078\ \ \ \ \ \}}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordflow}{return}\ enum\_found;}
+\DoxyCodeLine{00080\ \}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classss_1_1enum__holder_afb2296fd9efd6fd177060b23780dd2c9}{set\_enum}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ type,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structss_1_1enum__}{enum\_}},\ \textcolor{keywordtype}{string}\ \&\ result)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00083\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00084\ \ \ \ \ result\ =\ -\/1;}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{bool}\ enum\_found\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00086\ \ \ \ \ enum\_coll::const\_iterator\ found\ =\ m\_enums.find(type);}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordflow}{if}\ (found\ !=\ m\_enums.end())\ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ int\_to\_string\_coll::const\_iterator\ enum\_it\ =\ found-\/>second.int\_to\_str.find(\mbox{\hyperlink{structss_1_1enum__}{enum\_}});}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (enum\_it\ !=\ found-\/>second.int\_to\_str.end())\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ enum\_found\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ enum\_it-\/>second;}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00093\ \ \ \ \ \}}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordflow}{return}\ enum\_found;}
+\DoxyCodeLine{00095\ \}}
+\DoxyCodeLine{00096\ \};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacess_a7e758e186eec6ae5085c8597d5c14ee7}{register\_enum\_value}}(\textcolor{keyword}{const}\ typeinfo\ \&\ type,\ \textcolor{keywordtype}{int}\ enum\_,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ str);}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ type>\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structss_1_1register__enum}{register\_enum}}\ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{structss_1_1register__enum}{register\_enum<type>}}\ \mbox{\hyperlink{structss_1_1register__enum_ac383345c005849bd1e0520b3b5e50d08}{self\_type}};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \mbox{\hyperlink{structss_1_1register__enum_ac383345c005849bd1e0520b3b5e50d08}{self\_type}}\ \&\ \mbox{\hyperlink{structss_1_1register__enum_aa3e8e6a138388611c01eb4c51078c5cd}{operator()}}(type\ value,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ str)}
+\DoxyCodeLine{00105\ \ \ \ \ \{}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_a7e758e186eec6ae5085c8597d5c14ee7}{register\_enum\_value}}(\textcolor{keyword}{typeid}(type),\ value,\ str);}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00108\ \ \ \ \ \}}
+\DoxyCodeLine{00109\ \};}
+\DoxyCodeLine{00110\ \}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

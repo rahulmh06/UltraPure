@@ -1,0 +1,135 @@
+\doxysection{configuration.\+h}
+\hypertarget{settings_adapter_2ss_2configuration_8h_source}{}\label{settings_adapter_2ss_2configuration_8h_source}\index{settingsAdapter/ss/configuration.h@{settingsAdapter/ss/configuration.h}}
+\mbox{\hyperlink{settings_adapter_2ss_2configuration_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ configuration.h:\ interface\ for\ the\ configuration\ class.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#if\ !defined(SS\_CONFIGURATION\_H)}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ SS\_CONFIGURATION\_H}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#if\ \_MSC\_VER\ >\ 1000}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_MSC\_VER\ >\ 1000}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#pragma\ warning\ (disable\ :4786)\ }\textcolor{comment}{//\ msvc}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ts_8h}{ss/ts.h}}"{}}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{fwd_8h}{ss/fwd.h}}"{}}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{defaults__holder_8h}{ss/defaults\_holder.h}}"{}}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{bulk__setting_8h}{ss/bulk\_setting.h}}"{}}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{enum_8h}{ss/enum.h}}"{}}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{}
+\DoxyCodeLine{00039\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classss_1_1setting__storage}{setting\_storage}};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00042\ \textcolor{comment}{\ *\ \ A\ configuration\ contains\ multiple\ settings\ that\ can\ be\ get/set.}}
+\DoxyCodeLine{00043\ \textcolor{comment}{\ *\ \ It\ shields\ you\ from\ where\ each\ of\ these\ settings\ are\ stored\ (persisted).}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ *\ \ Note\ that\ you\ normally\ deal\ with\ only\ one\ configuration\ throughout\ the\ code\ (the\ default\ one).}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\ *\ \ However,\ you\ can\ have\ multiple\ configs\ at\ once\ for\ more\ complex\ scenarios\ (like,\ copying\ all\ info}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ *\ \ from\ a\ confing\ into\ another\ config)}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00049\ \textcolor{keyword}{class\ }configuration}
+\DoxyCodeLine{00050\ \{}
+\DoxyCodeLine{00051\ \textcolor{keyword}{class\ }def\_cfg\ \{\};}
+\DoxyCodeLine{00052\ \mbox{\hyperlink{classss_1_1configuration_a1baac2e16c273abd1f31a5e4461e16d7}{configuration}}(\textcolor{keyword}{const}\ def\_cfg\ \&);}
+\DoxyCodeLine{00053\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00054\ \mbox{\hyperlink{classss_1_1configuration_a1baac2e16c273abd1f31a5e4461e16d7}{configuration}}();}
+\DoxyCodeLine{00055\ \textcolor{comment}{//\ Destructor}}
+\DoxyCodeLine{00056\ \mbox{\hyperlink{classss_1_1configuration_ab455972bfc31a3ecd07df5619ec00259}{\string~configuration}}();}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{keyword}{static}\ configuration\ \&\ \mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{def}}();}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1}{resolve\_type}}\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ setting\ should\ be\ writable\ (default)}}
+\DoxyCodeLine{00062\ \ \ \ \ \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a3bf55c72c0aceb07eb8605657ca7a6e5}{resolve\_writable}},}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{comment}{//\ setting\ should\ be\ read-\/only\ (const)}}
+\DoxyCodeLine{00064\ \ \ \ \ \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a62bc825b43b369f7d2b111a265c57dea}{resolve\_read\_only}},}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{comment}{//\ doesn't\ matter\ which\ type\ of\ setting\ it\ is}}
+\DoxyCodeLine{00066\ \ \ \ \ \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1a4258db84a67132d35b29a8e8920a3faf}{resolve\_dont\_care}}}
+\DoxyCodeLine{00067\ \};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a2282f9b05b8f6a939a1a65482525b153}{resolve\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \textcolor{keywordtype}{string}\ \&\ place,\ \textcolor{keywordtype}{string}\ \&\ sett\_name,\ \mbox{\hyperlink{classss_1_1configuration_add2d48a9f353d962b98aae93f98b45e1}{resolve\_type}}\ resolve)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00070\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a0aa2d62c7ee46361eedd52e34b189fef}{get\_setting}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ place,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ sett\_name,\ \textcolor{keywordtype}{string}\ \&\ value,\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&type);}
+\DoxyCodeLine{00071\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a893644662516d755640a4f87ce3bb1ef}{set\_setting}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ place,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ sett\_name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ value,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&type);}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a619fdd771d2546f4bb3b83d62920335f}{force\_setting\_to\_be\_const}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_ab3bcae0f13c2556fde682a2744efc82f}{setting\_defaults}}(\textcolor{keywordtype}{bool}\ we\_are\_setting\_defaults);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a9b7dadbd0ceec80d223799a729eab6a1}{add\_storage}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ storage\_name,\ \mbox{\hyperlink{classss_1_1setting__storage}{setting\_storage}}\ *store);}
+\DoxyCodeLine{00078\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a73989b235716591cf19be46995132289}{remove\_storage}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ storage\_name);}
+\DoxyCodeLine{00079\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a66f3107ada96192330773c9e78adfaaf}{remove\_all\_storages}}();}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a1c849a5765759bb18ab225f8be468f74}{save}}();}
+\DoxyCodeLine{00082\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a543b0ff12eab0e393a51ffb7a5e6470d}{copy\_into}}(\mbox{\hyperlink{classss_1_1configuration}{configuration}}\ \&\ other);}
+\DoxyCodeLine{00083\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a1c957bc7be5e7d2bd5aefe6ad029b621}{copy\_into\_no\_overwrite}}(\mbox{\hyperlink{classss_1_1configuration}{configuration}}\ \&\ other);}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_ad93d34b21ce609ee5d1b2093c4d2c9c7}{add\_default\_value}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \textcolor{keywordtype}{string}\ \&\ value,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ type);}
+\DoxyCodeLine{00086\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_aa2cf22ac53bf24805c8674e088dfb5f1}{get\_default\_value}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \textcolor{keywordtype}{string}\ \&\ value,\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ type,\ \textcolor{keywordtype}{bool}\ \&\ has\_default)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00087\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_a83f5e3982823caf70a35aad98b80bdd0}{add\_enum\_value}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ type,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structss_1_1enum__}{enum\_}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ str);}
+\DoxyCodeLine{00088\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classss_1_1enum__holder}{enum\_holder}}\ \&\ \mbox{\hyperlink{classss_1_1configuration_a51a5063c39c3c37246b9c2fd89aa9086}{enum\_holder\_}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00089\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordflow}{return}\ m\_enum\_holder;}
+\DoxyCodeLine{00091\ \}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1configuration_afffac280d4e631fa88834bf1b38807d9}{set\_error\_handler}}(\mbox{\hyperlink{namespacess_a986942db4bc1b30355e8458addc134df}{error\_handler\_func}}\ func);}
+\DoxyCodeLine{00094\ \mbox{\hyperlink{namespacess_a986942db4bc1b30355e8458addc134df}{error\_handler\_func}}\ \mbox{\hyperlink{classss_1_1configuration_aa368b58980eac0db6d602622c6aee9a2}{get\_error\_handler}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00097\ \textcolor{keywordtype}{void}\ init\_def\_cfg();}
+\DoxyCodeLine{00098\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00099\ mutable\ ::ss::detail::critical\_section\ m\_cs;}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \mbox{\hyperlink{namespacess_a986942db4bc1b30355e8458addc134df}{error\_handler\_func}}\ m\_on\_error;}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{typedef}\ std::map<string,\ setting\_storage\ *>\ \mbox{\hyperlink{structss_1_1coll}{coll}};}
+\DoxyCodeLine{00104\ \mbox{\hyperlink{structss_1_1coll}{coll}}\ m\_storages;}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \textcolor{keyword}{typedef}\ std::set<string>\ set;}
+\DoxyCodeLine{00107\ set\ m\_const\_names;}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \textcolor{keywordtype}{bool}\ m\_we\_are\_setting\_defaults;}
+\DoxyCodeLine{00110\ \mbox{\hyperlink{classss_1_1defaults__holder}{defaults\_holder}}\ m\_defaults\_holder;}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \mbox{\hyperlink{classss_1_1enum__holder}{enum\_holder}}\ m\_enum\_holder;}
+\DoxyCodeLine{00113\ \};}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacess_a927d169ebb8331a114f722a81410704a}{set\_error\_handler}}(\mbox{\hyperlink{namespacess_a986942db4bc1b30355e8458addc134df}{error\_handler\_func}}\ func)}
+\DoxyCodeLine{00116\ \{}
+\DoxyCodeLine{00117\ \ \ \ \ \mbox{\hyperlink{classss_1_1configuration}{configuration}}().\mbox{\hyperlink{classss_1_1configuration_afffac280d4e631fa88834bf1b38807d9}{set\_error\_handler}}(func);}
+\DoxyCodeLine{00118\ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{comment}{//\ this\ function\ needs\ to\ be\ provided\ by\ the\ user\ of\ the\ library,\ to\ initalize\ the\ (default)\ configuration}}
+\DoxyCodeLine{00121\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacess_aa3c8d3af4664072a62f875c85214a518}{init\_settings}}();}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classss_1_1configuration}{configuration}}\ \&\ \mbox{\hyperlink{namespacess_ac7214f2b395542523f21def4bd1cd0ee}{def\_cfg}}()}
+\DoxyCodeLine{00124\ \{}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{configuration::def}}();}
+\DoxyCodeLine{00126\ \}}
+\DoxyCodeLine{00127\ \}\ \textcolor{comment}{//\ namespace\ ss}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ !defined(AFX\_CONFIGURATION\_H\_\_7F1CC6BE\_9F02\_465B\_8926\_3BA732AC28C0\_\_INCLUDED\_)}}
+
+\end{DoxyCode}

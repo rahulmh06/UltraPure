@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;StateMachine/src/Fault.cpp&apos; to &apos;Fault.c&apos;" description="Rename resource &apos;Fault.cpp&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/Fault.cpp" name="Fault.c" stamp="1617389207049" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;StateMachine/src/LockGuard.cpp&apos; to &apos;LockGuard.c&apos;" description="Rename resource &apos;LockGuard.cpp&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/LockGuard.cpp" name="LockGuard.c" stamp="1617389220385" updateReferences="true"/>
+</session>

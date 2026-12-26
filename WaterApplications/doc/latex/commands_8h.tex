@@ -1,0 +1,719 @@
+\doxysection{IOCom/sdio/commands.h File Reference}
+\hypertarget{commands_8h}{}\label{commands_8h}\index{IOCom/sdio/commands.h@{IOCom/sdio/commands.h}}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{commands_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a09e8b2b5978126b62a08062c7e199ca6}{LEAK\+\_\+\+ON}}~"{}$<$EL"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a9f7671cfaa6fac0fd11f62cdd4d7197d}{LEAK\+\_\+\+OFF}}~"{}$<$DL"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_af83eb1a65b9131f177107d72cc977ec6}{LEAK\+\_\+\+SET}}~"{}$<$AL"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a68ded1bbd519ceff75676e9ad0a8e5f0}{LEAK\+\_\+\+RESET}}~"{}$<$RL"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a91ea9d24de4b5a1fa3af729762e06c1b}{DO\+\_\+\+ENABLE}}~"{}$<$ED"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_aabdaaa7117ebb6a5360c04d68ae45494}{DO\+\_\+\+DISABLE}}~"{}$<$DD"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ae8e5ea7c4f5a4f67ae9df8eed3e45968}{DO\+\_\+\+ON}}~"{}$<$OD"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ad135e7ec0cea83697739b63c4fcd45e9}{DO\+\_\+\+OFF}}~"{}$<$FD"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a8470234e9d3a2981bdb27e26c47b9a85}{UVFB\+\_\+\+ENABLE}}~"{}$<$EU"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ac603d464d7ab78bf6f5385d172537dae}{UVFB\+\_\+\+DISABLE}}~"{}$<$DU"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ac5afbfdf2f0fced3579940fac20ef1a3}{UVFB\+\_\+\+SET}}~"{}$<$AU"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a6ed3b9160c3a19c1e07a2dc738e36ac1}{UVFB\+\_\+\+RESET}}~"{}$<$RU"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a67e745f1d5773581d6b71ba994d26727}{CELL\+\_\+\+ENABLE}}~"{}$<$EC"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a5e0313d1c998c2c97c03f4d6f3aad68c}{CELL\+\_\+\+DISABLE}}~"{}$<$DC"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_aded8ff3115db78cd79acc93f2396fd4b}{CELL\+\_\+\+TEMP\+\_\+\+COMP\+\_\+\+ENABLE}}~"{}$<$ET"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_aa61e1af27f209d0c4f1feb7a7758b4c9}{CELL\+\_\+\+TEMP\+\_\+\+COMP\+\_\+\+DISABLE}}~"{}$<$DT"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a8fd529427fd119d4e8fd70f36e5109fb}{CELL\+\_\+\+DISPLAY\+\_\+\+ENABLE}}~"{}$<$ER"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a89388456a3ffa2a71d75112b9f1c4bd3}{CELL\+\_\+\+DISPLAY\+\_\+\+DISABLE}}~"{}$<$DR"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a135d72de12e57b4c4d29bdacdfb3351e}{CELL\+\_\+\+CAL\+\_\+\+CONST}}~"{}$<$CG"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a9fd8a9a6e9a23abf041af86b64420cf2}{CELL\+\_\+\+REFERANCE\+\_\+\+RESISTOR}}~"{}$<$Ca"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a23ac64411219d16ba355a93a6efbf2d6}{TEMPERATURE\+\_\+\+REFERANCE\+\_\+\+RESISTOR}}~"{}$<$Cb"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a83e240b3583979edb733fa7ebd13e13f}{LEVEL\+\_\+\+ENABLE}}~"{}$<$EV"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a34718eb77d74c757ebfa3d1a660c9126}{LEVEL\+\_\+\+DISABLE}}~"{}$<$DV"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ad9d554f074b4958479e39062acb32804}{LEVEL\+\_\+\+CAL\+\_\+\+FULL}}~"{}$<$CA"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_aa66368c0d52fb92db16062a7b5cfd7df}{LEVEL\+\_\+\+CAL\+\_\+\+EMPTY}}~"{}$<$CB"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a9ee352f179dbb4e4a2396c94beb9c771}{LEVEL\+\_\+\+CAL\+\_\+\+START}}~"{}$<$CC"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ac9a94c0da79e5fdeb52cb290e90a92cf}{LEVEL\+\_\+\+CAL\+\_\+\+MIN}}~"{}$<$CD"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ad78ba864ab7a5ba469be630ba9392c14}{LEVEL\+\_\+\+CAL\+\_\+\+MAX}}~"{}$<$CE"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a1985f84487e2fe9726666c520db4c605}{LEVEL\+\_\+\+CAL\+\_\+\+LITERS}}~"{}$<$CF"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ab0c7395c24bfe0048bad588465efda41}{HW\+\_\+\+VER}}~"{}$<$VHXX$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a6f670002e8e5b6b3238f37e188624c15}{SW\+\_\+\+VER}}~"{}$<$VSXX$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a5972f0e10eaffb6839a234467633e6c2}{MODEL\+\_\+\+NO}}~"{}$<$VMXX$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a2458edd56fbfff2d224e114c6a67016b}{SERIAL\+\_\+\+NO}}~"{}$<$VNXX$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ab82127628d72baa4bc635fddafa93347}{ENABLE\+\_\+\+T2\+\_\+\+PRODUCTION}}~"{}$<$2@01$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a9f35d93cfa752c42ffbe406d9bbd1f73}{DISABLE\+\_\+\+T2\+\_\+\+PRODUCTION}}~"{}$<$2@00$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a0d06c11ff01c06e1c7c70161fc5b4cfb}{PRODUCTION\+\_\+\+STANDBY}}~"{}$<$20xx$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a250f430ec6ff53e1c1d5534a3280ef16}{START\+\_\+\+PRODUCTION}}~"{}$<$21xx$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_aa48d8b7035b5c266b3c648a8873b25c3}{START\+\_\+\+RINSING}}~"{}$<$22xx$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a5af0e4344e24fd23f4e43eae528e09aa}{START\+\_\+\+DISINFECTION}}~"{}$<$23xx$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ab8d65739b8bc516eb510ebb36d1b9012}{FEEDWATER\+\_\+\+PRESSURE\+\_\+\+PUMP\+\_\+\+ID}}~"{}$<$2A"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a8d0af0ded994ddfab06b255e31feb2e0}{FEEDWATER\+\_\+\+VALVE\+\_\+\+ID}}~"{}$<$2B"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a12dca242bdface730f0ca1a53055c7ca}{RO\+\_\+\+PUMP\+\_\+\+ID}}~"{}$<$2C"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_aad202b9bef8465b4087c3d3bbfa48d5a}{RINSING\+\_\+\+VALVE\+\_\+\+ID}}~"{}$<$2D"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a6a975967276eb1604602a74b71ed6edd}{DIVERSION\+\_\+\+VALVE\+\_\+\+ID}}~"{}$<$2E"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a19f3bc283cc74351b501edac8bbd878b}{PERMIAT\+\_\+\+VALVE\+\_\+\+ID}}~"{}$<$2F"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a0c9893be2a6d6825422633063c9badd9}{EDI\+\_\+\+ID}}~"{}$<$2G"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a3aec7ec9121c0d1a1cfcbc3dd81f2bc9}{FEEDWATER\+\_\+\+PRESSURE\+\_\+\+SENSOR\+\_\+\+ID}}~"{}$<$2!"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a11a55bb82310351cb8e45bd97326076d}{RINSING\+\_\+\+VALVE\+\_\+\+ON\+\_\+\+TIME\+\_\+\+ID}}~"{}$<$2a"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ad653f93d85f73ed1c83bc8d19705f83c}{DIVERSION\+\_\+\+VALVE\+\_\+\+ON\+\_\+\+TIME\+\_\+\+ID}}~"{}$<$2b"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_abe8ba3c1ea4346a6366ad9c90d648249}{DIVERSION\+\_\+\+VALVE\+\_\+\+OFF\+\_\+\+TIME\+\_\+\+ID}}~"{}$<$2c"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a7a0122bfd2c04265dc6962b77a31405a}{PRESSURE\+\_\+\+BUILD\+\_\+\+TIME\+\_\+\+ID}}~"{}$<$2d"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a30b637a13321a86ca35f50abdf96f9e0}{TYPE\+\_\+2\+\_\+\+STATE\+\_\+\+STATUS}}~"{}$<$2\{"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a6566f935ba83a58c2344cc7d9bd477e4}{ENABLE\+\_\+\+T1\+\_\+\+PRODUCTION}}~"{}$<$1@11$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ab2f0a343f8b6a6b427210260ea62f6b0}{DISABLE\+\_\+\+T1\+\_\+\+PRODUCTION}}~"{}$<$1@10$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_af251b66c54e30ac5526fa3aa78eda633}{ENABLE\+\_\+\+T1\+\_\+\+RECURSION}}~"{}$<$1@21$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a4e7c86373ef2927336a2bd59c463205d}{DISABLE\+\_\+\+T1\+\_\+\+RECURSION}}~"{}$<$1@20$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_aad00bc41b3942e8546649c05689c4854}{ENABLE\+\_\+\+T1\+\_\+\+TOC}}~"{}$<$1@31$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ac1f22320a5f3598264349d600db94cfa}{DISABLE\+\_\+\+T1\+\_\+\+TOC}}~"{}$<$1@30$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_af0cd4d0b60e55c4654b22ad315645966}{DISPENCING\+\_\+\+STANDBY}}~"{}$<$10xx$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a20a9a3b7d4630dbaf3179c229eb9ed9f}{START\+\_\+\+DISPENCING}}~"{}$<$11xx$>$"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_aabcbf29df21fc80a7f98ec37f0b08292}{TANK\+\_\+\+PUMP\+\_\+\+ID}}~"{}$<$1A"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a20c68f0f6698706c5c3803493ad8de98}{T1\+\_\+\+FEEDWATER\+\_\+\+VALVE\+\_\+\+ID}}~"{}$<$1B"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a691d4ba43a2f70b374d8e735d3a50b38}{ULTRA\+\_\+\+PURE\+\_\+\+PUMP\+\_\+\+ID}}~"{}$<$1C"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a00b4e6a918103bafa155fd93525af2a3}{UV\+\_\+\+LIGHT\+\_\+\+ID}}~"{}$<$1D"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ad39b86bcf050e30716c5aa6334f04253}{T1\+\_\+\+RINSING\+\_\+\+VALVE\+\_\+\+ID}}~"{}$<$1E"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ab8af2127440ac77b284d80fcb5234923}{PRODUCT\+\_\+\+VALVE\+\_\+\+ID}}~"{}$<$1F"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a00ac6a249ae247765fbc0ef6af2cc7d3}{DIPECING\+\_\+\+COUNT\+\_\+\+ID}}~"{}$<$1a"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_ab94c787d112c7b20409cb287aee68b61}{RECURSION\+\_\+\+RUN\+\_\+\+TIME\+\_\+\+ID}}~"{}$<$1b"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a0b8d51f27727efd02ee7ed9db0fbee84}{RECURSION\+\_\+\+PAUSE\+\_\+\+TIME\+\_\+\+ID}}~"{}$<$1c"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a1ed9c9135c3e7c466caaabf4eb0bb5d1}{T1\+\_\+\+RINSING\+\_\+\+TIME\+\_\+\+ID}}~"{}$<$1d"{}
+\item 
+\#define \mbox{\hyperlink{commands_8h_a6f6489887e08bff4887d0bc5dcf214d8}{ACK}}~"{}\texorpdfstring{$\ast$}{*}0\textbackslash{}x06"{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}} \{ \newline
+\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca785165142f4501778b39e8843361842e}{CONTROL\+\_\+\+UNDEFINED}}
+, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca9ac36f84d30bbb4014d97684e5df825d}{CONTROL\+\_\+\+OFF}}
+, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca4b8e767c3f9b9cc39f444ad9c6532f31}{CONTROL\+\_\+\+ON}}
+, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca83e0264b2a1426ddabfa4833844cdec6}{CONTROL\+\_\+\+RINSING}}
+, \newline
+\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3acaa33cdf4f741fdc4dc4b478dae58ff1b5}{CONTROL\+\_\+\+DISINFECTION}}
+ \}
+\item 
+enum class \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392b}{type2\+\_\+\+Out\+Id}} \{ \newline
+\mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba38b78ca0f09c4eaa699cedca9fe0ab17}{FEEDWATER\+\_\+\+PRESSURE\+\_\+\+PUMP}}
+, \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba16e4398580a3189b27b4a9e5fc6bb093}{FEEDWATER\+\_\+\+VALVE}}
+, \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392baf72960cd03b308a6f0043ce5e6340587}{RO\+\_\+\+PUMP}}
+, \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392baafc2773194aff57de07b499a91ae4681}{RINSING\+\_\+\+VALVE}}
+, \newline
+\mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba7e64ab967f05573f690b19b7f8c48af6}{DIVERSION\+\_\+\+VALVE}}
+, \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392bad27eff826007f48fd64835d772c3dee1}{PERMIAT\+\_\+\+VALVE}}
+, \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba4d2e27158ca5f1c109c99624b7ee9092}{EDI}}
+ \}
+\item 
+enum class \mbox{\hyperlink{commands_8h_aa955e9e49eb1a4fb2ed22849852ee9df}{type2\+\_\+\+Input\+Id}} \{ \mbox{\hyperlink{commands_8h_aa955e9e49eb1a4fb2ed22849852ee9dfaa6e29bca7be4ac4afcaf677336b77035}{PRESSURE\+\_\+\+SENSOR}}
+ \}
+\item 
+enum class \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99}{type2\+\_\+timing}} \{ \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99a001304020632d62f3b7d591de29b1c2b}{RINSING\+\_\+\+VALVE\+\_\+\+ON\+\_\+\+TIME}}
+, \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99af20de5f7a1cdab88871ba9d39947c968}{DIVERSION\+\_\+\+VALVE\+\_\+\+ON\+\_\+\+TIME}}
+, \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99a7c3fd4a1f81baf9d7a31471abf2f3d28}{DIVERSION\+\_\+\+VALVE\+\_\+\+OFF\+\_\+\+TIME}}
+, \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99a7923687a18a4081e45c4519985692914}{PRESSURE\+\_\+\+BUILD\+\_\+\+TIME}}
+ \}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{commands_8h_a6f6489887e08bff4887d0bc5dcf214d8}\index{commands.h@{commands.h}!ACK@{ACK}}
+\index{ACK@{ACK}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{ACK}{ACK}}
+{\footnotesize\ttfamily \label{commands_8h_a6f6489887e08bff4887d0bc5dcf214d8} 
+\#define ACK~"{}\texorpdfstring{$\ast$}{*}0\textbackslash{}x06"{}}
+
+\Hypertarget{commands_8h_a135d72de12e57b4c4d29bdacdfb3351e}\index{commands.h@{commands.h}!CELL\_CAL\_CONST@{CELL\_CAL\_CONST}}
+\index{CELL\_CAL\_CONST@{CELL\_CAL\_CONST}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{CELL\_CAL\_CONST}{CELL\_CAL\_CONST}}
+{\footnotesize\ttfamily \label{commands_8h_a135d72de12e57b4c4d29bdacdfb3351e} 
+\#define CELL\+\_\+\+CAL\+\_\+\+CONST~"{}$<$CG"{}}
+
+\Hypertarget{commands_8h_a5e0313d1c998c2c97c03f4d6f3aad68c}\index{commands.h@{commands.h}!CELL\_DISABLE@{CELL\_DISABLE}}
+\index{CELL\_DISABLE@{CELL\_DISABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{CELL\_DISABLE}{CELL\_DISABLE}}
+{\footnotesize\ttfamily \label{commands_8h_a5e0313d1c998c2c97c03f4d6f3aad68c} 
+\#define CELL\+\_\+\+DISABLE~"{}$<$DC"{}}
+
+\Hypertarget{commands_8h_a89388456a3ffa2a71d75112b9f1c4bd3}\index{commands.h@{commands.h}!CELL\_DISPLAY\_DISABLE@{CELL\_DISPLAY\_DISABLE}}
+\index{CELL\_DISPLAY\_DISABLE@{CELL\_DISPLAY\_DISABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{CELL\_DISPLAY\_DISABLE}{CELL\_DISPLAY\_DISABLE}}
+{\footnotesize\ttfamily \label{commands_8h_a89388456a3ffa2a71d75112b9f1c4bd3} 
+\#define CELL\+\_\+\+DISPLAY\+\_\+\+DISABLE~"{}$<$DR"{}}
+
+\Hypertarget{commands_8h_a8fd529427fd119d4e8fd70f36e5109fb}\index{commands.h@{commands.h}!CELL\_DISPLAY\_ENABLE@{CELL\_DISPLAY\_ENABLE}}
+\index{CELL\_DISPLAY\_ENABLE@{CELL\_DISPLAY\_ENABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{CELL\_DISPLAY\_ENABLE}{CELL\_DISPLAY\_ENABLE}}
+{\footnotesize\ttfamily \label{commands_8h_a8fd529427fd119d4e8fd70f36e5109fb} 
+\#define CELL\+\_\+\+DISPLAY\+\_\+\+ENABLE~"{}$<$ER"{}}
+
+\Hypertarget{commands_8h_a67e745f1d5773581d6b71ba994d26727}\index{commands.h@{commands.h}!CELL\_ENABLE@{CELL\_ENABLE}}
+\index{CELL\_ENABLE@{CELL\_ENABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{CELL\_ENABLE}{CELL\_ENABLE}}
+{\footnotesize\ttfamily \label{commands_8h_a67e745f1d5773581d6b71ba994d26727} 
+\#define CELL\+\_\+\+ENABLE~"{}$<$EC"{}}
+
+\Hypertarget{commands_8h_a9fd8a9a6e9a23abf041af86b64420cf2}\index{commands.h@{commands.h}!CELL\_REFERANCE\_RESISTOR@{CELL\_REFERANCE\_RESISTOR}}
+\index{CELL\_REFERANCE\_RESISTOR@{CELL\_REFERANCE\_RESISTOR}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{CELL\_REFERANCE\_RESISTOR}{CELL\_REFERANCE\_RESISTOR}}
+{\footnotesize\ttfamily \label{commands_8h_a9fd8a9a6e9a23abf041af86b64420cf2} 
+\#define CELL\+\_\+\+REFERANCE\+\_\+\+RESISTOR~"{}$<$Ca"{}}
+
+\Hypertarget{commands_8h_aa61e1af27f209d0c4f1feb7a7758b4c9}\index{commands.h@{commands.h}!CELL\_TEMP\_COMP\_DISABLE@{CELL\_TEMP\_COMP\_DISABLE}}
+\index{CELL\_TEMP\_COMP\_DISABLE@{CELL\_TEMP\_COMP\_DISABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{CELL\_TEMP\_COMP\_DISABLE}{CELL\_TEMP\_COMP\_DISABLE}}
+{\footnotesize\ttfamily \label{commands_8h_aa61e1af27f209d0c4f1feb7a7758b4c9} 
+\#define CELL\+\_\+\+TEMP\+\_\+\+COMP\+\_\+\+DISABLE~"{}$<$DT"{}}
+
+\Hypertarget{commands_8h_aded8ff3115db78cd79acc93f2396fd4b}\index{commands.h@{commands.h}!CELL\_TEMP\_COMP\_ENABLE@{CELL\_TEMP\_COMP\_ENABLE}}
+\index{CELL\_TEMP\_COMP\_ENABLE@{CELL\_TEMP\_COMP\_ENABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{CELL\_TEMP\_COMP\_ENABLE}{CELL\_TEMP\_COMP\_ENABLE}}
+{\footnotesize\ttfamily \label{commands_8h_aded8ff3115db78cd79acc93f2396fd4b} 
+\#define CELL\+\_\+\+TEMP\+\_\+\+COMP\+\_\+\+ENABLE~"{}$<$ET"{}}
+
+\Hypertarget{commands_8h_a00ac6a249ae247765fbc0ef6af2cc7d3}\index{commands.h@{commands.h}!DIPECING\_COUNT\_ID@{DIPECING\_COUNT\_ID}}
+\index{DIPECING\_COUNT\_ID@{DIPECING\_COUNT\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DIPECING\_COUNT\_ID}{DIPECING\_COUNT\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a00ac6a249ae247765fbc0ef6af2cc7d3} 
+\#define DIPECING\+\_\+\+COUNT\+\_\+\+ID~"{}$<$1a"{}}
+
+\Hypertarget{commands_8h_ab2f0a343f8b6a6b427210260ea62f6b0}\index{commands.h@{commands.h}!DISABLE\_T1\_PRODUCTION@{DISABLE\_T1\_PRODUCTION}}
+\index{DISABLE\_T1\_PRODUCTION@{DISABLE\_T1\_PRODUCTION}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DISABLE\_T1\_PRODUCTION}{DISABLE\_T1\_PRODUCTION}}
+{\footnotesize\ttfamily \label{commands_8h_ab2f0a343f8b6a6b427210260ea62f6b0} 
+\#define DISABLE\+\_\+\+T1\+\_\+\+PRODUCTION~"{}$<$1@10$>$"{}}
+
+\Hypertarget{commands_8h_a4e7c86373ef2927336a2bd59c463205d}\index{commands.h@{commands.h}!DISABLE\_T1\_RECURSION@{DISABLE\_T1\_RECURSION}}
+\index{DISABLE\_T1\_RECURSION@{DISABLE\_T1\_RECURSION}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DISABLE\_T1\_RECURSION}{DISABLE\_T1\_RECURSION}}
+{\footnotesize\ttfamily \label{commands_8h_a4e7c86373ef2927336a2bd59c463205d} 
+\#define DISABLE\+\_\+\+T1\+\_\+\+RECURSION~"{}$<$1@20$>$"{}}
+
+\Hypertarget{commands_8h_ac1f22320a5f3598264349d600db94cfa}\index{commands.h@{commands.h}!DISABLE\_T1\_TOC@{DISABLE\_T1\_TOC}}
+\index{DISABLE\_T1\_TOC@{DISABLE\_T1\_TOC}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DISABLE\_T1\_TOC}{DISABLE\_T1\_TOC}}
+{\footnotesize\ttfamily \label{commands_8h_ac1f22320a5f3598264349d600db94cfa} 
+\#define DISABLE\+\_\+\+T1\+\_\+\+TOC~"{}$<$1@30$>$"{}}
+
+\Hypertarget{commands_8h_a9f35d93cfa752c42ffbe406d9bbd1f73}\index{commands.h@{commands.h}!DISABLE\_T2\_PRODUCTION@{DISABLE\_T2\_PRODUCTION}}
+\index{DISABLE\_T2\_PRODUCTION@{DISABLE\_T2\_PRODUCTION}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DISABLE\_T2\_PRODUCTION}{DISABLE\_T2\_PRODUCTION}}
+{\footnotesize\ttfamily \label{commands_8h_a9f35d93cfa752c42ffbe406d9bbd1f73} 
+\#define DISABLE\+\_\+\+T2\+\_\+\+PRODUCTION~"{}$<$2@00$>$"{}}
+
+\Hypertarget{commands_8h_af0cd4d0b60e55c4654b22ad315645966}\index{commands.h@{commands.h}!DISPENCING\_STANDBY@{DISPENCING\_STANDBY}}
+\index{DISPENCING\_STANDBY@{DISPENCING\_STANDBY}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DISPENCING\_STANDBY}{DISPENCING\_STANDBY}}
+{\footnotesize\ttfamily \label{commands_8h_af0cd4d0b60e55c4654b22ad315645966} 
+\#define DISPENCING\+\_\+\+STANDBY~"{}$<$10xx$>$"{}}
+
+\Hypertarget{commands_8h_a6a975967276eb1604602a74b71ed6edd}\index{commands.h@{commands.h}!DIVERSION\_VALVE\_ID@{DIVERSION\_VALVE\_ID}}
+\index{DIVERSION\_VALVE\_ID@{DIVERSION\_VALVE\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DIVERSION\_VALVE\_ID}{DIVERSION\_VALVE\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a6a975967276eb1604602a74b71ed6edd} 
+\#define DIVERSION\+\_\+\+VALVE\+\_\+\+ID~"{}$<$2E"{}}
+
+\Hypertarget{commands_8h_abe8ba3c1ea4346a6366ad9c90d648249}\index{commands.h@{commands.h}!DIVERSION\_VALVE\_OFF\_TIME\_ID@{DIVERSION\_VALVE\_OFF\_TIME\_ID}}
+\index{DIVERSION\_VALVE\_OFF\_TIME\_ID@{DIVERSION\_VALVE\_OFF\_TIME\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DIVERSION\_VALVE\_OFF\_TIME\_ID}{DIVERSION\_VALVE\_OFF\_TIME\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_abe8ba3c1ea4346a6366ad9c90d648249} 
+\#define DIVERSION\+\_\+\+VALVE\+\_\+\+OFF\+\_\+\+TIME\+\_\+\+ID~"{}$<$2c"{}}
+
+\Hypertarget{commands_8h_ad653f93d85f73ed1c83bc8d19705f83c}\index{commands.h@{commands.h}!DIVERSION\_VALVE\_ON\_TIME\_ID@{DIVERSION\_VALVE\_ON\_TIME\_ID}}
+\index{DIVERSION\_VALVE\_ON\_TIME\_ID@{DIVERSION\_VALVE\_ON\_TIME\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DIVERSION\_VALVE\_ON\_TIME\_ID}{DIVERSION\_VALVE\_ON\_TIME\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_ad653f93d85f73ed1c83bc8d19705f83c} 
+\#define DIVERSION\+\_\+\+VALVE\+\_\+\+ON\+\_\+\+TIME\+\_\+\+ID~"{}$<$2b"{}}
+
+\Hypertarget{commands_8h_aabdaaa7117ebb6a5360c04d68ae45494}\index{commands.h@{commands.h}!DO\_DISABLE@{DO\_DISABLE}}
+\index{DO\_DISABLE@{DO\_DISABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DO\_DISABLE}{DO\_DISABLE}}
+{\footnotesize\ttfamily \label{commands_8h_aabdaaa7117ebb6a5360c04d68ae45494} 
+\#define DO\+\_\+\+DISABLE~"{}$<$DD"{}}
+
+\Hypertarget{commands_8h_a91ea9d24de4b5a1fa3af729762e06c1b}\index{commands.h@{commands.h}!DO\_ENABLE@{DO\_ENABLE}}
+\index{DO\_ENABLE@{DO\_ENABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DO\_ENABLE}{DO\_ENABLE}}
+{\footnotesize\ttfamily \label{commands_8h_a91ea9d24de4b5a1fa3af729762e06c1b} 
+\#define DO\+\_\+\+ENABLE~"{}$<$ED"{}}
+
+\Hypertarget{commands_8h_ad135e7ec0cea83697739b63c4fcd45e9}\index{commands.h@{commands.h}!DO\_OFF@{DO\_OFF}}
+\index{DO\_OFF@{DO\_OFF}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DO\_OFF}{DO\_OFF}}
+{\footnotesize\ttfamily \label{commands_8h_ad135e7ec0cea83697739b63c4fcd45e9} 
+\#define DO\+\_\+\+OFF~"{}$<$FD"{}}
+
+\Hypertarget{commands_8h_ae8e5ea7c4f5a4f67ae9df8eed3e45968}\index{commands.h@{commands.h}!DO\_ON@{DO\_ON}}
+\index{DO\_ON@{DO\_ON}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{DO\_ON}{DO\_ON}}
+{\footnotesize\ttfamily \label{commands_8h_ae8e5ea7c4f5a4f67ae9df8eed3e45968} 
+\#define DO\+\_\+\+ON~"{}$<$OD"{}}
+
+\Hypertarget{commands_8h_a0c9893be2a6d6825422633063c9badd9}\index{commands.h@{commands.h}!EDI\_ID@{EDI\_ID}}
+\index{EDI\_ID@{EDI\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{EDI\_ID}{EDI\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a0c9893be2a6d6825422633063c9badd9} 
+\#define EDI\+\_\+\+ID~"{}$<$2G"{}}
+
+\Hypertarget{commands_8h_a6566f935ba83a58c2344cc7d9bd477e4}\index{commands.h@{commands.h}!ENABLE\_T1\_PRODUCTION@{ENABLE\_T1\_PRODUCTION}}
+\index{ENABLE\_T1\_PRODUCTION@{ENABLE\_T1\_PRODUCTION}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{ENABLE\_T1\_PRODUCTION}{ENABLE\_T1\_PRODUCTION}}
+{\footnotesize\ttfamily \label{commands_8h_a6566f935ba83a58c2344cc7d9bd477e4} 
+\#define ENABLE\+\_\+\+T1\+\_\+\+PRODUCTION~"{}$<$1@11$>$"{}}
+
+\Hypertarget{commands_8h_af251b66c54e30ac5526fa3aa78eda633}\index{commands.h@{commands.h}!ENABLE\_T1\_RECURSION@{ENABLE\_T1\_RECURSION}}
+\index{ENABLE\_T1\_RECURSION@{ENABLE\_T1\_RECURSION}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{ENABLE\_T1\_RECURSION}{ENABLE\_T1\_RECURSION}}
+{\footnotesize\ttfamily \label{commands_8h_af251b66c54e30ac5526fa3aa78eda633} 
+\#define ENABLE\+\_\+\+T1\+\_\+\+RECURSION~"{}$<$1@21$>$"{}}
+
+\Hypertarget{commands_8h_aad00bc41b3942e8546649c05689c4854}\index{commands.h@{commands.h}!ENABLE\_T1\_TOC@{ENABLE\_T1\_TOC}}
+\index{ENABLE\_T1\_TOC@{ENABLE\_T1\_TOC}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{ENABLE\_T1\_TOC}{ENABLE\_T1\_TOC}}
+{\footnotesize\ttfamily \label{commands_8h_aad00bc41b3942e8546649c05689c4854} 
+\#define ENABLE\+\_\+\+T1\+\_\+\+TOC~"{}$<$1@31$>$"{}}
+
+\Hypertarget{commands_8h_ab82127628d72baa4bc635fddafa93347}\index{commands.h@{commands.h}!ENABLE\_T2\_PRODUCTION@{ENABLE\_T2\_PRODUCTION}}
+\index{ENABLE\_T2\_PRODUCTION@{ENABLE\_T2\_PRODUCTION}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{ENABLE\_T2\_PRODUCTION}{ENABLE\_T2\_PRODUCTION}}
+{\footnotesize\ttfamily \label{commands_8h_ab82127628d72baa4bc635fddafa93347} 
+\#define ENABLE\+\_\+\+T2\+\_\+\+PRODUCTION~"{}$<$2@01$>$"{}}
+
+\Hypertarget{commands_8h_ab8d65739b8bc516eb510ebb36d1b9012}\index{commands.h@{commands.h}!FEEDWATER\_PRESSURE\_PUMP\_ID@{FEEDWATER\_PRESSURE\_PUMP\_ID}}
+\index{FEEDWATER\_PRESSURE\_PUMP\_ID@{FEEDWATER\_PRESSURE\_PUMP\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{FEEDWATER\_PRESSURE\_PUMP\_ID}{FEEDWATER\_PRESSURE\_PUMP\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_ab8d65739b8bc516eb510ebb36d1b9012} 
+\#define FEEDWATER\+\_\+\+PRESSURE\+\_\+\+PUMP\+\_\+\+ID~"{}$<$2A"{}}
+
+\Hypertarget{commands_8h_a3aec7ec9121c0d1a1cfcbc3dd81f2bc9}\index{commands.h@{commands.h}!FEEDWATER\_PRESSURE\_SENSOR\_ID@{FEEDWATER\_PRESSURE\_SENSOR\_ID}}
+\index{FEEDWATER\_PRESSURE\_SENSOR\_ID@{FEEDWATER\_PRESSURE\_SENSOR\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{FEEDWATER\_PRESSURE\_SENSOR\_ID}{FEEDWATER\_PRESSURE\_SENSOR\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a3aec7ec9121c0d1a1cfcbc3dd81f2bc9} 
+\#define FEEDWATER\+\_\+\+PRESSURE\+\_\+\+SENSOR\+\_\+\+ID~"{}$<$2!"{}}
+
+\Hypertarget{commands_8h_a8d0af0ded994ddfab06b255e31feb2e0}\index{commands.h@{commands.h}!FEEDWATER\_VALVE\_ID@{FEEDWATER\_VALVE\_ID}}
+\index{FEEDWATER\_VALVE\_ID@{FEEDWATER\_VALVE\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{FEEDWATER\_VALVE\_ID}{FEEDWATER\_VALVE\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a8d0af0ded994ddfab06b255e31feb2e0} 
+\#define FEEDWATER\+\_\+\+VALVE\+\_\+\+ID~"{}$<$2B"{}}
+
+\Hypertarget{commands_8h_ab0c7395c24bfe0048bad588465efda41}\index{commands.h@{commands.h}!HW\_VER@{HW\_VER}}
+\index{HW\_VER@{HW\_VER}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{HW\_VER}{HW\_VER}}
+{\footnotesize\ttfamily \label{commands_8h_ab0c7395c24bfe0048bad588465efda41} 
+\#define HW\+\_\+\+VER~"{}$<$VHXX$>$"{}}
+
+\Hypertarget{commands_8h_a9f7671cfaa6fac0fd11f62cdd4d7197d}\index{commands.h@{commands.h}!LEAK\_OFF@{LEAK\_OFF}}
+\index{LEAK\_OFF@{LEAK\_OFF}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEAK\_OFF}{LEAK\_OFF}}
+{\footnotesize\ttfamily \label{commands_8h_a9f7671cfaa6fac0fd11f62cdd4d7197d} 
+\#define LEAK\+\_\+\+OFF~"{}$<$DL"{}}
+
+\Hypertarget{commands_8h_a09e8b2b5978126b62a08062c7e199ca6}\index{commands.h@{commands.h}!LEAK\_ON@{LEAK\_ON}}
+\index{LEAK\_ON@{LEAK\_ON}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEAK\_ON}{LEAK\_ON}}
+{\footnotesize\ttfamily \label{commands_8h_a09e8b2b5978126b62a08062c7e199ca6} 
+\#define LEAK\+\_\+\+ON~"{}$<$EL"{}}
+
+\Hypertarget{commands_8h_a68ded1bbd519ceff75676e9ad0a8e5f0}\index{commands.h@{commands.h}!LEAK\_RESET@{LEAK\_RESET}}
+\index{LEAK\_RESET@{LEAK\_RESET}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEAK\_RESET}{LEAK\_RESET}}
+{\footnotesize\ttfamily \label{commands_8h_a68ded1bbd519ceff75676e9ad0a8e5f0} 
+\#define LEAK\+\_\+\+RESET~"{}$<$RL"{}}
+
+\Hypertarget{commands_8h_af83eb1a65b9131f177107d72cc977ec6}\index{commands.h@{commands.h}!LEAK\_SET@{LEAK\_SET}}
+\index{LEAK\_SET@{LEAK\_SET}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEAK\_SET}{LEAK\_SET}}
+{\footnotesize\ttfamily \label{commands_8h_af83eb1a65b9131f177107d72cc977ec6} 
+\#define LEAK\+\_\+\+SET~"{}$<$AL"{}}
+
+\Hypertarget{commands_8h_aa66368c0d52fb92db16062a7b5cfd7df}\index{commands.h@{commands.h}!LEVEL\_CAL\_EMPTY@{LEVEL\_CAL\_EMPTY}}
+\index{LEVEL\_CAL\_EMPTY@{LEVEL\_CAL\_EMPTY}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEVEL\_CAL\_EMPTY}{LEVEL\_CAL\_EMPTY}}
+{\footnotesize\ttfamily \label{commands_8h_aa66368c0d52fb92db16062a7b5cfd7df} 
+\#define LEVEL\+\_\+\+CAL\+\_\+\+EMPTY~"{}$<$CB"{}}
+
+\Hypertarget{commands_8h_ad9d554f074b4958479e39062acb32804}\index{commands.h@{commands.h}!LEVEL\_CAL\_FULL@{LEVEL\_CAL\_FULL}}
+\index{LEVEL\_CAL\_FULL@{LEVEL\_CAL\_FULL}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEVEL\_CAL\_FULL}{LEVEL\_CAL\_FULL}}
+{\footnotesize\ttfamily \label{commands_8h_ad9d554f074b4958479e39062acb32804} 
+\#define LEVEL\+\_\+\+CAL\+\_\+\+FULL~"{}$<$CA"{}}
+
+\Hypertarget{commands_8h_a1985f84487e2fe9726666c520db4c605}\index{commands.h@{commands.h}!LEVEL\_CAL\_LITERS@{LEVEL\_CAL\_LITERS}}
+\index{LEVEL\_CAL\_LITERS@{LEVEL\_CAL\_LITERS}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEVEL\_CAL\_LITERS}{LEVEL\_CAL\_LITERS}}
+{\footnotesize\ttfamily \label{commands_8h_a1985f84487e2fe9726666c520db4c605} 
+\#define LEVEL\+\_\+\+CAL\+\_\+\+LITERS~"{}$<$CF"{}}
+
+\Hypertarget{commands_8h_ad78ba864ab7a5ba469be630ba9392c14}\index{commands.h@{commands.h}!LEVEL\_CAL\_MAX@{LEVEL\_CAL\_MAX}}
+\index{LEVEL\_CAL\_MAX@{LEVEL\_CAL\_MAX}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEVEL\_CAL\_MAX}{LEVEL\_CAL\_MAX}}
+{\footnotesize\ttfamily \label{commands_8h_ad78ba864ab7a5ba469be630ba9392c14} 
+\#define LEVEL\+\_\+\+CAL\+\_\+\+MAX~"{}$<$CE"{}}
+
+\Hypertarget{commands_8h_ac9a94c0da79e5fdeb52cb290e90a92cf}\index{commands.h@{commands.h}!LEVEL\_CAL\_MIN@{LEVEL\_CAL\_MIN}}
+\index{LEVEL\_CAL\_MIN@{LEVEL\_CAL\_MIN}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEVEL\_CAL\_MIN}{LEVEL\_CAL\_MIN}}
+{\footnotesize\ttfamily \label{commands_8h_ac9a94c0da79e5fdeb52cb290e90a92cf} 
+\#define LEVEL\+\_\+\+CAL\+\_\+\+MIN~"{}$<$CD"{}}
+
+\Hypertarget{commands_8h_a9ee352f179dbb4e4a2396c94beb9c771}\index{commands.h@{commands.h}!LEVEL\_CAL\_START@{LEVEL\_CAL\_START}}
+\index{LEVEL\_CAL\_START@{LEVEL\_CAL\_START}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEVEL\_CAL\_START}{LEVEL\_CAL\_START}}
+{\footnotesize\ttfamily \label{commands_8h_a9ee352f179dbb4e4a2396c94beb9c771} 
+\#define LEVEL\+\_\+\+CAL\+\_\+\+START~"{}$<$CC"{}}
+
+\Hypertarget{commands_8h_a34718eb77d74c757ebfa3d1a660c9126}\index{commands.h@{commands.h}!LEVEL\_DISABLE@{LEVEL\_DISABLE}}
+\index{LEVEL\_DISABLE@{LEVEL\_DISABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEVEL\_DISABLE}{LEVEL\_DISABLE}}
+{\footnotesize\ttfamily \label{commands_8h_a34718eb77d74c757ebfa3d1a660c9126} 
+\#define LEVEL\+\_\+\+DISABLE~"{}$<$DV"{}}
+
+\Hypertarget{commands_8h_a83e240b3583979edb733fa7ebd13e13f}\index{commands.h@{commands.h}!LEVEL\_ENABLE@{LEVEL\_ENABLE}}
+\index{LEVEL\_ENABLE@{LEVEL\_ENABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{LEVEL\_ENABLE}{LEVEL\_ENABLE}}
+{\footnotesize\ttfamily \label{commands_8h_a83e240b3583979edb733fa7ebd13e13f} 
+\#define LEVEL\+\_\+\+ENABLE~"{}$<$EV"{}}
+
+\Hypertarget{commands_8h_a5972f0e10eaffb6839a234467633e6c2}\index{commands.h@{commands.h}!MODEL\_NO@{MODEL\_NO}}
+\index{MODEL\_NO@{MODEL\_NO}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{MODEL\_NO}{MODEL\_NO}}
+{\footnotesize\ttfamily \label{commands_8h_a5972f0e10eaffb6839a234467633e6c2} 
+\#define MODEL\+\_\+\+NO~"{}$<$VMXX$>$"{}}
+
+\Hypertarget{commands_8h_a19f3bc283cc74351b501edac8bbd878b}\index{commands.h@{commands.h}!PERMIAT\_VALVE\_ID@{PERMIAT\_VALVE\_ID}}
+\index{PERMIAT\_VALVE\_ID@{PERMIAT\_VALVE\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{PERMIAT\_VALVE\_ID}{PERMIAT\_VALVE\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a19f3bc283cc74351b501edac8bbd878b} 
+\#define PERMIAT\+\_\+\+VALVE\+\_\+\+ID~"{}$<$2F"{}}
+
+\Hypertarget{commands_8h_a7a0122bfd2c04265dc6962b77a31405a}\index{commands.h@{commands.h}!PRESSURE\_BUILD\_TIME\_ID@{PRESSURE\_BUILD\_TIME\_ID}}
+\index{PRESSURE\_BUILD\_TIME\_ID@{PRESSURE\_BUILD\_TIME\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{PRESSURE\_BUILD\_TIME\_ID}{PRESSURE\_BUILD\_TIME\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a7a0122bfd2c04265dc6962b77a31405a} 
+\#define PRESSURE\+\_\+\+BUILD\+\_\+\+TIME\+\_\+\+ID~"{}$<$2d"{}}
+
+\Hypertarget{commands_8h_ab8af2127440ac77b284d80fcb5234923}\index{commands.h@{commands.h}!PRODUCT\_VALVE\_ID@{PRODUCT\_VALVE\_ID}}
+\index{PRODUCT\_VALVE\_ID@{PRODUCT\_VALVE\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{PRODUCT\_VALVE\_ID}{PRODUCT\_VALVE\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_ab8af2127440ac77b284d80fcb5234923} 
+\#define PRODUCT\+\_\+\+VALVE\+\_\+\+ID~"{}$<$1F"{}}
+
+\Hypertarget{commands_8h_a0d06c11ff01c06e1c7c70161fc5b4cfb}\index{commands.h@{commands.h}!PRODUCTION\_STANDBY@{PRODUCTION\_STANDBY}}
+\index{PRODUCTION\_STANDBY@{PRODUCTION\_STANDBY}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{PRODUCTION\_STANDBY}{PRODUCTION\_STANDBY}}
+{\footnotesize\ttfamily \label{commands_8h_a0d06c11ff01c06e1c7c70161fc5b4cfb} 
+\#define PRODUCTION\+\_\+\+STANDBY~"{}$<$20xx$>$"{}}
+
+\Hypertarget{commands_8h_a0b8d51f27727efd02ee7ed9db0fbee84}\index{commands.h@{commands.h}!RECURSION\_PAUSE\_TIME\_ID@{RECURSION\_PAUSE\_TIME\_ID}}
+\index{RECURSION\_PAUSE\_TIME\_ID@{RECURSION\_PAUSE\_TIME\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{RECURSION\_PAUSE\_TIME\_ID}{RECURSION\_PAUSE\_TIME\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a0b8d51f27727efd02ee7ed9db0fbee84} 
+\#define RECURSION\+\_\+\+PAUSE\+\_\+\+TIME\+\_\+\+ID~"{}$<$1c"{}}
+
+\Hypertarget{commands_8h_ab94c787d112c7b20409cb287aee68b61}\index{commands.h@{commands.h}!RECURSION\_RUN\_TIME\_ID@{RECURSION\_RUN\_TIME\_ID}}
+\index{RECURSION\_RUN\_TIME\_ID@{RECURSION\_RUN\_TIME\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{RECURSION\_RUN\_TIME\_ID}{RECURSION\_RUN\_TIME\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_ab94c787d112c7b20409cb287aee68b61} 
+\#define RECURSION\+\_\+\+RUN\+\_\+\+TIME\+\_\+\+ID~"{}$<$1b"{}}
+
+\Hypertarget{commands_8h_aad202b9bef8465b4087c3d3bbfa48d5a}\index{commands.h@{commands.h}!RINSING\_VALVE\_ID@{RINSING\_VALVE\_ID}}
+\index{RINSING\_VALVE\_ID@{RINSING\_VALVE\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{RINSING\_VALVE\_ID}{RINSING\_VALVE\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_aad202b9bef8465b4087c3d3bbfa48d5a} 
+\#define RINSING\+\_\+\+VALVE\+\_\+\+ID~"{}$<$2D"{}}
+
+\Hypertarget{commands_8h_a11a55bb82310351cb8e45bd97326076d}\index{commands.h@{commands.h}!RINSING\_VALVE\_ON\_TIME\_ID@{RINSING\_VALVE\_ON\_TIME\_ID}}
+\index{RINSING\_VALVE\_ON\_TIME\_ID@{RINSING\_VALVE\_ON\_TIME\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{RINSING\_VALVE\_ON\_TIME\_ID}{RINSING\_VALVE\_ON\_TIME\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a11a55bb82310351cb8e45bd97326076d} 
+\#define RINSING\+\_\+\+VALVE\+\_\+\+ON\+\_\+\+TIME\+\_\+\+ID~"{}$<$2a"{}}
+
+\Hypertarget{commands_8h_a12dca242bdface730f0ca1a53055c7ca}\index{commands.h@{commands.h}!RO\_PUMP\_ID@{RO\_PUMP\_ID}}
+\index{RO\_PUMP\_ID@{RO\_PUMP\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{RO\_PUMP\_ID}{RO\_PUMP\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a12dca242bdface730f0ca1a53055c7ca} 
+\#define RO\+\_\+\+PUMP\+\_\+\+ID~"{}$<$2C"{}}
+
+\Hypertarget{commands_8h_a2458edd56fbfff2d224e114c6a67016b}\index{commands.h@{commands.h}!SERIAL\_NO@{SERIAL\_NO}}
+\index{SERIAL\_NO@{SERIAL\_NO}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{SERIAL\_NO}{SERIAL\_NO}}
+{\footnotesize\ttfamily \label{commands_8h_a2458edd56fbfff2d224e114c6a67016b} 
+\#define SERIAL\+\_\+\+NO~"{}$<$VNXX$>$"{}}
+
+\Hypertarget{commands_8h_a5af0e4344e24fd23f4e43eae528e09aa}\index{commands.h@{commands.h}!START\_DISINFECTION@{START\_DISINFECTION}}
+\index{START\_DISINFECTION@{START\_DISINFECTION}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{START\_DISINFECTION}{START\_DISINFECTION}}
+{\footnotesize\ttfamily \label{commands_8h_a5af0e4344e24fd23f4e43eae528e09aa} 
+\#define START\+\_\+\+DISINFECTION~"{}$<$23xx$>$"{}}
+
+\Hypertarget{commands_8h_a20a9a3b7d4630dbaf3179c229eb9ed9f}\index{commands.h@{commands.h}!START\_DISPENCING@{START\_DISPENCING}}
+\index{START\_DISPENCING@{START\_DISPENCING}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{START\_DISPENCING}{START\_DISPENCING}}
+{\footnotesize\ttfamily \label{commands_8h_a20a9a3b7d4630dbaf3179c229eb9ed9f} 
+\#define START\+\_\+\+DISPENCING~"{}$<$11xx$>$"{}}
+
+\Hypertarget{commands_8h_a250f430ec6ff53e1c1d5534a3280ef16}\index{commands.h@{commands.h}!START\_PRODUCTION@{START\_PRODUCTION}}
+\index{START\_PRODUCTION@{START\_PRODUCTION}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{START\_PRODUCTION}{START\_PRODUCTION}}
+{\footnotesize\ttfamily \label{commands_8h_a250f430ec6ff53e1c1d5534a3280ef16} 
+\#define START\+\_\+\+PRODUCTION~"{}$<$21xx$>$"{}}
+
+\Hypertarget{commands_8h_aa48d8b7035b5c266b3c648a8873b25c3}\index{commands.h@{commands.h}!START\_RINSING@{START\_RINSING}}
+\index{START\_RINSING@{START\_RINSING}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{START\_RINSING}{START\_RINSING}}
+{\footnotesize\ttfamily \label{commands_8h_aa48d8b7035b5c266b3c648a8873b25c3} 
+\#define START\+\_\+\+RINSING~"{}$<$22xx$>$"{}}
+
+\Hypertarget{commands_8h_a6f670002e8e5b6b3238f37e188624c15}\index{commands.h@{commands.h}!SW\_VER@{SW\_VER}}
+\index{SW\_VER@{SW\_VER}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{SW\_VER}{SW\_VER}}
+{\footnotesize\ttfamily \label{commands_8h_a6f670002e8e5b6b3238f37e188624c15} 
+\#define SW\+\_\+\+VER~"{}$<$VSXX$>$"{}}
+
+\Hypertarget{commands_8h_a20c68f0f6698706c5c3803493ad8de98}\index{commands.h@{commands.h}!T1\_FEEDWATER\_VALVE\_ID@{T1\_FEEDWATER\_VALVE\_ID}}
+\index{T1\_FEEDWATER\_VALVE\_ID@{T1\_FEEDWATER\_VALVE\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{T1\_FEEDWATER\_VALVE\_ID}{T1\_FEEDWATER\_VALVE\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a20c68f0f6698706c5c3803493ad8de98} 
+\#define T1\+\_\+\+FEEDWATER\+\_\+\+VALVE\+\_\+\+ID~"{}$<$1B"{}}
+
+\Hypertarget{commands_8h_a1ed9c9135c3e7c466caaabf4eb0bb5d1}\index{commands.h@{commands.h}!T1\_RINSING\_TIME\_ID@{T1\_RINSING\_TIME\_ID}}
+\index{T1\_RINSING\_TIME\_ID@{T1\_RINSING\_TIME\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{T1\_RINSING\_TIME\_ID}{T1\_RINSING\_TIME\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a1ed9c9135c3e7c466caaabf4eb0bb5d1} 
+\#define T1\+\_\+\+RINSING\+\_\+\+TIME\+\_\+\+ID~"{}$<$1d"{}}
+
+\Hypertarget{commands_8h_ad39b86bcf050e30716c5aa6334f04253}\index{commands.h@{commands.h}!T1\_RINSING\_VALVE\_ID@{T1\_RINSING\_VALVE\_ID}}
+\index{T1\_RINSING\_VALVE\_ID@{T1\_RINSING\_VALVE\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{T1\_RINSING\_VALVE\_ID}{T1\_RINSING\_VALVE\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_ad39b86bcf050e30716c5aa6334f04253} 
+\#define T1\+\_\+\+RINSING\+\_\+\+VALVE\+\_\+\+ID~"{}$<$1E"{}}
+
+\Hypertarget{commands_8h_aabcbf29df21fc80a7f98ec37f0b08292}\index{commands.h@{commands.h}!TANK\_PUMP\_ID@{TANK\_PUMP\_ID}}
+\index{TANK\_PUMP\_ID@{TANK\_PUMP\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{TANK\_PUMP\_ID}{TANK\_PUMP\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_aabcbf29df21fc80a7f98ec37f0b08292} 
+\#define TANK\+\_\+\+PUMP\+\_\+\+ID~"{}$<$1A"{}}
+
+\Hypertarget{commands_8h_a23ac64411219d16ba355a93a6efbf2d6}\index{commands.h@{commands.h}!TEMPERATURE\_REFERANCE\_RESISTOR@{TEMPERATURE\_REFERANCE\_RESISTOR}}
+\index{TEMPERATURE\_REFERANCE\_RESISTOR@{TEMPERATURE\_REFERANCE\_RESISTOR}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{TEMPERATURE\_REFERANCE\_RESISTOR}{TEMPERATURE\_REFERANCE\_RESISTOR}}
+{\footnotesize\ttfamily \label{commands_8h_a23ac64411219d16ba355a93a6efbf2d6} 
+\#define TEMPERATURE\+\_\+\+REFERANCE\+\_\+\+RESISTOR~"{}$<$Cb"{}}
+
+\Hypertarget{commands_8h_a30b637a13321a86ca35f50abdf96f9e0}\index{commands.h@{commands.h}!TYPE\_2\_STATE\_STATUS@{TYPE\_2\_STATE\_STATUS}}
+\index{TYPE\_2\_STATE\_STATUS@{TYPE\_2\_STATE\_STATUS}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{TYPE\_2\_STATE\_STATUS}{TYPE\_2\_STATE\_STATUS}}
+{\footnotesize\ttfamily \label{commands_8h_a30b637a13321a86ca35f50abdf96f9e0} 
+\#define TYPE\+\_\+2\+\_\+\+STATE\+\_\+\+STATUS~"{}$<$2\{"{}}
+
+\Hypertarget{commands_8h_a691d4ba43a2f70b374d8e735d3a50b38}\index{commands.h@{commands.h}!ULTRA\_PURE\_PUMP\_ID@{ULTRA\_PURE\_PUMP\_ID}}
+\index{ULTRA\_PURE\_PUMP\_ID@{ULTRA\_PURE\_PUMP\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{ULTRA\_PURE\_PUMP\_ID}{ULTRA\_PURE\_PUMP\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a691d4ba43a2f70b374d8e735d3a50b38} 
+\#define ULTRA\+\_\+\+PURE\+\_\+\+PUMP\+\_\+\+ID~"{}$<$1C"{}}
+
+\Hypertarget{commands_8h_a00b4e6a918103bafa155fd93525af2a3}\index{commands.h@{commands.h}!UV\_LIGHT\_ID@{UV\_LIGHT\_ID}}
+\index{UV\_LIGHT\_ID@{UV\_LIGHT\_ID}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{UV\_LIGHT\_ID}{UV\_LIGHT\_ID}}
+{\footnotesize\ttfamily \label{commands_8h_a00b4e6a918103bafa155fd93525af2a3} 
+\#define UV\+\_\+\+LIGHT\+\_\+\+ID~"{}$<$1D"{}}
+
+\Hypertarget{commands_8h_ac603d464d7ab78bf6f5385d172537dae}\index{commands.h@{commands.h}!UVFB\_DISABLE@{UVFB\_DISABLE}}
+\index{UVFB\_DISABLE@{UVFB\_DISABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{UVFB\_DISABLE}{UVFB\_DISABLE}}
+{\footnotesize\ttfamily \label{commands_8h_ac603d464d7ab78bf6f5385d172537dae} 
+\#define UVFB\+\_\+\+DISABLE~"{}$<$DU"{}}
+
+\Hypertarget{commands_8h_a8470234e9d3a2981bdb27e26c47b9a85}\index{commands.h@{commands.h}!UVFB\_ENABLE@{UVFB\_ENABLE}}
+\index{UVFB\_ENABLE@{UVFB\_ENABLE}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{UVFB\_ENABLE}{UVFB\_ENABLE}}
+{\footnotesize\ttfamily \label{commands_8h_a8470234e9d3a2981bdb27e26c47b9a85} 
+\#define UVFB\+\_\+\+ENABLE~"{}$<$EU"{}}
+
+\Hypertarget{commands_8h_a6ed3b9160c3a19c1e07a2dc738e36ac1}\index{commands.h@{commands.h}!UVFB\_RESET@{UVFB\_RESET}}
+\index{UVFB\_RESET@{UVFB\_RESET}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{UVFB\_RESET}{UVFB\_RESET}}
+{\footnotesize\ttfamily \label{commands_8h_a6ed3b9160c3a19c1e07a2dc738e36ac1} 
+\#define UVFB\+\_\+\+RESET~"{}$<$RU"{}}
+
+\Hypertarget{commands_8h_ac5afbfdf2f0fced3579940fac20ef1a3}\index{commands.h@{commands.h}!UVFB\_SET@{UVFB\_SET}}
+\index{UVFB\_SET@{UVFB\_SET}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{UVFB\_SET}{UVFB\_SET}}
+{\footnotesize\ttfamily \label{commands_8h_ac5afbfdf2f0fced3579940fac20ef1a3} 
+\#define UVFB\+\_\+\+SET~"{}$<$AU"{}}
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}\index{commands.h@{commands.h}!control@{control}}
+\index{control@{control}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{control}{control}}
+{\footnotesize\ttfamily \label{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac} 
+enum class \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CONTROL\_UNDEFINED@{CONTROL\_UNDEFINED}!commands.h@{commands.h}}\index{commands.h@{commands.h}!CONTROL\_UNDEFINED@{CONTROL\_UNDEFINED}}}\Hypertarget{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca785165142f4501778b39e8843361842e}\label{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca785165142f4501778b39e8843361842e} 
+CONTROL\+\_\+\+UNDEFINED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CONTROL\_OFF@{CONTROL\_OFF}!commands.h@{commands.h}}\index{commands.h@{commands.h}!CONTROL\_OFF@{CONTROL\_OFF}}}\Hypertarget{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca9ac36f84d30bbb4014d97684e5df825d}\label{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca9ac36f84d30bbb4014d97684e5df825d} 
+CONTROL\+\_\+\+OFF&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CONTROL\_ON@{CONTROL\_ON}!commands.h@{commands.h}}\index{commands.h@{commands.h}!CONTROL\_ON@{CONTROL\_ON}}}\Hypertarget{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca4b8e767c3f9b9cc39f444ad9c6532f31}\label{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca4b8e767c3f9b9cc39f444ad9c6532f31} 
+CONTROL\+\_\+\+ON&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CONTROL\_RINSING@{CONTROL\_RINSING}!commands.h@{commands.h}}\index{commands.h@{commands.h}!CONTROL\_RINSING@{CONTROL\_RINSING}}}\Hypertarget{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca83e0264b2a1426ddabfa4833844cdec6}\label{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca83e0264b2a1426ddabfa4833844cdec6} 
+CONTROL\+\_\+\+RINSING&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CONTROL\_DISINFECTION@{CONTROL\_DISINFECTION}!commands.h@{commands.h}}\index{commands.h@{commands.h}!CONTROL\_DISINFECTION@{CONTROL\_DISINFECTION}}}\Hypertarget{commands_8h_ae1baa9f42256960b9f5b2161a808a3acaa33cdf4f741fdc4dc4b478dae58ff1b5}\label{commands_8h_ae1baa9f42256960b9f5b2161a808a3acaa33cdf4f741fdc4dc4b478dae58ff1b5} 
+CONTROL\+\_\+\+DISINFECTION&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{commands_8h_aa955e9e49eb1a4fb2ed22849852ee9df}\index{commands.h@{commands.h}!type2\_InputId@{type2\_InputId}}
+\index{type2\_InputId@{type2\_InputId}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{type2\_InputId}{type2\_InputId}}
+{\footnotesize\ttfamily \label{commands_8h_aa955e9e49eb1a4fb2ed22849852ee9df} 
+enum class \mbox{\hyperlink{commands_8h_aa955e9e49eb1a4fb2ed22849852ee9df}{type2\+\_\+\+Input\+Id}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PRESSURE\_SENSOR@{PRESSURE\_SENSOR}!commands.h@{commands.h}}\index{commands.h@{commands.h}!PRESSURE\_SENSOR@{PRESSURE\_SENSOR}}}\Hypertarget{commands_8h_aa955e9e49eb1a4fb2ed22849852ee9dfaa6e29bca7be4ac4afcaf677336b77035}\label{commands_8h_aa955e9e49eb1a4fb2ed22849852ee9dfaa6e29bca7be4ac4afcaf677336b77035} 
+PRESSURE\+\_\+\+SENSOR&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{commands_8h_a228e0e68814ed5609bbb782ff6cc392b}\index{commands.h@{commands.h}!type2\_OutId@{type2\_OutId}}
+\index{type2\_OutId@{type2\_OutId}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{type2\_OutId}{type2\_OutId}}
+{\footnotesize\ttfamily \label{commands_8h_a228e0e68814ed5609bbb782ff6cc392b} 
+enum class \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392b}{type2\+\_\+\+Out\+Id}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FEEDWATER\_PRESSURE\_PUMP@{FEEDWATER\_PRESSURE\_PUMP}!commands.h@{commands.h}}\index{commands.h@{commands.h}!FEEDWATER\_PRESSURE\_PUMP@{FEEDWATER\_PRESSURE\_PUMP}}}\Hypertarget{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba38b78ca0f09c4eaa699cedca9fe0ab17}\label{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba38b78ca0f09c4eaa699cedca9fe0ab17} 
+FEEDWATER\+\_\+\+PRESSURE\+\_\+\+PUMP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FEEDWATER\_VALVE@{FEEDWATER\_VALVE}!commands.h@{commands.h}}\index{commands.h@{commands.h}!FEEDWATER\_VALVE@{FEEDWATER\_VALVE}}}\Hypertarget{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba16e4398580a3189b27b4a9e5fc6bb093}\label{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba16e4398580a3189b27b4a9e5fc6bb093} 
+FEEDWATER\+\_\+\+VALVE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RO\_PUMP@{RO\_PUMP}!commands.h@{commands.h}}\index{commands.h@{commands.h}!RO\_PUMP@{RO\_PUMP}}}\Hypertarget{commands_8h_a228e0e68814ed5609bbb782ff6cc392baf72960cd03b308a6f0043ce5e6340587}\label{commands_8h_a228e0e68814ed5609bbb782ff6cc392baf72960cd03b308a6f0043ce5e6340587} 
+RO\+\_\+\+PUMP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RINSING\_VALVE@{RINSING\_VALVE}!commands.h@{commands.h}}\index{commands.h@{commands.h}!RINSING\_VALVE@{RINSING\_VALVE}}}\Hypertarget{commands_8h_a228e0e68814ed5609bbb782ff6cc392baafc2773194aff57de07b499a91ae4681}\label{commands_8h_a228e0e68814ed5609bbb782ff6cc392baafc2773194aff57de07b499a91ae4681} 
+RINSING\+\_\+\+VALVE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIVERSION\_VALVE@{DIVERSION\_VALVE}!commands.h@{commands.h}}\index{commands.h@{commands.h}!DIVERSION\_VALVE@{DIVERSION\_VALVE}}}\Hypertarget{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba7e64ab967f05573f690b19b7f8c48af6}\label{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba7e64ab967f05573f690b19b7f8c48af6} 
+DIVERSION\+\_\+\+VALVE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PERMIAT\_VALVE@{PERMIAT\_VALVE}!commands.h@{commands.h}}\index{commands.h@{commands.h}!PERMIAT\_VALVE@{PERMIAT\_VALVE}}}\Hypertarget{commands_8h_a228e0e68814ed5609bbb782ff6cc392bad27eff826007f48fd64835d772c3dee1}\label{commands_8h_a228e0e68814ed5609bbb782ff6cc392bad27eff826007f48fd64835d772c3dee1} 
+PERMIAT\+\_\+\+VALVE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EDI@{EDI}!commands.h@{commands.h}}\index{commands.h@{commands.h}!EDI@{EDI}}}\Hypertarget{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba4d2e27158ca5f1c109c99624b7ee9092}\label{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba4d2e27158ca5f1c109c99624b7ee9092} 
+EDI&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{commands_8h_a74d23a8ba61f58e0434344559db99f99}\index{commands.h@{commands.h}!type2\_timing@{type2\_timing}}
+\index{type2\_timing@{type2\_timing}!commands.h@{commands.h}}
+\doxysubsubsection{\texorpdfstring{type2\_timing}{type2\_timing}}
+{\footnotesize\ttfamily \label{commands_8h_a74d23a8ba61f58e0434344559db99f99} 
+enum class \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99}{type2\+\_\+timing}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RINSING\_VALVE\_ON\_TIME@{RINSING\_VALVE\_ON\_TIME}!commands.h@{commands.h}}\index{commands.h@{commands.h}!RINSING\_VALVE\_ON\_TIME@{RINSING\_VALVE\_ON\_TIME}}}\Hypertarget{commands_8h_a74d23a8ba61f58e0434344559db99f99a001304020632d62f3b7d591de29b1c2b}\label{commands_8h_a74d23a8ba61f58e0434344559db99f99a001304020632d62f3b7d591de29b1c2b} 
+RINSING\+\_\+\+VALVE\+\_\+\+ON\+\_\+\+TIME&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIVERSION\_VALVE\_ON\_TIME@{DIVERSION\_VALVE\_ON\_TIME}!commands.h@{commands.h}}\index{commands.h@{commands.h}!DIVERSION\_VALVE\_ON\_TIME@{DIVERSION\_VALVE\_ON\_TIME}}}\Hypertarget{commands_8h_a74d23a8ba61f58e0434344559db99f99af20de5f7a1cdab88871ba9d39947c968}\label{commands_8h_a74d23a8ba61f58e0434344559db99f99af20de5f7a1cdab88871ba9d39947c968} 
+DIVERSION\+\_\+\+VALVE\+\_\+\+ON\+\_\+\+TIME&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIVERSION\_VALVE\_OFF\_TIME@{DIVERSION\_VALVE\_OFF\_TIME}!commands.h@{commands.h}}\index{commands.h@{commands.h}!DIVERSION\_VALVE\_OFF\_TIME@{DIVERSION\_VALVE\_OFF\_TIME}}}\Hypertarget{commands_8h_a74d23a8ba61f58e0434344559db99f99a7c3fd4a1f81baf9d7a31471abf2f3d28}\label{commands_8h_a74d23a8ba61f58e0434344559db99f99a7c3fd4a1f81baf9d7a31471abf2f3d28} 
+DIVERSION\+\_\+\+VALVE\+\_\+\+OFF\+\_\+\+TIME&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PRESSURE\_BUILD\_TIME@{PRESSURE\_BUILD\_TIME}!commands.h@{commands.h}}\index{commands.h@{commands.h}!PRESSURE\_BUILD\_TIME@{PRESSURE\_BUILD\_TIME}}}\Hypertarget{commands_8h_a74d23a8ba61f58e0434344559db99f99a7923687a18a4081e45c4519985692914}\label{commands_8h_a74d23a8ba61f58e0434344559db99f99a7923687a18a4081e45c4519985692914} 
+PRESSURE\+\_\+\+BUILD\+\_\+\+TIME&\\
+\hline
+
+\end{DoxyEnumFields}

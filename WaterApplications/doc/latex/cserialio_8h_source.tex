@@ -1,0 +1,80 @@
+\doxysection{cserialio.\+h}
+\hypertarget{cserialio_8h_source}{}\label{cserialio_8h_source}\index{IOCom/sdio/cserialio.h@{IOCom/sdio/cserialio.h}}
+\mbox{\hyperlink{cserialio_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CSERIALIO\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CSERIALIO\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <cstring>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <deque>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <QSerialPort>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <array>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <tuple>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <mutex>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <QTimer>}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ NONCOPYABLE(Type)\ Type(const\ Type\&)=delete;\ Type\&\ operator=(const\ Type\&)=delete}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_c_serial_interface_ac02268f0a51b072daaade7d1abc93519}{CSerialInterface}}\ :\ \textcolor{keyword}{public}\ QObject,\ std::enable\_shared\_from\_this<CSerialInterface>}
+\DoxyCodeLine{00019\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{cserialio_8h_a5a3dc98c8a6adbd1ffae6972e5439cee}{NONCOPYABLE}}(\mbox{\hyperlink{class_c_serial_interface_ac02268f0a51b072daaade7d1abc93519}{CSerialInterface}});}
+\DoxyCodeLine{00022\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{enum}\ \{\mbox{\hyperlink{class_c_serial_interface_ac7f6359a2d407e0adb05cd7f8f9fce66a1850ba1d4a7aab1d3caa26cebc197c1e}{packet\_size}}\ =\ 16,\ \mbox{\hyperlink{class_c_serial_interface_ac7f6359a2d407e0adb05cd7f8f9fce66acd8552a058b3009f40759f3ef1da5a1c}{heart\_beat\_interval\_ms}}=3000\};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{typedef}\ std::shared\_ptr<QTimer>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ deadline\_timer\_t;}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{typedef}\ std::shared\_ptr<QSerialPort>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ handle\_t;}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{typedef}\ std::array<char,\ packet\_size>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ packet\_t;}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{typedef}\ std::tuple<packet\_t,\ size\_t>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sized\_packet\_t;}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{typedef}\ std::deque<sized\_packet\_t>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ queue\_t;}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00033\ \ \ \ \ \mbox{\hyperlink{class_c_serial_interface_ac02268f0a51b072daaade7d1abc93519}{CSerialInterface}}();}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_serial_interface_a2754b986d4357b7a0d5e1e2d8309817e}{init}}(std::string\ port,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ baud\ =\ 115200);}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_serial_interface_a396cd45952b89c1c5c408ded736feed7}{fini}}();}
+\DoxyCodeLine{00036\ \ \ \ \ std::vector<std::string>\ \mbox{\hyperlink{class_c_serial_interface_a0bc02e5497b839364e62043d016a43b5}{get\_port\_list}}()\{\textcolor{keywordflow}{return}\ port\_list\_;\}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{inline}\ \mbox{\hyperlink{class_c_serial_interface_ac02268f0a51b072daaade7d1abc93519}{CSerialInterface}}\&\ \mbox{\hyperlink{class_c_serial_interface_ae6924c125545fcfb590493b8c798a29e}{operator<<}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ buffer)\{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ write\_begin(buffer);}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00040\ \ \ \ \ \}}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{class_c_serial_interface_a8fa0d4b25d0a0351420a76f0f8e3f929}{\string~CSerialInterface}}();}
+\DoxyCodeLine{00042\ \ \ \ \ std::function<void(std::string)>\ \ \mbox{\hyperlink{class_c_serial_interface_acebfabc39b4235e9c404572026bbf72d}{on\_read}};}
+\DoxyCodeLine{00043\ \ \ \ \ std::function<void(std::string)>\ \ \mbox{\hyperlink{class_c_serial_interface_a054ea4a571f9c45f7ba50797d66d4ea0}{on\_error}};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{void}\ read\_completion\_handler(std::string\ packet);}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{void}\ write\_begin(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ buffer[]);}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{void}\ reset\_heartbeat\_timer();}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{void}\ read();}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ write();}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ error(QSerialPort::SerialPortError\ error);}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ handleBytesWritten(qint64\ bytes);}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ handleWriteTimeout();}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ handleComnTimeout();}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00059\ \ \ \ \ handle\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ serial\_port\_handle\_=\textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00060\ \ \ \ \ queue\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ write\_queue\_;}
+\DoxyCodeLine{00061\ \ \ \ \ std::mutex\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mtx\_write\_queue\_;}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ hartbeat\_=\textcolor{keyword}{false};}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ log\_communication\_=\textcolor{keyword}{false};}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ log\_heart\_beat\_=\textcolor{keyword}{false};}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reply\_heart\_beat\_=\textcolor{keyword}{false};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ qint64\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_bytesToWrite\ =\ 0;}
+\DoxyCodeLine{00069\ \ \ \ \ deadline\_timer\_t\ \ \ \ \ \ \ \ \ \ \ \ m\_write\_timeout\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00070\ \ \ \ \ deadline\_timer\_t\ \ \ \ \ \ \ \ \ \ \ \ m\_comn\_timeout\_\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00071\ \ \ \ \ std::vector<std::string>\ \ \ \ port\_list\_;}
+\DoxyCodeLine{00072\ \};}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CSERIALIO\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,184 @@
+/*****************************************************************************
+*Module name                     : measurelevel.c
+*Module ID                       : 1
+*Purpose of the module           : measure the liquid level in tank. 
+*Author/s                        :   Rahul Mhatre
+*Date written                    :   01/01/2018
+*Modified on 										 :   
+*Modification History
+		>   Revision                :
+		>   Purpose of Modification :
+		>   Modification details    :
+		>   Modified date           :
+		>   Modified by             :
+*****************************************************************************/
+
+/*****************************************************************************/
+//include 
+/*****************************************************************************/
+#include "level.h"
+#include "AMS5915.h"
+#include "status_indicator.h"
+
+/*****************************************************************************/
+//constant
+/*****************************************************************************/
+#define TRUE 1
+#define FALSE 0
+
+enum lvl_pv{LVL_PV_PERCENT, LVL_PV_LTRS, MAX_PV_LVL}; 
+float uiLevel_pv_[MAX_PV_LVL]={18.2,33.3};// process veriables
+
+enum lvlCalRegId{LVL_EMPTY=0, LVL_FULL, LVL_START, LVL_MAX, LVL_MIN, TANK_FULL_LTRS, LVL_TYPE, MAX_LVL_PARA}; 
+enum lvlType{DISABLED=0, PRESSURE_SENCE};
+unsigned short int uiLevel_cal[MAX_LVL_PARA]={2425, 13878, 80, 90, 10, 50, PRESSURE_SENCE}; //set points
+
+unsigned short int current_lvl_count;
+
+uint8_t allow_production, allow_distribution; // control variables
+
+/******************************************************************************/
+void enable_level_measurment(int lvlId)
+{
+
+}
+
+void disable_level_measurment(int lvlId)
+{
+
+}
+/******************************************************************************
+** Function name:				init_level
+**
+** Descriptions:        initialize the level monitor module.
+**
+** parameters:            None
+** Returned value:        None
+** 
+******************************************************************************/
+void init_level(void)
+{
+	// get data from eeprom
+	uiLevel_cal[LVL_EMPTY]=2425; 	// calibration 0% 
+	uiLevel_cal[LVL_FULL]=13878;	// calibration 100%
+	current_lvl_count=0;
+	uiLevel_cal[LVL_START]=80;  // start production
+	uiLevel_cal[LVL_MAX]=90; 	// stop production
+	uiLevel_cal[LVL_MIN]=10; 	// stop distribution	
+	
+	uiLevel_cal[TANK_FULL_LTRS] = 50; 
+	
+	allow_production=FALSE;
+	allow_distribution=FALSE;
+}
+
+/*********************************************************************************/
+void calibrate_level(unsigned short type)
+{
+	switch(type){
+		case REG_HOLD_START_CAL_LVL:
+				uiLevel_cal[LVL_EMPTY] = current_lvl_count;
+			break;
+		case REG_HOLD_START_CAL_LVL+1:
+				uiLevel_cal[LVL_FULL] = current_lvl_count;		
+			break;
+		case REG_HOLD_START_CAL_LVL+2:
+			break;
+		default:
+			break;
+	}
+}
+
+/******************************************************************************
+** Function name:        vSwitchLevelCallback
+**
+** Descriptions:        update level control handler
+**
+** parameters:            None
+** Returned value:        None
+** 
+******************************************************************************/
+void vSwitchLevelCallback( TimerHandle_t xTimer )
+{
+	static int32_t status_level =1;
+
+	status_level ^= 0x01;
+	(status_level)? lLED_ON(LED3): lLED_OFF(LED3); 
+	
+	//1. read pressure
+	current_lvl_count = read_pressure();
+
+	//2. convert to level in percent
+	uiLevel_pv_[LVL_PV_PERCENT]= (uiLevel_cal[LVL_FULL] - uiLevel_cal[LVL_EMPTY])*0.01*current_lvl_count;
+
+	//3. convert to level in liters
+	uiLevel_pv_[LVL_PV_LTRS] = uiLevel_pv_[LVL_PV_PERCENT]*0.01*uiLevel_cal[TANK_FULL_LTRS];
+
+	//4. update production status
+	if(uiLevel_pv_[LVL_PV_PERCENT] <= uiLevel_cal[LVL_START]){ allow_production=TRUE;	}
+	else if(uiLevel_pv_[LVL_PV_PERCENT] >= uiLevel_cal[LVL_MAX]){allow_production=FALSE; }
+	
+	//5. update distribution status
+	if(uiLevel_pv_[LVL_PV_PERCENT] <= uiLevel_cal[LVL_MIN]){ allow_distribution=FALSE; }
+	else if(uiLevel_pv_[LVL_PV_PERCENT] >= uiLevel_cal[LVL_START]){ allow_distribution=TRUE; }
+}
+
+/******************************************************************************/
+
+/******************************************************************************
+** Function name:        	get_current_level_percent()
+**
+** Descriptions:        	returns current level in percent 
+**
+** parameters:            None
+** Returned value:        None
+** 
+******************************************************************************/
+float get_current_level_percent()
+{
+	return uiLevel_pv_[LVL_PV_PERCENT];
+}
+
+/******************************************************************************
+** Function name:        	get_current_level_liters()
+**
+** Descriptions:        	returns current level in liters
+**
+** parameters:            None
+** Returned value:        None
+** 
+******************************************************************************/
+float get_current_level_liters()
+{
+	return uiLevel_pv_[LVL_PV_LTRS];
+}
+
+/******************************************************************************
+** Function name:        	get_production_status()
+**
+** Descriptions:        	returns  true if production can be started
+**
+** parameters:            None
+** Returned value:        None
+** 
+******************************************************************************/
+uint8_t is_production_allowed()
+{
+	return allow_production;
+}
+
+/******************************************************************************
+** Function name:        	get_distrubution_status()
+**
+** Descriptions:        	returns  true if distrubution can be started
+**
+** parameters:            None
+** Returned value:        None
+** 
+******************************************************************************/
+uint8_t is_distrubution_allowed()
+{
+	return allow_distribution;
+}
+/******************************************************************************/
+

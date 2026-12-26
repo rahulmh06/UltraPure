@@ -1,0 +1,108 @@
+\doxysection{encrypt.\+h}
+\hypertarget{encrypt_8h_source}{}\label{encrypt_8h_source}\index{settingsAdapter/encode\_decode/encrypt.h@{settingsAdapter/encode\_decode/encrypt.h}}
+\mbox{\hyperlink{encrypt_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_base64_8h}{Base64.h}}"{}}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{vigenere_8h}{vigenere.h}}"{}}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \#include\ <iostream>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ std::string\ \mbox{\hyperlink{encrypt_8h_a4ad91f5f9a7a9c94f01f6d8d06be8ad5}{encrypt}}(std::string\&\ msg,\ std::string\&\ \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}})}
+\DoxyCodeLine{00008\ \{}
+\DoxyCodeLine{00009\ \ \ \ \ std::vector<char>\ msg2(msg.begin(),\ msg.end());}
+\DoxyCodeLine{00010\ \ \ \ \ std::string\ b64\_str\ =\ \mbox{\hyperlink{class_base64_a46a35de9fb25cf1f5967aa18750681f2}{Base64::encode}}(msg2);}
+\DoxyCodeLine{00011\ \ \ \ \ std::string\ vigenere\_msg\ =\ \mbox{\hyperlink{vigenere_8h_aa6d31c468a52851ec5d58c1f30894317}{encrypt\_vigenere}}(b64\_str,\ \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}});}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordflow}{return}\ vigenere\_msg;}
+\DoxyCodeLine{00013\ \}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ https://stackoverflow.com/questions/17316506/strip-\/invalid-\/utf8-\/from-\/string-\/in-\/c-\/c}}
+\DoxyCodeLine{00016\ std::string\ \mbox{\hyperlink{encrypt_8h_a894894319910546f008a217fb0c26793}{sanitize\_utf8}}(std::string\&\ str)}
+\DoxyCodeLine{00017\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{int}\ i,f\_size=str.size();}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ c,c2,c3,c4;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{string}\ to;}
+\DoxyCodeLine{00021\ \ \ \ \ to.reserve(f\_size);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordflow}{for}(i=0\ ;\ i<f\_size\ ;\ i++)\{}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ c=(\textcolor{keywordtype}{unsigned}\ char)(str)[i];}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(c<32)\{\textcolor{comment}{//control\ char}}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(c==9\ ||\ c==10\ ||\ c==13)\{\textcolor{comment}{//allow\ only\ \(\backslash\)t\ \(\backslash\)n\ \(\backslash\)r}}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c);}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \}\textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(c<127)\{\textcolor{comment}{//normal\ ASCII}}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c);}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \}\textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(c<160)\{\textcolor{comment}{//control\ char\ (nothing\ should\ be\ defined\ here\ either\ ASCI,\ ISO\_8859-\/1\ or\ UTF8,\ so\ skipping)}}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(c2==128)\{\textcolor{comment}{//fix\ microsoft\ mess,\ add\ euro}}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,226);}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,130);}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,172);}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(c2==133)\{\textcolor{comment}{//fix\ IBM\ mess,\ add\ NEL\ =\ \(\backslash\)n\(\backslash\)r}}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,10);}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,13);}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \}\textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(c<192)\{\textcolor{comment}{//invalid\ for\ UTF8,\ converting\ ASCII}}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char})194);}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c);}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \}\textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(c<194)\{\textcolor{comment}{//invalid\ for\ UTF8,\ converting\ ASCII}}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char})195);}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c-\/64);}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \}\textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(c<224\ \&\&\ i+1<f\_size)\{\textcolor{comment}{//possibly\ 2byte\ UTF8}}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ c2=(\textcolor{keywordtype}{unsigned}\ char)(str)[i+1];}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(c2>127\ \&\&\ c2<192)\{\textcolor{comment}{//valid\ 2byte\ UTF8}}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(c==194\ \&\&\ c2<160)\{\textcolor{comment}{//control\ char,\ skipping}}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ;}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\textcolor{keywordflow}{else}\{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c);}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c2);}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ i++;}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \}\textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(c<240\ \&\&\ i+2<f\_size)\{\textcolor{comment}{//possibly\ 3byte\ UTF8}}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ c2=(\textcolor{keywordtype}{unsigned}\ char)(str)[i+1];}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ c3=(\textcolor{keywordtype}{unsigned}\ char)(str)[i+2];}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(c2>127\ \&\&\ c2<192\ \&\&\ c3>127\ \&\&\ c3<192)\{\textcolor{comment}{//valid\ 3byte\ UTF8}}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c);}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c2);}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c3);}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ i+=2;}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \}\textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(c<245\ \&\&\ i+3<f\_size)\{\textcolor{comment}{//possibly\ 4byte\ UTF8}}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ c2=(\textcolor{keywordtype}{unsigned}\ char)(str)[i+1];}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ c3=(\textcolor{keywordtype}{unsigned}\ char)(str)[i+2];}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ c4=(\textcolor{keywordtype}{unsigned}\ char)(str)[i+3];}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(c2>127\ \&\&\ c2<192\ \&\&\ c3>127\ \&\&\ c3<192\ \&\&\ c4>127\ \&\&\ c4<192)\{\textcolor{comment}{//valid\ 4byte\ UTF8}}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c);}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c2);}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c3);}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to.append(1,c4);}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ i+=3;}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{comment}{//invalid\ UTF8,\ converting\ ASCII\ (c>245\ ||\ string\ too\ short\ for\ multi-\/byte))}}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ to.append(1,(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char})195);}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ to.append(1,c-\/64);}
+\DoxyCodeLine{00090\ \ \ \ \ \}}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordflow}{return}\ to;}
+\DoxyCodeLine{00092\ \}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ std::string\ \mbox{\hyperlink{encrypt_8h_ab31a504b514aa092b18c8804f0b972ea}{decrypt}}(std::string\&\ encrypted\_msg,\ std::string\&\ \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}})}
+\DoxyCodeLine{00096\ \{}
+\DoxyCodeLine{00097\ \ \ \ \ std::string\ newKey\ =\ \mbox{\hyperlink{vigenere_8h_ab92b8eb52c99dbc9f0e3039b1a4cd1ae}{extend\_key}}(encrypted\_msg,\ \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}});}
+\DoxyCodeLine{00098\ \ \ \ \ std::string\ b64\_encoded\_str\ =\ \mbox{\hyperlink{vigenere_8h_a75df8a12d1efcb53bbe6ca47539f3189}{decrypt\_vigenere}}(encrypted\_msg,\ newKey);}
+\DoxyCodeLine{00099\ \ \ \ \ std::vector<char>\ b64\_decode\_vec\ =\ \mbox{\hyperlink{class_base64_ac855ee8e9d51cd7a344dd44fc12dbf60}{Base64::decode}}(b64\_encoded\_str);}
+\DoxyCodeLine{00100\ \ \ \ \ std::string\ b64\_decode\_str(b64\_decode\_vec.begin(),\ b64\_decode\_vec.end());}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{encrypt_8h_a894894319910546f008a217fb0c26793}{sanitize\_utf8}}(b64\_decode\_str);}
+\DoxyCodeLine{00102\ \}}
+
+\end{DoxyCode}

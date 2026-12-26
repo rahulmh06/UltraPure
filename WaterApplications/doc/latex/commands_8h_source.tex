@@ -1,0 +1,456 @@
+\doxysection{commands.\+h}
+\hypertarget{commands_8h_source}{}\label{commands_8h_source}\index{IOCom/sdio/commands.h@{IOCom/sdio/commands.h}}
+\mbox{\hyperlink{commands_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ COMMANDS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ COMMANDS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\{}
+\DoxyCodeLine{00005\ \ \ \ \ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca785165142f4501778b39e8843361842e}{CONTROL\_UNDEFINED}},}
+\DoxyCodeLine{00006\ \ \ \ \ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca9ac36f84d30bbb4014d97684e5df825d}{CONTROL\_OFF}},}
+\DoxyCodeLine{00007\ \ \ \ \ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca4b8e767c3f9b9cc39f444ad9c6532f31}{CONTROL\_ON}},}
+\DoxyCodeLine{00008\ \ \ \ \ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3aca83e0264b2a1426ddabfa4833844cdec6}{CONTROL\_RINSING}},}
+\DoxyCodeLine{00009\ \ \ \ \ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3acaa33cdf4f741fdc4dc4b478dae58ff1b5}{CONTROL\_DISINFECTION}}}
+\DoxyCodeLine{00010\ \};}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392b}{type2\_OutId}}\{}
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba38b78ca0f09c4eaa699cedca9fe0ab17}{FEEDWATER\_PRESSURE\_PUMP}},}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba16e4398580a3189b27b4a9e5fc6bb093}{FEEDWATER\_VALVE}},}
+\DoxyCodeLine{00015\ \ \ \ \ \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392baf72960cd03b308a6f0043ce5e6340587}{RO\_PUMP}},}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392baafc2773194aff57de07b499a91ae4681}{RINSING\_VALVE}},}
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba7e64ab967f05573f690b19b7f8c48af6}{DIVERSION\_VALVE}},}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392bad27eff826007f48fd64835d772c3dee1}{PERMIAT\_VALVE}},}
+\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{commands_8h_a228e0e68814ed5609bbb782ff6cc392ba4d2e27158ca5f1c109c99624b7ee9092}{EDI}}}
+\DoxyCodeLine{00020\ \};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{commands_8h_aa955e9e49eb1a4fb2ed22849852ee9df}{type2\_InputId}}\{}
+\DoxyCodeLine{00023\ \ \ \ \ \mbox{\hyperlink{commands_8h_aa955e9e49eb1a4fb2ed22849852ee9dfaa6e29bca7be4ac4afcaf677336b77035}{PRESSURE\_SENSOR}}}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99}{type2\_timing}}\{}
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99a001304020632d62f3b7d591de29b1c2b}{RINSING\_VALVE\_ON\_TIME}},}
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99af20de5f7a1cdab88871ba9d39947c968}{DIVERSION\_VALVE\_ON\_TIME}},}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99a7c3fd4a1f81baf9d7a31471abf2f3d28}{DIVERSION\_VALVE\_OFF\_TIME}},}
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{commands_8h_a74d23a8ba61f58e0434344559db99f99a7923687a18a4081e45c4519985692914}{PRESSURE\_BUILD\_TIME}}}
+\DoxyCodeLine{00031\ \};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{//leak\ alrm\ dis/enbl}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ LEAK\_ON\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<EL"{}}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ LEAK\_OFF\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<DL"{}}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ LEAK\_SET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<AL"{}}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ LEAK\_RESET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<RL"{}}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{//digital\ output}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ DO\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<ED"{}}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ DO\_DISABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<DD"{}}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ DO\_ON\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<OD"{}}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ DO\_OFF\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<FD"{}}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{comment}{//uvfb\ alrm\ dis/enbl}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ UVFB\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<EU"{}}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#define\ UVFB\_DISABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<DU"{}}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ UVFB\_SET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<AU"{}}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ UVFB\_RESET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<RU"{}}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{comment}{//cell/temp\ comp\ dis/enbl}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#define\ CELL\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<EC"{}}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#define\ CELL\_DISABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<DC"{}}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ CELL\_TEMP\_COMP\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<ET"{}}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ CELL\_TEMP\_COMP\_DISABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<DT"{}}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ CELL\_DISPLAY\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<ER"{}}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#define\ CELL\_DISPLAY\_DISABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<DR"{}}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#define\ CELL\_CAL\_CONST\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<CG"{}}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ CELL\_REFERANCE\_RESISTOR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<Ca"{}}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#define\ TEMPERATURE\_REFERANCE\_RESISTOR\ \ \ \ \ \ \ \ \ \ "{}<Cb"{}}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{comment}{//\ level\ measurement}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ LEVEL\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<EV"{}}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ LEVEL\_DISABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<DV"{}}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ LEVEL\_CAL\_FULL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<CA"{}}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ LEVEL\_CAL\_EMPTY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<CB"{}}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ LEVEL\_CAL\_START\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<CC"{}}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#define\ LEVEL\_CAL\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<CD"{}}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ LEVEL\_CAL\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<CE"{}}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ LEVEL\_CAL\_LITERS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<CF"{}}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{comment}{//\ system\ info}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ HW\_VER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<VHXX>"{}}}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#define\ SW\_VER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<VSXX>"{}}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ MODEL\_NO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<VMXX>"{}}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#define\ SERIAL\_NO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<VNXX>"{}}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \textcolor{comment}{//\ type\ 2\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#define\ ENABLE\_T2\_PRODUCTION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2@01>"{}}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ DISABLE\_T2\_PRODUCTION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2@00>"{}}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \textcolor{comment}{//type\ 2production}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#define\ PRODUCTION\_STANDBY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<20xx>"{}}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ START\_PRODUCTION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<21xx>"{}}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#define\ START\_RINSING\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<22xx>"{}}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ START\_DISINFECTION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<23xx>"{}}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{comment}{//\ t2\ output\ id}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ FEEDWATER\_PRESSURE\_PUMP\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2A"{}}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ FEEDWATER\_VALVE\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2B"{}}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ RO\_PUMP\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2C"{}}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ RINSING\_VALVE\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2D"{}}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#define\ DIVERSION\_VALVE\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2E"{}}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ PERMIAT\_VALVE\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2F"{}}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ EDI\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2G"{}}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \textcolor{comment}{//\ input\ id}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ FEEDWATER\_PRESSURE\_SENSOR\_ID\ \ \ \ \ \ \ \ \ \ \ \ "{}<2!"{}}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \textcolor{comment}{//\ timings}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ RINSING\_VALVE\_ON\_TIME\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2a"{}}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ DIVERSION\_VALVE\_ON\_TIME\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2b"{}}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#define\ DIVERSION\_VALVE\_OFF\_TIME\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2c"{}}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ PRESSURE\_BUILD\_TIME\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2d"{}}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{comment}{//\ type\ 2\ state\ status}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ TYPE\_2\_STATE\_STATUS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<2\{"{}}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{comment}{//\ type\ 1\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#define\ ENABLE\_T1\_PRODUCTION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1@11>"{}}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ DISABLE\_T1\_PRODUCTION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1@10>"{}}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ ENABLE\_T1\_RECURSION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1@21>"{}}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#define\ DISABLE\_T1\_RECURSION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1@20>"{}}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ ENABLE\_T1\_TOC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1@31>"{}}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ DISABLE\_T1\_TOC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1@30>"{}}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \textcolor{comment}{//type\ 1\ dispencing}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#define\ DISPENCING\_STANDBY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<10xx>"{}}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ START\_DISPENCING\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<11xx>"{}}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{comment}{//\ t1\ output\ id}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#define\ TANK\_PUMP\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1A"{}}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ T1\_FEEDWATER\_VALVE\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1B"{}}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#define\ ULTRA\_PURE\_PUMP\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1C"{}}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#define\ UV\_LIGHT\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1D"{}}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ T1\_RINSING\_VALVE\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1E"{}}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ PRODUCT\_VALVE\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1F"{}}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \textcolor{comment}{//\ timings}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#define\ DIPECING\_COUNT\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1a"{}}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ RECURSION\_RUN\_TIME\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1b"{}}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ RECURSION\_PAUSE\_TIME\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1c"{}}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#define\ T1\_RINSING\_TIME\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<1d"{}}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \textcolor{comment}{//\#define\ UVFB\_SET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<AU"{}}}
+\DoxyCodeLine{00146\ \textcolor{comment}{//\#define\ UVFB\_RESET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}<RU"{}}}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \textcolor{comment}{//\ ack}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ ACK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0\(\backslash\)x06"{}}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00153\ \textcolor{comment}{//\#define\ MAX\_APPS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 10}}
+\DoxyCodeLine{00154\ \textcolor{comment}{//\#define\ MAX\_ALARMS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 16}}
+\DoxyCodeLine{00155\ \textcolor{comment}{//\#define\ CARD\_INIT\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 100}}
+\DoxyCodeLine{00156\ \textcolor{comment}{//\#define\ QUERY\_REPONSE\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 50\ \ \ //\ changed\ from\ 20\ to\ 50ms\ Santosh}}
+\DoxyCodeLine{00157\ \textcolor{comment}{//\#define\ FAILED\_OP\_RETRY\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3}}
+\DoxyCodeLine{00158\ \textcolor{comment}{//\#define\ UV\_SENSORS\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}}
+\DoxyCodeLine{00159\ \textcolor{comment}{//\#define\ LOAD\_CELL\_SENSORS\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \textcolor{comment}{//\#define\ UV\_SENSOR\_1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1}}
+\DoxyCodeLine{00162\ \textcolor{comment}{//\#define\ UV\_SENSOR\_2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \textcolor{comment}{//\#define\ LOAD\_CELL\_SENSOR\_1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1}}
+\DoxyCodeLine{00165\ \textcolor{comment}{//\#define\ LOAD\_CELL\_SENSOR\_2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \textcolor{comment}{//\#define\ NO\_OF\_MOTORS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 6}}
+\DoxyCodeLine{00168\ \textcolor{comment}{//\#define\ DRIVE1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{00169\ \textcolor{comment}{//\#define\ DRIVE2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1}}
+\DoxyCodeLine{00170\ \textcolor{comment}{//\#define\ DRIVE3\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}}
+\DoxyCodeLine{00171\ \textcolor{comment}{//\#define\ DRIVE4\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3}}
+\DoxyCodeLine{00172\ \textcolor{comment}{//\#define\ DRIVE5\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 4}}
+\DoxyCodeLine{00173\ \textcolor{comment}{//\#define\ DRIVE6\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 5}}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \textcolor{comment}{//\#define\ LOAD\_CELL\_SELECT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}Select\ Load\ Cell"{}}}
+\DoxyCodeLine{00176\ \textcolor{comment}{//\#define\ LOAD\_CELL\_HBM\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}HBM\ Load\ Cell"{}}}
+\DoxyCodeLine{00177\ \textcolor{comment}{//\#define\ LOAD\_CELL\_WIPOTEC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}Wipotec\ Load\ Cell"{}}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00180\ \textcolor{comment}{//\#define\ TRACK\_12\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}12"{}}}
+\DoxyCodeLine{00181\ \textcolor{comment}{//\#define\ TRACK\_14\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}14"{}}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{comment}{//\#define\ GENERATE\_AUDIT\_REPORT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*AUDIT\#"{}}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00186\ \textcolor{comment}{//\#define\ ASK\_VERSION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0B123\#"{}}}
+\DoxyCodeLine{00187\ \textcolor{comment}{//\#define\ FIRMWARE\_VERSION\_SDIO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}SDIO"{}}}
+\DoxyCodeLine{00188\ \textcolor{comment}{//\#define\ FIRMWARE\_VERSION\_MTIS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}MTIS"{}}}
+\DoxyCodeLine{00189\ \textcolor{comment}{//\#define\ FIRMWARE\_VERSION\_TEVS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}TEVS"{}}}
+\DoxyCodeLine{00190\ \textcolor{comment}{//\#define\ FIRMWARE\_VERSION\_ENSU\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}ENSU"{}}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00193\ \textcolor{comment}{//\#define\ RESET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0ARST\#"{}}}
+\DoxyCodeLine{00194\ \textcolor{comment}{//\#define\ RESET\_REPORT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}ACG-\/INS"{}}}
+\DoxyCodeLine{00195\ \textcolor{comment}{//\#define\ RESET\_COUNTER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0INIT\#"{}}}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00198\ \textcolor{comment}{//\#define\ CARD\_INIT\_ENCODER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0ZENC\#"{}}}
+\DoxyCodeLine{00199\ \textcolor{comment}{//\#define\ CARD\_INIT\_TIMER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0ZTME\#"{}}}
+\DoxyCodeLine{00200\ \textcolor{comment}{//\#define\ CARD\_INIT\_TIMER\_AND\_ENCODER\ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0ZTEN\#"{}}}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \textcolor{comment}{//\ ack}}
+\DoxyCodeLine{00203\ \textcolor{comment}{//\#define\ ACK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0\(\backslash\)x06"{}}}
+\DoxyCodeLine{00204\ \textcolor{comment}{//\#define\ ALARM\_ON\_OFF\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*IZA"{}}}
+\DoxyCodeLine{00205\ \textcolor{comment}{//\#define\ SET\_SDIO\_ALARM\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*IACAE\#"{}}}
+\DoxyCodeLine{00206\ \textcolor{comment}{//\#define\ RESET\_SDIO\_ALARM\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*IACAD\#"{}}}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00209\ \textcolor{comment}{//\#define\ MACHINE\_STOP\_INTERLOCK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}M"{}}}
+\DoxyCodeLine{00210\ \textcolor{comment}{//\#define\ MACHINE\_STOP\_NON\_RESUMABLE\_INTERLOCK\ \ \ \ "{}*ERR"{}}}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00213\ \textcolor{comment}{//\#define\ START\_INSPECTION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0MRR0\#"{}}}
+\DoxyCodeLine{00214\ \textcolor{comment}{//\#define\ STOP\_INSPECTION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0OSS1\#"{}}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00218\ \textcolor{comment}{//\#define\ DRIVE\_ALLENBRADLY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*D?RAB\#"{}}}
+\DoxyCodeLine{00219\ \textcolor{comment}{//\#define\ DRIVE\_DANFOSS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*D?RDF\#"{}}}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00222\ \textcolor{comment}{//\#define\ MOTOR\_STOP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0e000\#"{}}}
+\DoxyCodeLine{00223\ \textcolor{comment}{//\#define\ MOTOR\_START\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0e111\#"{}}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \textcolor{comment}{//\#define\ MOTOR1\_SPEED\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*S:"{}}}
+\DoxyCodeLine{00226\ \textcolor{comment}{//\#define\ MOTOR2\_SPEED\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*S\string~"{}}}
+\DoxyCodeLine{00227\ \textcolor{comment}{//\#define\ MOTOR3\_SPEED\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*S3"{}}}
+\DoxyCodeLine{00228\ \textcolor{comment}{//\#define\ MOTOR4\_SPEED\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*S4"{}}}
+\DoxyCodeLine{00229\ \textcolor{comment}{//\#define\ MOTOR5\_SPEED\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*S5"{}}}
+\DoxyCodeLine{00230\ \textcolor{comment}{//\#define\ MOTOR6\_SPEED\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*S6"{}}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \textcolor{comment}{//\#define\ ONE\_MM\_ENCODER\_PULSES\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*eU"{}}}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00235\ \textcolor{comment}{//\#define\ APPLICATION\_OPERATING\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}BMOD\#"{}}}
+\DoxyCodeLine{00236\ \textcolor{comment}{//\#define\ OPERATING\_IN\_INSPECTION\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*1"{}}}
+\DoxyCodeLine{00237\ \textcolor{comment}{//\#define\ OPERATING\_IN\_TEACH\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*2"{}}}
+\DoxyCodeLine{00238\ \textcolor{comment}{//\#define\ OPERATING\_IN\_FLUSH\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*3"{}}}
+\DoxyCodeLine{00239\ \textcolor{comment}{//\#define\ OPERATING\_IN\_WEIGHTING\_SYSTEM\_SERVICE\_MODE\ \ \ \ \ \ \ \ \ \ "{}*4"{}}}
+\DoxyCodeLine{00240\ \textcolor{comment}{//\#define\ OPERATING\_IN\_WEIGHTING\_DYNAMIC\_COMPENSATION\_MODE\ \ \ \ "{}*5"{}}}
+\DoxyCodeLine{00241\ \textcolor{comment}{//\#define\ OPERATING\_IN\_INSPECTION\_WITH\_WEIGHT\_MODE\ \ \ \ \ \ \ \ \ \ \ \ "{}*A"{}}}
+\DoxyCodeLine{00242\ \textcolor{comment}{//\#define\ OPERATING\_IN\_INSPECTION\_WITHOUT\_WEIGHT\_MODE\ \ \ \ \ \ \ \ \ "{}*B"{}}}
+\DoxyCodeLine{00243\ \textcolor{comment}{//\#define\ OPERATING\_IN\_INSPECTION\_ONLY\_WEIGHT\_MODE\ \ \ \ \ \ \ \ \ \ \ \ "{}*C"{}}}
+\DoxyCodeLine{00244\ \textcolor{comment}{//\#define\ OPERATING\_IN\_FLUSH\_OFFSET\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*6"{}}}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \textcolor{comment}{//\#define\ COMBINED\_MACHINE\_READY\_OUTPUT\ \ \ \ \ \ \ \ \ \ \ "{}*0ZCM"{}\ //\ remove}}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00249\ \textcolor{comment}{//\#define\ SET\_POLARITY\_HIGH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}G111\#"{}}}
+\DoxyCodeLine{00250\ \textcolor{comment}{//\#define\ SET\_POLARITY\_LOW\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}G000\#"{}}}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00253\ \textcolor{comment}{//\#define\ SET\_CLOCK\_EMPTY\_POLARITY\_HIGH\_REJECT\ \ \ \ "{}*1G444\#"{}}}
+\DoxyCodeLine{00254\ \textcolor{comment}{//\#define\ SET\_CLOCK\_EMPTY\_POLARITY\_HIGH\_ACCEPT\ \ \ \ "{}*0G444\#"{}}}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00257\ \textcolor{comment}{//\#define\ SET\_ON\_ACCEPT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}G222\#"{}}}
+\DoxyCodeLine{00258\ \textcolor{comment}{//\#define\ SET\_ON\_REJECT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}G333\#"{}}}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00261\ \textcolor{comment}{//\#define\ PLCREJECTION\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}TAAA\#"{}}}
+\DoxyCodeLine{00262\ \textcolor{comment}{//\#define\ REJECTATONCE\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}TBBB\#"{}}}
+\DoxyCodeLine{00263\ \textcolor{comment}{//\#define\ COMBINED\_OUTPUT\_AND\_LOGIC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}TGG1\#"{}\ //\ combined\ output\ AND\ logic}}
+\DoxyCodeLine{00264\ \textcolor{comment}{//\#define\ COMBINED\_OUTPUT\_OR\_LOGIC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}TGG0\#"{}\ //\ combined\ output\ OR\ logic}}
+\DoxyCodeLine{00265\ \textcolor{comment}{//\#define\ COMBINED\_SENSORCOUNT\_REJECTION\_CMD\ \ \ \ \ \ "{}TSSS\#"{}}}
+\DoxyCodeLine{00266\ \textcolor{comment}{//\#define\ COMBINED\_SENSORCOUNT\_AND\_REJECTION\_CMD\ \ "{}TSS1\#"{}\ //\ sensor\ count\ combined\ output\ AND\ logic}}
+\DoxyCodeLine{00267\ \textcolor{comment}{//\#define\ COMBINED\_SENSORCOUNT\_OR\_REJECTION\_CMD\ \ \ "{}TSS0\#"{}\ //\ sensor\ count\ combined\ output\ OR\ logic}}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \textcolor{comment}{//\#define\ WEIHING\_SYSTEM\_REJECTION\_CMD\ \ \ \ \ \ \ \ \ \ \ \ "{}TEEE\#"{}}}
+\DoxyCodeLine{00270\ \textcolor{comment}{//\#define\ CLOCKREJECTION\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}TIII\#"{}}}
+\DoxyCodeLine{00271\ \textcolor{comment}{//\#define\ STOPONREJECT\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}TMST\#"{}}}
+\DoxyCodeLine{00272\ \textcolor{comment}{//\#define\ MTISREJECT\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}TMTI\#"{}}}
+\DoxyCodeLine{00273\ \textcolor{comment}{//\#define\ UV\_SENSOR\_REJECTION\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}TLLL\#"{}}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \textcolor{comment}{//\#define\ PLCCLOSE\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*PLCCL\#"{}}}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \textcolor{comment}{//\#define\ MPT\_REJECT\_BY\_SDIO\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}MPTR"{}}}
+\DoxyCodeLine{00278\ \textcolor{comment}{//\#define\ MPT\_REJECT\_BY\_SDIO\_CMD\_1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}M\#"{}}}
+\DoxyCodeLine{00279\ \textcolor{comment}{//\#define\ REJECTED\_BY\_SDIO\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*RO"{}}}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00281\ \textcolor{comment}{//\#define\ VERIFICATION\_FAILED\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*VF"{}}}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \textcolor{comment}{//\#define\ PLC\_REPORT\_BY\_SDIO\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}r"{}}}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00286\ \textcolor{comment}{//\#define\ REJECTION\_MODE\_INFINITE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}INF\#"{}}}
+\DoxyCodeLine{00287\ \textcolor{comment}{//\#define\ REJECTION\_MODE\_OVERWRITE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}OVW\#"{}}}
+\DoxyCodeLine{00288\ \textcolor{comment}{//\#define\ REJECTION\_MODE\_FIXED\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}FIX\#"{}}}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00291\ \textcolor{comment}{//\#define\ MT\_BATCH\_CONFIGURATION\_2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}A"{}}}
+\DoxyCodeLine{00292\ \textcolor{comment}{//\#define\ MT\_BATCH\_TOLERANCE\_2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}B"{}}}
+\DoxyCodeLine{00293\ \textcolor{comment}{//\#define\ MT\_BATCH\_COMBINED\_OUTPUT\_2\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}C"{}}}
+\DoxyCodeLine{00294\ \textcolor{comment}{//\#define\ NUMBER\_OF\_TRACKS\_1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'B'}}
+\DoxyCodeLine{00295\ \textcolor{comment}{//\#define\ NUMBER\_OF\_TRACKS\_2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}O"{}}}
+\DoxyCodeLine{00296\ \textcolor{comment}{//\#define\ OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'X'}}
+\DoxyCodeLine{00297\ \textcolor{comment}{//\#define\ REF\_TOREJECT\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}O"{}}}
+\DoxyCodeLine{00298\ \textcolor{comment}{//\#define\ INITIAL\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'a'}}
+\DoxyCodeLine{00299\ \textcolor{comment}{//\#define\ AIR\_INITIAL\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}A"{}}}
+\DoxyCodeLine{00300\ \textcolor{comment}{//\#define\ REJECTION\_SENSOR\_INITIAL\_DELAY\ \ \ \ \ \ \ \ \ \ "{}B"{}}}
+\DoxyCodeLine{00301\ \textcolor{comment}{//\#define\ SENSOR\_OFFSET\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'V'}}
+\DoxyCodeLine{00302\ \textcolor{comment}{//\#define\ REJECTION\_SENSOR\_TO\_UV1\_SENSOR\_DISTANCE\ "{}U"{}}}
+\DoxyCodeLine{00303\ \textcolor{comment}{//\#define\ REJECTION\_SENSOR\_TO\_UV2\_SENSOR\_DISTANCE\ "{}V"{}}}
+\DoxyCodeLine{00304\ \textcolor{comment}{//\#define\ INACTIVE\_TIME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'S'}}
+\DoxyCodeLine{00305\ \textcolor{comment}{//\#define\ CLOCK\_EMPTY\_INACTIVE\_TIME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}F"{}}}
+\DoxyCodeLine{00306\ \textcolor{comment}{//\#define\ LOAD\_CELL\_SENSOR\_INACTIVE\_TIME\ \ \ \ \ \ \ \ \ \ "{}G"{}}}
+\DoxyCodeLine{00307\ \textcolor{comment}{//\#define\ CARTON\_JAMMING\_TIME\_A\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}J"{}}}
+\DoxyCodeLine{00308\ \textcolor{comment}{//\#define\ REJBINFULLVERIFICATION\_TIME\_OUT\_ENSURA\ \ "{}B"{}}}
+\DoxyCodeLine{00309\ \textcolor{comment}{//\#define\ CARTON\_JAMMING\_REJE\_BIN\_FULL\_TIME\ \ \ \ \ \ \ 'Q'}}
+\DoxyCodeLine{00310\ \textcolor{comment}{//\#define\ HOLD\_TIME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'E'}}
+\DoxyCodeLine{00311\ \textcolor{comment}{//\#define\ AIR\_HOLD\_TIME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}A"{}}}
+\DoxyCodeLine{00312\ \textcolor{comment}{//\#define\ REJECTION\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ '>'}}
+\DoxyCodeLine{00313\ \textcolor{comment}{//\#define\ LIGHT\_ON\_TIME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'C'}}
+\DoxyCodeLine{00314\ \textcolor{comment}{//\#define\ REJVERIFICATION\_TIME\_OUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'Y'}}
+\DoxyCodeLine{00315\ \textcolor{comment}{//\#define\ REJBINFULLVERIFICATION\_TIME\_OUT\ \ \ \ \ \ \ \ \ 'W'}}
+\DoxyCodeLine{00316\ \textcolor{comment}{//\#define\ ACPTVERIFICATION\_TIME\_OUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'b'}}
+\DoxyCodeLine{00317\ \textcolor{comment}{//\#define\ MACHINE\_STOP\_REJECT\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'h'}}
+\DoxyCodeLine{00318\ \textcolor{comment}{//\#define\ MACHINE\_STOP\_ACCEPT\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'g'}}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00321\ \textcolor{comment}{//\#define\ ENABLE\_REJECTION\_VERIFICATION\ \ \ \ \ \ \ \ \ \ \ "{}TVR1\#"{}}}
+\DoxyCodeLine{00322\ \textcolor{comment}{//\#define\ DISSABLE\_REJECTION\_VERIFICATION\ \ \ \ \ \ \ \ \ "{}TVR0\#"{}}}
+\DoxyCodeLine{00323\ }
+\DoxyCodeLine{00324\ \textcolor{comment}{//\#define\ ENABLE\_ACCEPTETANCE\_VERIFICATION\ \ \ \ \ \ \ \ "{}TVA1\#"{}}}
+\DoxyCodeLine{00325\ \textcolor{comment}{//\#define\ DISSABLE\_ACCEPTETANCE\_VERIFICATION\ \ \ \ \ \ "{}TVA0\#"{}}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00327\ \textcolor{comment}{//\#define\ ENABLE\_REJECTION\_BINFULL\_VERIFICATION\ \ \ "{}TBF1\#"{}}}
+\DoxyCodeLine{00328\ \textcolor{comment}{//\#define\ DISSABLE\_REJECTION\_BINFULL\_VERIFICATION\ "{}TBF0\#"{}}}
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00330\ \textcolor{comment}{//\#define\ ENABLE\_REJECTION\_BINFULL\_VERIFICATION\_ENSURA\ \ \ "{}*IZB11\#"{}}}
+\DoxyCodeLine{00331\ \textcolor{comment}{//\#define\ DISSABLE\_REJECTION\_BINFULL\_VERIFICATION\_ENSURA\ "{}*IZB00\#"{}}}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00333\ \textcolor{comment}{//\#define\ ENABLE\_UV\_LABLE\_VERIFICATION\ \ \ \ \ \ \ \ \ \ \ \ "{}TLLL\#"{}}}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ \textcolor{comment}{//\#define\ ENABLE\_CARTON\_JAMMING\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*IZJ11\#"{}}}
+\DoxyCodeLine{00336\ \textcolor{comment}{//\#define\ DISSABLE\_CARTON\_JAMMING\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*IZJ00\#"{}}}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00338\ \textcolor{comment}{//\#define\ ENABLE\_REJECTION\_MISMATCH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*1TRJ1\#"{}}}
+\DoxyCodeLine{00339\ \textcolor{comment}{//\#define\ DISSABLE\_REJECTION\_MISMATCH\ \ \ \ \ \ \ \ \ \ \ \ \ "{}*1TRJ0\#"{}}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \textcolor{comment}{//\#define\ CONTINUOUS\_CARTON\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}Z4FF\#"{}}}
+\DoxyCodeLine{00342\ \textcolor{comment}{//\#define\ CONTINUOUS\_CARTON\_DISSABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}Z400\#"{}}}
+\DoxyCodeLine{00343\ \textcolor{comment}{//\#define\ CONTINUOUS\_CARTON\_TEACH\_ENABLE\ \ \ \ \ \ \ \ \ \ "{}Z444\#"{}}}
+\DoxyCodeLine{00344\ \textcolor{comment}{//\#define\ CONTINUOUS\_CARTON\_TEACH\_DISSABLE\ \ \ \ \ \ \ \ "{}Z4TD\#"{}}}
+\DoxyCodeLine{00345\ \textcolor{comment}{//\#define\ CONTINUOUS\_CARTON\_RISING\_EDGE\ \ \ \ \ \ \ \ \ \ \ "{}TSFF\#"{}}}
+\DoxyCodeLine{00346\ \textcolor{comment}{//\#define\ CONTINUOUS\_CARTON\_FALLING\_EDGE\ \ \ \ \ \ \ \ \ \ "{}TS00\#"{}}}
+\DoxyCodeLine{00347\ \textcolor{comment}{//\#define\ CONTINUOUS\_CARTON\_TOLERANCE\ \ \ \ \ \ \ \ \ \ \ \ \ "{}*FU"{}}}
+\DoxyCodeLine{00348\ \textcolor{comment}{//\#define\ CONTINUOUS\_CARTON\_SET\_SIZE\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*AU"{}}}
+\DoxyCodeLine{00349\ \textcolor{comment}{//\#define\ CONTINUOUS\_CARTON\_GET\_SIZE\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*WU"{}}}
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00351\ \textcolor{comment}{//\#define\ PRODUCT\_SENSOR\_TO\_REJECTION\_SENSOR\_DISTANCE\ "{}*1s"{}}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00354\ \textcolor{comment}{//\#define\ DISABLE\_PLC\_SERVICE\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0SERT\#"{}}}
+\DoxyCodeLine{00355\ \textcolor{comment}{//\#define\ ENABLE\_PLC\_SERVICE\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*0SERF\#"{}}}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00358\ \textcolor{comment}{//\#define\ IO\_ON\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*po1"{}}}
+\DoxyCodeLine{00359\ \textcolor{comment}{//\#define\ IO\_OFF\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*po0"{}}}
+\DoxyCodeLine{00361\ \textcolor{comment}{//\#define\ START\_INPUT\_SCAN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*1ZIP1\#"{}}}
+\DoxyCodeLine{00362\ \textcolor{comment}{//\#define\ STOP\_INPUT\_SCAN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*1ZIP0\#"{}}}
+\DoxyCodeLine{00363\ \textcolor{comment}{//\#define\ INPUT\_SCAN\_DATA\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*1Z"{}}}
+\DoxyCodeLine{00365\ \textcolor{comment}{//\#define\ CAM\_LIVE\_ON\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}Nddd\#"{}}}
+\DoxyCodeLine{00366\ \textcolor{comment}{//\#define\ NO\_OF\_CAMERA\_CONFIGURED1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'C'}}
+\DoxyCodeLine{00367\ \textcolor{comment}{//\#define\ NO\_OF\_CAMERA\_CONFIGURED2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}N"{}}}
+\DoxyCodeLine{00368\ }
+\DoxyCodeLine{00370\ \textcolor{comment}{//\#define\ RESULT\_CMD\_PC\_TO\_SDIO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'R'}}
+\DoxyCodeLine{00371\ \textcolor{comment}{//\#define\ RESULT\_CMD\_SDIO\_TO\_PC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'r'}}
+\DoxyCodeLine{00372\ \textcolor{comment}{//\#define\ TRIGGER\_ID\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'E'}}
+\DoxyCodeLine{00373\ \textcolor{comment}{//\#define\ ACCEPT\_JOB\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}F\#"{}}}
+\DoxyCodeLine{00374\ \textcolor{comment}{//\#define\ REJECT\_JOB\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}0\#"{}}}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00377\ \textcolor{comment}{//\#define\ GET\_JOB\_TRIGGERED\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'U'}}
+\DoxyCodeLine{00378\ \textcolor{comment}{//\#define\ GET\_LOAD\_SENSOR\_S1\_TRIGGER\_COUNT\ \ \ \ \ \ \ \ 's'}}
+\DoxyCodeLine{00379\ \textcolor{comment}{//\#define\ GET\_LOAD\_SENSOR\_S2\_TRIGGER\_COUNT\ \ \ \ \ \ \ \ 'r'}}
+\DoxyCodeLine{00380\ \textcolor{comment}{//\#define\ GET\_JOB\_ACCEPTED\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'c'}}
+\DoxyCodeLine{00381\ \textcolor{comment}{//\#define\ GET\_JOB\_REJECTED\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'd'}}
+\DoxyCodeLine{00382\ \textcolor{comment}{//\#define\ GET\_JOB\_RESULT\_MISSED\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ 'f'}}
+\DoxyCodeLine{00383\ \textcolor{comment}{//\#define\ GET\_JOB\_GAP\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ '\&'}}
+\DoxyCodeLine{00384\ \textcolor{comment}{//\#define\ GET\_JOB\_REJECTION\_SENSOR\_COUNT\ \ \ \ \ \ \ \ \ \ '@'}}
+\DoxyCodeLine{00385\ \textcolor{comment}{//\#define\ GET\_JOB\_UV\_SENSOR\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ '!'}}
+\DoxyCodeLine{00386\ }
+\DoxyCodeLine{00388\ \textcolor{comment}{//\#define\ CAMERA\_TRIGGER\_IN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*CIM"{}}}
+\DoxyCodeLine{00389\ \textcolor{comment}{//\#define\ VERIFY\_TRIGGER\_IN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*VIR"{}}}
+\DoxyCodeLine{00390\ \textcolor{comment}{//\#define\ VERIFY\_UV\_IN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*UIV"{}}}
+\DoxyCodeLine{00391\ \textcolor{comment}{//\#define\ LOAD\_CELL\_IN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*WI"{}}}
+\DoxyCodeLine{00392\ \textcolor{comment}{//\#define\ LOAD\_CELL1\_IN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}S"{}}}
+\DoxyCodeLine{00393\ \textcolor{comment}{//\#define\ LOAD\_CELL2\_IN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}R"{}}}
+\DoxyCodeLine{00394\ \textcolor{comment}{//\#define\ REJECTION\_SENSOR\_COMBO\_MODE\_TRIGGER\_IN\ \ "{}*RIS1"{}}}
+\DoxyCodeLine{00395\ \textcolor{comment}{//\#define\ REJECTION\_SENSOR\_ENCODER\_MODE\_TRIGGER\_IN\ "{}*RIJ1"{}}}
+\DoxyCodeLine{00396\ \textcolor{comment}{//\#define\ ENSURA\_REJECTION\_SENSOR\_TRIGGER\_IN\ \ \ \ \ \ "{}*BIF1"{}}}
+\DoxyCodeLine{00397\ \textcolor{comment}{//\#define\ CAMERA\_INPUT2\_TRIGGER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*CIM2"{}}}
+\DoxyCodeLine{00398\ \textcolor{comment}{//\#define\ ALARM\_TRIGGER\_IN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*AIM"{}}}
+\DoxyCodeLine{00399\ \textcolor{comment}{//\#define\ CLOCK\_TRIGGER\_IN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*CIS"{}}}
+\DoxyCodeLine{00400\ \textcolor{comment}{//\#define\ CARTON\_JAM\_TRIGGER\_IN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*CIJ"{}}}
+\DoxyCodeLine{00401\ \textcolor{comment}{//\#define\ REJECTION\_MISMATCH\_TRIGGER\_IN\ \ \ \ \ \ \ \ \ \ \ "{}*SIR"{}}}
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00404\ \textcolor{comment}{//\#define\ HBM\_RESULT\_LOAD\_CELL\_SDIO\_TO\_PC\ \ \ \ \ \ \ \ \ '<'}}
+\DoxyCodeLine{00405\ \textcolor{comment}{//\#define\ HBM\_WEIGHT\_CONFIGURATION\_COMMAND\ \ \ \ \ \ \ \ 'L'}}
+\DoxyCodeLine{00406\ \textcolor{comment}{//\#define\ UPPER\_WEIGHT\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}U"{}}}
+\DoxyCodeLine{00407\ \textcolor{comment}{//\#define\ LOWER\_WEIGHT\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}L"{}}}
+\DoxyCodeLine{00408\ \textcolor{comment}{//\#define\ AVERAGE\_WEIGHT\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}A"{}}}
+\DoxyCodeLine{00409\ \textcolor{comment}{//\#define\ TARGET\_WEIGHT\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}T"{}}}
+\DoxyCodeLine{00410\ \textcolor{comment}{//\#define\ NUMBER\_OF\_SAMPLES\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}S"{}}}
+\DoxyCodeLine{00411\ \textcolor{comment}{//\#define\ DYNAMIC\_COMPENSATION\_FACTOR\_ID\ \ \ \ \ \ \ \ \ \ "{}F"{}}}
+\DoxyCodeLine{00412\ \textcolor{comment}{//\#define\ DYNAMIC\_COMPENSATION\_RANGE\_ID\ \ \ \ \ \ \ \ \ \ \ "{}R"{}}}
+\DoxyCodeLine{00413\ \textcolor{comment}{//\#define\ NOMINAL\_WEIGHT\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}N"{}}}
+\DoxyCodeLine{00414\ \textcolor{comment}{//\#define\ CARTON\_WIDTH\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}0"{}}}
+\DoxyCodeLine{00415\ \textcolor{comment}{//\#define\ ASF\_SET\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}1"{}}}
+\DoxyCodeLine{00416\ \textcolor{comment}{//\#define\ ICR\_SET\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}2"{}}}
+\DoxyCodeLine{00417\ \textcolor{comment}{//\#define\ FMD\_SET\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}3"{}}}
+\DoxyCodeLine{00418\ \textcolor{comment}{//\#define\ HSM\_SET\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}4"{}}}
+\DoxyCodeLine{00419\ \textcolor{comment}{//\#define\ ASF\_GET\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}5"{}}}
+\DoxyCodeLine{00420\ \textcolor{comment}{//\#define\ ICR\_GET\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}6"{}}}
+\DoxyCodeLine{00421\ \textcolor{comment}{//\#define\ FMD\_GET\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}7"{}}}
+\DoxyCodeLine{00422\ \textcolor{comment}{//\#define\ HSM\_GET\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}8"{}}}
+\DoxyCodeLine{00423\ \textcolor{comment}{//\#define\ CMD\_TARING\_HBM\_WLTAR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*WLTAR\#"{}}}
+\DoxyCodeLine{00424\ \textcolor{comment}{//\#define\ CMD\_TARING\_HBM\_XLTAR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*XLTAR\#"{}}}
+\DoxyCodeLine{00425\ \textcolor{comment}{//\#define\ VIPOTEC\_RESULT\_LOAD\_CELL\_SDIO\_TO\_PC\ \ \ \ \ '|'}}
+\DoxyCodeLine{00426\ \textcolor{comment}{//\#define\ VIPOTEC\_WEIGHT\_CONFIGURATION\_COMMAND\ \ \ \ 'W'}}
+\DoxyCodeLine{00427\ \textcolor{comment}{//\#define\ CMD\_TARING\_VIPOTEC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}T"{}\ \ \ \ \ \ \ //\ +\ count\ (5000)}}
+\DoxyCodeLine{00428\ \textcolor{comment}{//\#define\ CMD\_STATIC\_HBM\_WEIGHT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*MLSV?\#"{}}}
+\DoxyCodeLine{00429\ \textcolor{comment}{//\#define\ CMD\_DYNAMIC\_HBM\_WEIGHT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*LLAVG\#"{}}}
+\DoxyCodeLine{00430\ \textcolor{comment}{//\#define\ CMD\_GET\_DYNAMIC\_VIPOTEC\_WEIGHT\ \ \ \ \ \ \ \ \ \ "{}*GW123\#"{}}}
+\DoxyCodeLine{00431\ \textcolor{comment}{//\#define\ CMD\_GET\_STATIC\_VIPOTEC\_WEIGHT\ \ \ \ \ \ \ \ \ \ \ "{}w"{}\ \ \ \ \ \ \ //\ +\ count\ (5000)}}
+\DoxyCodeLine{00432\ \textcolor{comment}{//\#define\ CMD\_CALIBRATE\_WEIGHT\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*CLALW\#"{}}}
+\DoxyCodeLine{00433\ \textcolor{comment}{//\#define\ CMD\_LOADCELL\_VERSION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*BLIDN\#"{}}}
+\DoxyCodeLine{00434\ \textcolor{comment}{//\#define\ CMD\_SET\_PASSWORD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*PLSWD\#"{}}}
+\DoxyCodeLine{00435\ \textcolor{comment}{//\#define\ CMD\_SET\_UNIT\_MEASURMENT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*ELNUG\#"{}}}
+\DoxyCodeLine{00436\ \textcolor{comment}{//\#define\ CMD\_INPUT\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*ILMD0\#"{}}}
+\DoxyCodeLine{00437\ \textcolor{comment}{//\#define\ CMD\_SET\_COEFFICIENT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*OLCOF\#"{}}}
+\DoxyCodeLine{00438\ \textcolor{comment}{//\#define\ CMD\_SET\_DECIMAL\_FORMAT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*GLDEC\#"{}}}
+\DoxyCodeLine{00439\ \textcolor{comment}{//\#define\ CMD\_FACTORY\_SETTINGS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*DLTD0\#"{}}}
+\DoxyCodeLine{00440\ \textcolor{comment}{//\#define\ CMD\_HBM\_SAVE\_EEPROM\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*DLTD1\#"{}}}
+\DoxyCodeLine{00441\ \textcolor{comment}{//\#define\ CMD\_DEAD\_WEIGHT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*ZLDWT\#"{}}}
+\DoxyCodeLine{00442\ \textcolor{comment}{//\#define\ CMD\_CALIBRATE\_LOAD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*YLDWT\#"{}}}
+\DoxyCodeLine{00443\ \textcolor{comment}{//\#define\ CMD\_HBM\_SET\_BAUDRATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*QLBDR\#"{}}}
+\DoxyCodeLine{00444\ \textcolor{comment}{//\#define\ CMD\_VIPOTEC\_FILTER\_COEFFICENT\ \ \ \ \ \ \ \ \ \ \ "{}*QW"{}\ \ \ \ //\ +\ count(000.000\ to\ 000.996)}}
+\DoxyCodeLine{00445\ \textcolor{comment}{//\#define\ CMD\_VIPOTEC\_FREQUENCE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*FW"{}\ \ \ \ //\ +\ count(000.167\ to\ 236.438)}}
+\DoxyCodeLine{00446\ \textcolor{comment}{//\#define\ CMD\_VIPOTEC\_RING\_BUFFER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}R"{}\ \ \ \ \ \ //\ +\ count(1\ to\ 1000)}}
+\DoxyCodeLine{00447\ \textcolor{comment}{//\#define\ CMD\_VIPOTEC\_SAVE\_EEPROM\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*SW123\#"{}}}
+\DoxyCodeLine{00448\ \textcolor{comment}{//\#define\ CMD\_VIPOTEC\_AUTO\_ZERO\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ "{}J"{}\ \ \ \ //\ 0\ to\ 1}}
+\DoxyCodeLine{00449\ \textcolor{comment}{//\#define\ CMD\_VIPOTEC\_AUTO\_ZERO\_PARAMETERS\ \ \ \ \ \ \ \ "{}*YW"{}\ \ \ \ //\ +\ <band\ time>,<trap\ edge>\ count(1\ to\ 500),count(0.1\ to\ 9.9)}}
+\DoxyCodeLine{00450\ }
+\DoxyCodeLine{00451\ \textcolor{comment}{//\#define\ CARTON\_WIDTH\_WRT\_TIME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 'C'}}
+\DoxyCodeLine{00452\ \textcolor{comment}{//\#define\ CARTON\_WRT\_TIME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*CW"{}}}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00455\ \textcolor{comment}{//\#define\ HBM\_WEIGHCELL\_OPERATION\_ERROR\ \ \ \ \ \ \ \ \ \ \ "{}*<L?\#"{}}}
+\DoxyCodeLine{00456\ \textcolor{comment}{//\#define\ WIPOTEC\_WEIGHCELL\_OPERATION\_ERROR\ \ \ \ \ \ \ "{}*|WE"{}}}
+\DoxyCodeLine{00457\ }
+\DoxyCodeLine{00458\ \textcolor{comment}{//\#define\ WIPOTEC\_WEIGHCELL\_SAVE\_EEPROM\_SUCCESS\ \ \ "{}*|WE00\#"{}}}
+\DoxyCodeLine{00459\ }
+\DoxyCodeLine{00460\ \textcolor{comment}{//\#define\ WEIGHCELL\_OPERATION\_SUCCESS\ \ \ \ \ \ \ \ \ \ \ \ \ "{}*<L0\#"{}}}
+\DoxyCodeLine{00461\ \textcolor{comment}{//\#define\ WEIGHCELL\_DC\_RAW\_DATA\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*<L|"{}}}
+\DoxyCodeLine{00462\ \textcolor{comment}{//\#define\ WEIGHCELL\_RESULT\_POS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*<L+"{}}}
+\DoxyCodeLine{00463\ \textcolor{comment}{//\#define\ WEIGHCELL\_RESULT\_NEG\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*<L-\/"{}}}
+\DoxyCodeLine{00464\ \textcolor{comment}{//\#define\ WEIGHCELL\_RESULT\_SPACE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*<L\ "{}}}
+\DoxyCodeLine{00465\ \textcolor{comment}{//\#define\ WIPOTEC\_WEIGHCELL\_RESULT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*|W"{}}}
+\DoxyCodeLine{00466\ \textcolor{comment}{//\#define\ WEIGHCELL\_DC\_WEIGHT\_ERROR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}*<L\$"{}}}
+\DoxyCodeLine{00467\ }
+\DoxyCodeLine{00469\ \textcolor{comment}{//\#define\ ASF\_SET\_VALUE\_STATIC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 9}}
+\DoxyCodeLine{00470\ \textcolor{comment}{//\#define\ ASF\_SET\_VALUE\_DYNAMIC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 6}}
+\DoxyCodeLine{00471\ \textcolor{comment}{//\#define\ ICR\_SET\_VALUE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{00472\ \textcolor{comment}{//\#define\ FMD\_SET\_VALUE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1}}
+\DoxyCodeLine{00473\ \textcolor{comment}{//\#define\ HSM\_SET\_VALUE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{00474\ \textcolor{comment}{//\#define\ DEF\_DYNAMIC\_COMP\_RANGE\_SET\_VALUE\ \ \ \ \ \ \ \ 50}}
+\DoxyCodeLine{00475\ \textcolor{comment}{//\#define\ DEF\_DYNAMIC\_COMP\_FACTOR\_SET\_VALUE\ \ \ \ \ \ \ 100000}}
+\DoxyCodeLine{00476\ }
+\DoxyCodeLine{00477\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ COMMANDS\_H}}
+\DoxyCodeLine{00478\ }
+
+\end{DoxyCode}

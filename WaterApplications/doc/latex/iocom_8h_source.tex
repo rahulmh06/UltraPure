@@ -1,0 +1,57 @@
+\doxysection{iocom.\+h}
+\hypertarget{iocom_8h_source}{}\label{iocom_8h_source}\index{include/SDIO/iocom.h@{include/SDIO/iocom.h}}
+\mbox{\hyperlink{iocom_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IOCOM\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IOCOM\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../include/shairedlib\_global.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespace_i_o_com}{IOCom}}}
+\DoxyCodeLine{00008\ \{}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{comment}{//query\ -\/>}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ "{}HVER"{}\ -\/>\ hardware\ version}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ "{}SVER"{}\ -\/>\ software\ version}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ "{}MDLN"{}\ -\/>\ model\ no}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ "{}SRNO"{}\ -\/>\ serial\ no}}
+\DoxyCodeLine{00015\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_com_abab70409f1ba29ae4f1f55c2f19d6600}{get\_sys\_info}}(std::string\ query);}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ "{}MDLN"{}\ -\/>\ model\ no}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ "{}SRNO"{}\ -\/>\ serial\ no}}
+\DoxyCodeLine{00018\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_com_adf46e8d38e7ea427e65194b17e349a53}{set\_sys\_info}}(std::string\ infoType,\ std::string\ info);}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_com_ac36f3cc7844fb07eb27c2032bba348b8}{get\_port\_list}}(std::string\ \&infoType);}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_com_a9ada2f786403930a680e6c82529d586b}{enable\_digital\_output}}(\textcolor{keywordtype}{int}\ ioID);}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ extern\ "{}C"{}\ SHAIREDLIBSHARED\_EXPORT\ void\ set\_type2\_output(std::string\ type,\ int\ ioID);}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ extern\ "{}C"{}\ SHAIREDLIBSHARED\_EXPORT\ void\ set\_type2\_timing(std::string\ type,\ int\ val);}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ extern\ "{}C"{}\ SHAIREDLIBSHARED\_EXPORT\ void\ set\_type2\_input(std::string\ input,\ int\ val);}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ extern\ "{}C"{}\ SHAIREDLIBSHARED\_EXPORT\ void\ set\_type2\_system(std::string\ enable);}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ extern\ "{}C"{}\ SHAIREDLIBSHARED\_EXPORT\ void\ enable\_uvfb\_detection(int\ fbID);}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ extern\ "{}C"{}\ SHAIREDLIBSHARED\_EXPORT\ void\ enable\_leak\_detector(int\ senceId);}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{comment}{//calLvl\ -\/>}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ "{}min"{}\ \%}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ "{}max"{}\ \%}}
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ "{}start"{}\ \%}}
+\DoxyCodeLine{00040\ \textcolor{comment}{//\ "{}liters"{}}}
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ "{}empty"{}\ count}}
+\DoxyCodeLine{00042\ \textcolor{comment}{//\ "{}full"{}\ count}}
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ extern\ "{}C"{}\ SHAIREDLIBSHARED\_EXPORT\ void\ calibrate\_level(std::string\ calLvl,\ unsigned\ int\ val);}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{comment}{//\ extern\ "{}C"{}\ SHAIREDLIBSHARED\_EXPORT\ void\ enable\_level\_measurement(bool\ enable);}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ extern\ "{}C"{}\ SHAIREDLIBSHARED\_EXPORT\ void\ enable\_cell(int\ cellID);}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ IOCOM\_H}}
+
+\end{DoxyCode}

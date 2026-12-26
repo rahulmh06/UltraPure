@@ -1,0 +1,122 @@
+\doxysection{fwd.\+h}
+\hypertarget{fwd_8h_source}{}\label{fwd_8h_source}\index{settingsAdapter/ss/fwd.h@{settingsAdapter/ss/fwd.h}}
+\mbox{\hyperlink{fwd_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ fwd.h:\ forward\ declarations/defines}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#if\ !defined(SS\_FWD\_H)}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ SS\_FWD\_H}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#if\ \_MSC\_VER\ >\ 1000}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_MSC\_VER\ >\ 1000}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ts_8h}{ss/ts.h}}"{}}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#include\ <typeinfo>}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#undef\ UNICODE}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#undef\ \_UNICODE}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#if\ defined(\_UNICODE)\ ||\ defined(UNICODE)}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#ifndef\ SETTING\_CHAR}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ SS\_USE\_UNICODE}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ SETTING\_CHAR\ wchar\_t}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00042\ \textcolor{comment}{//\ even\ if\ your\ app\ is\ unicode,\ you\ can\ use\ the\ settings\ to\ be\ ASCII}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ if\ you've\ defined\ SETTING\_CHAR,\ and\ you're\ app\ is\ unicode,}}
+\DoxyCodeLine{00045\ \textcolor{comment}{//\ if\ you\ want\ this\ library\ to\ use\ Unicode,\ you'll\ have\ to\ \#define\ SS\_USE\_UNICODE}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#ifndef\ SETTING\_CHAR}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ SETTING\_CHAR\ char}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ SS\_DONT\_USE\_BOOST}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#ifndef\ SS\_DONT\_USE\_BOOST}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ SS\_USE\_BOOST\_ENUM}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{}
+\DoxyCodeLine{00060\ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{fwd_8h_a4ade260a2c17153fd33d040adb6ef177}{SETTING\_CHAR}}\ \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\_t}};}
+\DoxyCodeLine{00061\ \textcolor{keyword}{typedef}\ std::basic\_string<char\_t>\ \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}};}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \textcolor{keyword}{typedef}\ std::basic\_istringstream<char\_t>\ \mbox{\hyperlink{namespacess_a784fb7860cd0a7951a45fdfeded4a52e}{istringstream}};}
+\DoxyCodeLine{00064\ \textcolor{keyword}{typedef}\ std::basic\_ostringstream<char\_t>\ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ostringstream}};}
+\DoxyCodeLine{00065\ \textcolor{keyword}{typedef}\ std::basic\_stringstream<char\_t>\ \mbox{\hyperlink{namespacess_a2fe2c3c3d56376d5e7a983f4bf3a268a}{stringstream}};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{keyword}{typedef}\ std::basic\_ifstream<char\_t>\ \mbox{\hyperlink{namespacess_acd93a6809be2076c9bb08dcbea6ce952}{ifstream}};}
+\DoxyCodeLine{00068\ \textcolor{keyword}{typedef}\ std::basic\_ofstream<char\_t>\ \mbox{\hyperlink{namespacess_afe921822861bb669e3a74acffa011142}{ofstream}};}
+\DoxyCodeLine{00069\ \textcolor{keyword}{typedef}\ std::basic\_fstream<char\_t>\ \mbox{\hyperlink{namespacess_a17b38e39518ad4901099c1e4017f2c79}{fstream}};}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{comment}{//\ forward\ declaration}}
+\DoxyCodeLine{00073\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classss_1_1setting__storage}{setting\_storage}};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{keyword}{typedef}\ void\ (*\mbox{\hyperlink{namespacess_a986942db4bc1b30355e8458addc134df}{error\_handler\_func}})(int,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{comment}{//\ in\ case\ for\ a\ type\ we\ don't\ know\ its\ real\ underlying\ type\ for\ sure,\ we'll\ consider\ it\ variant}}
+\DoxyCodeLine{00078\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structss_1_1variant}{variant}}\ \{\};}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structss_1_1typeinfo_a29c7ad73d05fc22e004e1b299a22ac80}{typeinfo}}\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{structss_1_1typeinfo_a29c7ad73d05fc22e004e1b299a22ac80}{typeinfo}}(\textcolor{keyword}{const}\ std::type\_info\&\ val)\ :\ \mbox{\hyperlink{structss_1_1typeinfo_a2a0e1b017a6290ad4dc16b2e4b8828a1}{raw\_type}}(const\_cast<std::type\_info\ *>(\&val))}
+\DoxyCodeLine{00083\ \ \ \ \ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \}}
+\DoxyCodeLine{00085\ \ \ \ \ \mbox{\hyperlink{structss_1_1typeinfo_a1fd277fa824063c230e4945c64a7a6c1}{typeinfo}}()\ :\ \mbox{\hyperlink{structss_1_1typeinfo_a2a0e1b017a6290ad4dc16b2e4b8828a1}{raw\_type}}(0)}
+\DoxyCodeLine{00086\ \ \ \ \ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \}}
+\DoxyCodeLine{00088\ \ \ \ \ std::type\_info\ *\mbox{\hyperlink{structss_1_1typeinfo_a2a0e1b017a6290ad4dc16b2e4b8828a1}{raw\_type}};}
+\DoxyCodeLine{00089\ \};}
+\DoxyCodeLine{00090\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacess_a249fd96857ec4cb4d4ae6c6bbdd72422}{operator==}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ a,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ b)}
+\DoxyCodeLine{00091\ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordflow}{return}\ a.\mbox{\hyperlink{structss_1_1typeinfo_a2a0e1b017a6290ad4dc16b2e4b8828a1}{raw\_type}}\ ==\ b.\mbox{\hyperlink{structss_1_1typeinfo_a2a0e1b017a6290ad4dc16b2e4b8828a1}{raw\_type}};}
+\DoxyCodeLine{00093\ \}}
+\DoxyCodeLine{00094\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacess_a47865768b3f6b63b8dc1bacaab21cc38}{operator!=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ a,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ b)}
+\DoxyCodeLine{00095\ \{}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordflow}{return}\ !(a\ ==\ b);}
+\DoxyCodeLine{00097\ \}}
+\DoxyCodeLine{00098\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacess_a8dc2d8a51b3a2d1733d3ba31de62dd18}{operator<}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ a,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ b)}
+\DoxyCodeLine{00099\ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordflow}{return}\ a.\mbox{\hyperlink{structss_1_1typeinfo_a2a0e1b017a6290ad4dc16b2e4b8828a1}{raw\_type}}-\/>before(*(b.\mbox{\hyperlink{structss_1_1typeinfo_a2a0e1b017a6290ad4dc16b2e4b8828a1}{raw\_type}}))\ >\ 0;}
+\DoxyCodeLine{00101\ \}}
+\DoxyCodeLine{00102\ \}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{error_8h}{ss/error.h}}"{}}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{util_8h}{ss/util.h}}"{}}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{comment}{//\ for\ string\ errors}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#ifdef\ SS\_USE\_UNICODE}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ TTEXT(x)\ \ \ \ \ \ L\ \#\#\ x}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ TTEXT(x)\ x}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{comment}{/*MODIFIED\ -\/\ COmmented*/}}
+\DoxyCodeLine{00116\ \textcolor{comment}{//\#include\ <tchar.h>}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

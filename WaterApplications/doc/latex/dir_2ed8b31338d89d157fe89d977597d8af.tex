@@ -1,0 +1,144 @@
+\doxysection{settings\+Adapter/encode\+\_\+decode Directory Reference}
+\hypertarget{dir_2ed8b31338d89d157fe89d977597d8af}{}\label{dir_2ed8b31338d89d157fe89d977597d8af}\index{settingsAdapter/encode\_decode Directory Reference@{settingsAdapter/encode\_decode Directory Reference}}
+Directory dependency graph for encode\+\_\+decode\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=196pt]{dir_2ed8b31338d89d157fe89d977597d8af_dep}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Files}
+\begin{DoxyCompactItemize}
+\item 
+file \mbox{\hyperlink{_base64_8cpp}{Base64.\+cpp}}
+\item 
+file \mbox{\hyperlink{_base64_8h}{Base64.\+h}}
+\item 
+file \mbox{\hyperlink{cl_8cpp}{cl.\+cpp}}
+\item 
+file \mbox{\hyperlink{encrypt_8h}{encrypt.\+h}}
+\item 
+file \mbox{\hyperlink{settings_adapter_2encode__decode_2main_8cpp}{main.\+cpp}}
+\item 
+file \mbox{\hyperlink{main__vigenere_8cpp}{main\+\_\+vigenere.\+cpp}}
+\item 
+file \mbox{\hyperlink{vigenere_8h}{vigenere.\+h}}
+\item 
+file \mbox{\hyperlink{wrapper_8py}{wrapper.\+py}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A very simple standalone C++ module (API) to obfuscate/deobfuscate strings based on B64 and Vigenere ciper (symmetric cipher).
+
+{\bfseries{DISCLAIMER\+: This encryption is NOT secure and can be used as a "{}cheap way"{} to obfuscate some messages in a communication channel. If you need a solid and unbreakable encryption, please use a widely adopted standard and well researched cipher like AES-\/\+GCM.}} You can find more information there\+: \href{https://github.com/pyca/cryptography}{\texttt{ pyca}}.
+
+It works as follows\+:
+
+
+\begin{DoxyItemize}
+\item Alice encodes in base64 the message, then uses the Vigenere private key to encrypt the message.
+\item The encrypted message is sent through an unsecured channel.
+\item Bob gets the message and decrypts it with the Vigenere private key. He then decodes it with base64.
+\end{DoxyItemize}
+
+Diagram summary\+: \DoxyHorRuler{0}
+ {\bfseries{Message -\/\texorpdfstring{$>$}{>} B64 ENCODE -\/\texorpdfstring{$>$}{>} VIGENERE ENCRYPT -\/\texorpdfstring{$>$}{>} encrypted message -\/\texorpdfstring{$>$}{>} VIGENERE DECRYPT -\/\texorpdfstring{$>$}{>} B64 DECODE -\/\texorpdfstring{$>$}{>} Message}} \DoxyHorRuler{0}
+
+
+The reason why we apply b64 encode BEFORE Vigenere is because it\textquotesingle{}s very easy for somebody to apply a b64 decode and see about the structure of the message. For example, if we send {\ttfamily \{"{}hello"{}\+:123\}}, an attacker can sniff the message, b64 decode the message and get {\ttfamily \{"{}qsggn"{}\+:ygf\}}. Of course the attacker still needs the Vigenere cipher key, but at least, he can get a pretty clear idea that JSON format messages are sent in the communication channel. The way to avoid this is to encode first in b64 then encrypt it with the Vigenere key. If the attacker tries to b64 decode first, it will see a random string of weird characters.\hypertarget{README.md_autotoc_md1}{}\doxysubsection{\texorpdfstring{API}{API}}\label{README.md_autotoc_md1}
+\hypertarget{README.md_autotoc_md2}{}\doxysubsubsection{\texorpdfstring{C++}{C++}}\label{README.md_autotoc_md2}
+
+\begin{DoxyItemize}
+\item {\bfseries{Encrypt message}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ ++}
+\DoxyCodeLine{std::string\ \mbox{\hyperlink{encrypt_8h_a4ad91f5f9a7a9c94f01f6d8d06be8ad5}{encrypt}}(std::string\&\ msg,\ std::string\&\ \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}})}
+
+\end{DoxyCode}
+
+\item {\bfseries{Decrypt message}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ ++}
+\DoxyCodeLine{std::string\ \mbox{\hyperlink{encrypt_8h_ab31a504b514aa092b18c8804f0b972ea}{decrypt}}(std::string\&\ encrypted\_msg,\ std::string\&\ \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}})}
+
+\end{DoxyCode}
+
+\end{DoxyItemize}\hypertarget{README.md_autotoc_md3}{}\doxysubsubsection{\texorpdfstring{Python}{Python}}\label{README.md_autotoc_md3}
+
+\begin{DoxyItemize}
+\item {\bfseries{Encrypt message}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{namespacewrapper_a294c39c8935bed2b1dc042484ed615c9}{wrapper.encrypt}}(message,\ key):\ returns\ encrypted\ message}
+
+\end{DoxyCode}
+
+\item {\bfseries{Decrypt message}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{namespacewrapper_a910e0d0d85e460800f4b32f884cc0878}{wrapper.decrypt}}(encrypted\_message,\ key):\ returns\ decrypted\ message}
+
+\end{DoxyCode}
+
+\end{DoxyItemize}\hypertarget{README.md_autotoc_md4}{}\doxysubsection{\texorpdfstring{Compilation and execution}{Compilation and execution}}\label{README.md_autotoc_md4}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{g++\ cl.cpp\ Base64.cpp}
+\DoxyCodeLine{./a.out\ "{}Hello\ world"{}\ MYPRIVATEKEY\ 0}
+
+\end{DoxyCode}
+
+
+The encrypted message is\+: {\ttfamily ttz9\+Jqx\+ZHBCl\+Ntu=}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./a.out\ ttz9JqxZHBClNtu=\ MYPRIVATEKEY\ 1}
+
+\end{DoxyCode}
+
+
+The decrypted message is {\ttfamily Hello world}.\hypertarget{README.md_autotoc_md5}{}\doxysubsection{\texorpdfstring{Python wrapper}{Python wrapper}}\label{README.md_autotoc_md5}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{g++\ cl.cpp\ Base64.cpp}
+\DoxyCodeLine{python3\ wrapper.py}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md6}{}\doxysubsection{\texorpdfstring{Example -\/ Encoding/\+Decoding JSON format}{Example -\/ Encoding/\+Decoding JSON format}}\label{README.md_autotoc_md6}
+\hypertarget{README.md_autotoc_md7}{}\doxysubsubsection{\texorpdfstring{Source code}{Source code}}\label{README.md_autotoc_md7}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ ++}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <ctype.h>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{encrypt_8h}{encrypt.h}}"{}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ \mbox{\hyperlink{settings_adapter_2encode__decode_2main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}}()\ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ std::string\ msg\ =\ "{}HELLO\ WORLD"{};}}
+\DoxyCodeLine{\ \ \ \ std::string\ msg\ =\ \textcolor{stringliteral}{"{}\{\(\backslash\)"{}id\(\backslash\)"{}:1,\(\backslash\)"{}method\(\backslash\)"{}:\(\backslash\)"{}service.subscribe\(\backslash\)"{},\(\backslash\)"{}params\(\backslash\)"{}:[\(\backslash\)"{}myapp/0.1c\(\backslash\)"{},\ null,\(\backslash\)"{}0.0.0.0\(\backslash\)"{},\(\backslash\)"{}80\(\backslash\)"{}]\}"{}};}
+\DoxyCodeLine{\ \ \ \ std::string\ \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}}\ =\ \textcolor{stringliteral}{"{}THISISMYKEY"{}};}
+\DoxyCodeLine{\ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}\ \ message\ to\ send:\ "{}}\ <<\ msg\ <<\ std::endl;}
+\DoxyCodeLine{\ \ \ \ std::string\ \mbox{\hyperlink{namespacewrapper_a9ca1843bc553243db51bc2a2f057d942}{encrypted\_msg}}\ =\ \mbox{\hyperlink{encrypt_8h_a4ad91f5f9a7a9c94f01f6d8d06be8ad5}{encrypt}}(msg,\ \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}});}
+\DoxyCodeLine{\ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}encrypted\ message:\ "{}}\ <<\ \mbox{\hyperlink{namespacewrapper_a9ca1843bc553243db51bc2a2f057d942}{encrypted\_msg}}\ <<\ std::endl;}
+\DoxyCodeLine{\ \ \ \ std::string\ decrypted\_msg\ =\ \mbox{\hyperlink{encrypt_8h_ab31a504b514aa092b18c8804f0b972ea}{decrypt}}(encrypted\_msg,\ \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}});}
+\DoxyCodeLine{\ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}decrypted\ message:\ "{}}\ <<\ decrypted\_msg\ <<\ std::endl;}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\hypertarget{README.md_autotoc_md8}{}\doxysubsubsection{\texorpdfstring{Output}{Output}}\label{README.md_autotoc_md8}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ message\ to\ send:\ \{"{}id"{}:1,"{}method"{}:"{}service.subscribe"{},"{}params"{}:["{}myapp/0.1c"{},\ null,"{}0.0.0.0"{},"{}80"{}]\}}
+\DoxyCodeLine{encrypted\ message:\ X5g7wjjTllj1ItCxShWUb77PKJsfP\ VNMAB7VtqaLCccGTr0ijkjxqw0IutQvXfSFK4OKo8cnpD1Lge0pdMCZf0fqQ8bjjFjkNn1h\ pBtdwNJD==}
+\DoxyCodeLine{decrypted\ message:\ \{"{}id"{}:1,"{}method"{}:"{}service.subscribe"{},"{}params"{}:["{}myapp/0.1c"{},\ null,"{}0.0.0.0"{},"{}80"{}]\}}
+
+\end{DoxyCode}
+ 

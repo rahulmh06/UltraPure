@@ -1,0 +1,21 @@
+<map id="build/Desktop_Qt_5_15_2_MSVC2019_64bit&#45;Debug/SysConfig/debug/moc_systeminfo.cpp" name="build/Desktop_Qt_5_15_2_MSVC2019_64bit&#45;Debug/SysConfig/debug/moc_systeminfo.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="158,5,326,80"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,136,74,163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,83,79,131,76,126,169,78"/>
+<area shape="rect" id="Node000003" href="$systeminfo_8h.html" title=" " alt="" coords="98,128,229,171"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,82,190,118,186,114,213,79"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="253,136,391,163"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="272,79,305,122,301,125,268,82"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="415,136,554,163"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="327,78,443,127,441,132,325,83"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="51,219,119,245"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="145,173,110,209,106,205,141,169"/>
+<area shape="rect" id="Node000005" href="$iosyscontrol_8h.html" title=" " alt="" coords="143,219,339,245"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="185,169,220,205,216,209,181,173"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="57,293,190,336"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="224,248,167,287,164,282,221,244"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="214,301,268,328"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="244,246,244,286,238,286,238,246"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="292,301,369,328"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="257,244,307,289,303,293,253,248"/>
+</map>

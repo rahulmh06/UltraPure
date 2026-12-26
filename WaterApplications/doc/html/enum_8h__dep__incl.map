@@ -1,0 +1,22 @@
+<map id="settingsAdapter/ss/enum.h" name="settingsAdapter/ss/enum.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="316,5,446,48"/>
+<area shape="rect" id="Node000002" href="$settings_adapter_2ss_2configuration_8h.html" title=" " alt="" coords="316,96,446,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="384,64,384,96,379,96,379,64"/>
+<area shape="rect" id="Node000003" href="$setting_8h.html" title=" " alt="" coords="214,187,344,229"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="348,151,304,188,301,184,344,147"/>
+<area shape="rect" id="Node000004" href="$configuration_8cpp.html" title=" " alt="" coords="5,277,155,320"/>
+<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="302,141,246,161,191,189,163,210,137,234,97,279,93,275,133,230,159,206,188,184,244,156,300,136"/>
+<area shape="rect" id="Node000005" href="$enum_8cpp.html" title=" " alt="" coords="179,277,309,320"/>
+<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="302,131,274,139,247,151,223,167,204,188,197,210,201,233,213,255,227,275,223,278,208,258,196,234,191,209,199,185,219,163,245,146,272,134,300,126"/>
+<area shape="rect" id="Node000006" href="$settingsadapter_8cpp.html" title=" " alt="" coords="334,277,498,320"/>
+<area shape="poly" id="edge11_Node000002_Node000006" title=" " alt="" coords="391,154,415,277,409,278,386,155"/>
+<area shape="rect" id="Node000007" href="$bulk__setting_8cpp.html" title=" " alt="" coords="419,187,565,229"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="421,146,468,184,464,188,417,151"/>
+<area shape="rect" id="Node000008" href="$defaults__holder_8cpp.html" title=" " alt="" coords="589,187,752,229"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="462,141,604,183,602,189,461,146"/>
+<area shape="rect" id="Node000009" href="$file__storage_8cpp.html" title=" " alt="" coords="777,187,919,229"/>
+<area shape="poly" id="edge10_Node000002_Node000009" title=" " alt="" coords="462,129,765,184,777,187,776,192,763,189,461,134"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="219,239,128,279,126,274,217,234"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="268,245,254,278,250,276,263,243"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="325,236,385,275,383,279,322,240"/>
+</map>

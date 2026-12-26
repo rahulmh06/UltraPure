@@ -1,0 +1,82 @@
+\doxysection{Base64 Class Reference}
+\hypertarget{class_base64}{}\label{class_base64}\index{Base64@{Base64}}
+
+
+{\ttfamily \#include $<$Base64.\+h$>$}
+
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static std\+::string \mbox{\hyperlink{class_base64_a46a35de9fb25cf1f5967aa18750681f2}{encode}} (const std\+::vector$<$ char $>$ \&data)
+\item 
+static std\+::vector$<$ char $>$ \mbox{\hyperlink{class_base64_ac855ee8e9d51cd7a344dd44fc12dbf60}{decode}} (const std\+::string \&data)
+\item 
+static std\+::string \mbox{\hyperlink{class_base64_a245c63b16ccf7d99d0f43f09fdd0b4a9}{encode\+From\+File}} (const std\+::string \&in\+File\+Name)
+\item 
+static void \mbox{\hyperlink{class_base64_a7a7ba72cab6b01a22c7f679c46512570}{decode\+To\+File}} (const std\+::string \&out\+File\+Name, const std\+::string \&encoded\+String)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_base64_ac855ee8e9d51cd7a344dd44fc12dbf60}\index{Base64@{Base64}!decode@{decode}}
+\index{decode@{decode}!Base64@{Base64}}
+\doxysubsubsection{\texorpdfstring{decode()}{decode()}}
+{\footnotesize\ttfamily \label{class_base64_ac855ee8e9d51cd7a344dd44fc12dbf60} 
+std\+::vector$<$ char $>$ Base64\+::decode (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_base64_ac855ee8e9d51cd7a344dd44fc12dbf60_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_base64_a7a7ba72cab6b01a22c7f679c46512570}\index{Base64@{Base64}!decodeToFile@{decodeToFile}}
+\index{decodeToFile@{decodeToFile}!Base64@{Base64}}
+\doxysubsubsection{\texorpdfstring{decodeToFile()}{decodeToFile()}}
+{\footnotesize\ttfamily \label{class_base64_a7a7ba72cab6b01a22c7f679c46512570} 
+void Base64\+::decode\+To\+File (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{out\+File\+Name}{, }\item[{const std\+::string \&}]{encoded\+String}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=315pt]{class_base64_a7a7ba72cab6b01a22c7f679c46512570_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_base64_a46a35de9fb25cf1f5967aa18750681f2}\index{Base64@{Base64}!encode@{encode}}
+\index{encode@{encode}!Base64@{Base64}}
+\doxysubsubsection{\texorpdfstring{encode()}{encode()}}
+{\footnotesize\ttfamily \label{class_base64_a46a35de9fb25cf1f5967aa18750681f2} 
+std\+::string Base64\+::encode (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ char $>$ \&}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_base64_a46a35de9fb25cf1f5967aa18750681f2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_base64_a245c63b16ccf7d99d0f43f09fdd0b4a9}\index{Base64@{Base64}!encodeFromFile@{encodeFromFile}}
+\index{encodeFromFile@{encodeFromFile}!Base64@{Base64}}
+\doxysubsubsection{\texorpdfstring{encodeFromFile()}{encodeFromFile()}}
+{\footnotesize\ttfamily \label{class_base64_a245c63b16ccf7d99d0f43f09fdd0b4a9} 
+std\+::string Base64\+::encode\+From\+File (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{in\+File\+Name}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=327pt]{class_base64_a245c63b16ccf7d99d0f43f09fdd0b4a9_cgraph}
+\end{center}
+\end{figure}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+settings\+Adapter/encode\+\_\+decode/\mbox{\hyperlink{_base64_8h}{Base64.\+h}}\item 
+settings\+Adapter/encode\+\_\+decode/\mbox{\hyperlink{_base64_8cpp}{Base64.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,6 @@
+<map id="dashboard::io_event_handler" name="dashboard::io_event_handler">
+<area shape="rect" id="Node000001" title=" " alt="" coords="203,21,341,64"/>
+<area shape="rect" id="Node000002" href="$classdashboard.html#a367d73a45d2436a2ff9d4403d8ff28aa" title=" " alt="" coords="5,29,155,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,45,155,45,155,40,187,40"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="113,16,101,10,80,8,60,10,49,15,47,20,52,27,47,30,41,21,45,11,59,5,80,3,103,5,115,12"/>
+</map>

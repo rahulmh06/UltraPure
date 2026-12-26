@@ -1,0 +1,7 @@
+<map id="CSerialInterface" name="CSerialInterface">
+<area shape="rect" id="Node000001" title=" " alt="" coords="61,96,176,123"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,13,75,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,49,109,94,105,98,61,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="98,5,299,48"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,61,133,97,129,94,166,57"/>
+</map>

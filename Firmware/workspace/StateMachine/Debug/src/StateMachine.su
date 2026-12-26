@@ -1,0 +1,4 @@
+../src/StateMachine.c:6:6:_SM_ExternalEvent	24	static
+../src/StateMachine.c:34:6:_SM_InternalEvent	24	static
+../src/StateMachine.c:44:6:_SM_StateEngine	24	static
+../src/StateMachine.c:88:6:_SM_StateEngineEx	40	static

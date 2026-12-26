@@ -1,0 +1,9 @@
+<map id="settingsAdapter/ss/setting.h" name="settingsAdapter/ss/setting.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="179,5,309,48"/>
+<area shape="rect" id="Node000002" href="$configuration_8cpp.html" title=" " alt="" coords="5,96,155,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,58,119,98,117,93,191,53"/>
+<area shape="rect" id="Node000003" href="$enum_8cpp.html" title=" " alt="" coords="179,96,309,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="247,64,247,96,241,96,241,64"/>
+<area shape="rect" id="Node000004" href="$settingsadapter_8cpp.html" title=" " alt="" coords="334,96,498,139"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="299,53,377,93,375,98,297,58"/>
+</map>

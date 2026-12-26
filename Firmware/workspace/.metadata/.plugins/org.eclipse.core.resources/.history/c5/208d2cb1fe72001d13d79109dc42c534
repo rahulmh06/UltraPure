@@ -1,0 +1,196 @@
+/*
+ * command_interface.c
+ *
+ *  Created on: 24-Mar-2021
+ *      Author: Rahul
+ */
+
+#include "Flow.h"
+#include "command_interface.h"
+#include "uart.h"
+#include "leak.h"
+#include "uvLight.h"
+#include "conductivity.h"
+#include "level.h"
+#include "PureWaterControl.h"
+#include "output_controller.h"
+
+volatile uint8_t vrProcessBuffer[MAX_MESSAGE_SIZE];
+
+
+void atoh(unsigned char *ascii_ptr, unsigned int *hex_val, int len)
+{
+	int i;
+
+	for(i = 0; i < (len / 2); i++)
+	{
+
+		*hex_val   = (*(ascii_ptr+(2*i)) <= '9') ? ((*(ascii_ptr+(2*i)) - '0') * 16 ) :  (((*(ascii_ptr+(2*i)) - 'A') + 10) << 4);
+		*hex_val  |= (*(ascii_ptr+(2*i)+1) <= '9') ? (*(ascii_ptr+(2*i)+1) - '0') :  (*(ascii_ptr+(2*i)+1) - 'A' + 10);
+
+		//        *(hex_ptr+i)   = (*(ascii_ptr+(2*i)) <= '9') ? ((*(ascii_ptr+(2*i)) - '0') * 16 ) :  (((*(ascii_ptr+(2*i)) - 'A') + 10) << 4);
+		//        *(hex_ptr+i)  |= (*(ascii_ptr+(2*i)+1) <= '9') ? (*(ascii_ptr+(2*i)+1) - '0') :  (*(ascii_ptr+(2*i)+1) - 'A' + 10);
+
+	}
+
+
+}
+
+void vTaskCmdInterface(void* pvParameters )
+{
+	/** Index for the loops */
+	unsigned int uiMsgIndex;
+	unsigned char ucRxChar;
+
+	unsigned char ascii_ptr[4];
+	unsigned int hex_val;
+
+	//Take the semaphore initially to ensure that the semaphore is empty
+	xSemaphoreTake(xSemaphoreRxUART,0);
+
+	while(1)
+	{
+		hex_val = 0;
+		//Take the counting semaphore from the UART Handler and process command one by one
+		xSemaphoreTake(xSemaphoreRxUART,portMAX_DELAY);
+		uiMsgIndex = 0;
+
+		do
+		{
+			// Receive the commands from Queue
+			if(pdPASS == xQueueReceive(xQueueUARTRxBuffer,&ucRxChar,50))
+			{
+				vrProcessBuffer[uiMsgIndex++] =  ucRxChar;
+			}
+			else
+			{
+				; // Queue full and timeout
+			}
+		}while(ucRxChar != MSG_END);  // check for End of Termination
+
+		/* Switch Structure for interpreting command given by PC*/
+		switch(vrProcessBuffer[1])
+		{
+		// alarm generated-----------
+		case 'A':
+
+			break;
+			/**************************************************/
+			//reset alarm--------------
+		case 'R':
+			ascii_ptr[0] = vrProcessBuffer[3];
+			ascii_ptr[1] = vrProcessBuffer[4];
+			atoh((unsigned char *)ascii_ptr, &hex_val, 2);
+
+			if(vrProcessBuffer[2] == 'L'){ clear_leak_error(vrProcessBuffer[4]); }
+			else if(vrProcessBuffer[2] == 'U'){ clear_uvfb_error(hex_val-1); }
+
+//			if(vrProcessBuffer[2] == 'F'){ clear_flow_error(vrProcessBuffer[4]); }
+
+
+			break;
+			/**************************************************/
+			//disable modules-----
+		case 'D':
+			ascii_ptr[0] = vrProcessBuffer[3];
+			ascii_ptr[1] = vrProcessBuffer[4];
+			atoh((unsigned char *)ascii_ptr, &hex_val, 2);
+
+			if(vrProcessBuffer[2] == 'L'){ disable_leakDetector(vrProcessBuffer[4]); }
+			else if(vrProcessBuffer[2] == 'D'){lDO_disable(hex_val-1);}
+			else if(vrProcessBuffer[2] == 'U'){disable_uv_feedbak(hex_val-1);}
+			else if(vrProcessBuffer[2] == 'C'){disable_conductivity_cell(hex_val-1);}
+
+			//			if(vrProcessBuffer[2] == 'F'){ disable_flowMeter(vrProcessBuffer[4]); }
+			//			if(vrProcessBuffer[2] == 'U'){ disable_uv(vrProcessBuffer[4]); }
+			//			//			if(vrProcessBuffer[2] == 'V'){ disable_level_measurment(vrProcessBuffer[4]); }
+			//			if(vrProcessBuffer[2] == 'C'){ disable_conductivity_measurment(vrProcessBuffer[4]); }
+
+			break;
+			/**************************************************/
+			//enable modules-----
+		case 'E':
+			ascii_ptr[0] = vrProcessBuffer[3];
+			ascii_ptr[1] = vrProcessBuffer[4];
+			atoh((unsigned char *)ascii_ptr, &hex_val, 2);
+
+			if(vrProcessBuffer[2] == 'L'){ enable_leakDetector(vrProcessBuffer[4]); }
+			else if(vrProcessBuffer[2] == 'D'){lDO_enable(hex_val-1);}
+			else if(vrProcessBuffer[2] == 'U'){enable_uv_feedbak(hex_val-1);}
+			else if(vrProcessBuffer[2] == 'C'){enable_conductivity_cell(hex_val-1);}
+
+			//			if(vrProcessBuffer[2] == 'F'){ enable_flowMeter(vrProcessBuffer[4]); }
+			//			if(vrProcessBuffer[2] == 'U'){ enable_uv(vrProcessBuffer[4]); }
+			//			//			if(vrProcessBuffer[2] == 'V'){ enable_level_measurment(vrProcessBuffer[4]); }
+			//			if(vrProcessBuffer[2] == 'C'){ enable_conductivity_measurment(vrProcessBuffer[4]); }
+
+			break;
+			/**************************************************/
+		case 'O':
+			ascii_ptr[0] = vrProcessBuffer[3];
+			ascii_ptr[1] = vrProcessBuffer[4];
+			atoh((unsigned char *)ascii_ptr, &hex_val, 2);
+
+			if(vrProcessBuffer[2] == 'D'){ lDO_ON(hex_val-1);}
+
+			break;
+			/**************************************************/
+		case 'F':
+			ascii_ptr[0] = vrProcessBuffer[3];
+			ascii_ptr[1] = vrProcessBuffer[4];
+			atoh((unsigned char *)ascii_ptr, &hex_val, 2);
+
+			if(vrProcessBuffer[2] == 'D'){ lDO_OFF(hex_val-1);}
+			break;
+			/**************************************************/
+		case 'T':
+			//if(vrProcessBuffer[2] == 'R'){ report_OnTime(vrProcessBuffer[4]);}
+			break;
+			/**************************************************/
+			//		case 'U':
+			//			if(vrProcessBuffer[2] == 'S'){ uv_start(vrProcessBuffer[4]); }
+			//			if(vrProcessBuffer[2] == 'P'){ uv_stop(vrProcessBuffer[4]); }
+			//			if(vrProcessBuffer[2] == 'T'){ report_total_burning_hours(vrProcessBuffer[4]);}
+			//
+			//			break;
+			//			/**************************************************/
+			//		case 'V':
+			//			if(vrProcessBuffer[2] == 'S'){ start_Dispence(1,100000); } //[3,4,5,6,7]
+			//			if(vrProcessBuffer[2] == 'P'){ stop_Dispence(vrProcessBuffer[4]); }
+			//			if(vrProcessBuffer[2] == 'T'){ report_total_consumtion(vrProcessBuffer[4]);}
+			//			//if(vrProcessBuffer[2] == 'C'){ "NOP";}
+			//
+			//			break;
+			//			/**************************************************/
+			//		case 'P':
+			//			if(vrProcessBuffer[2] == 'S'){ start_pureWater_production(); }
+			//			if(vrProcessBuffer[2] == 'P'){ stop_pureWater_production(); }
+			//			break;
+			/**************************************************/
+			//		case 'O':
+			//			if(vrProcessBuffer[2] == 'D'){ configure_dispence_valve(vrProcessBuffer[3], vrProcessBuffer[4]);}
+			//			if(vrProcessBuffer[2] == 'P'){ configure_FeedWaterPressurePump(vrProcessBuffer[4]);}
+			//			if(vrProcessBuffer[2] == 'F'){ configure_FeedwaterValve(vrProcessBuffer[4]);}
+			//			if(vrProcessBuffer[2] == 'O'){ configure_RO_Pump(vrProcessBuffer[4]);}
+			//			if(vrProcessBuffer[2] == 'R'){ configure_RinsingValve(vrProcessBuffer[4]);}
+			//			if(vrProcessBuffer[2] == 'D'){ configure_DiversionValve(vrProcessBuffer[4]);}
+			//			if(vrProcessBuffer[2] == 'M'){ configure_PermeateValve(vrProcessBuffer[4]);}
+			//			break;
+			/**************************************************/
+			//		case 'T':
+			//			if(vrProcessBuffer[2] == 'R'){ configure_RinsingValveOnTime(vrProcessBuffer[4]);}
+			//			if(vrProcessBuffer[2] == 'D'){ configure_DiversionValveOnTime(vrProcessBuffer[4]);}
+			//			if(vrProcessBuffer[2] == 'M'){ configure_DiversionValveOffTime(vrProcessBuffer[4]);}
+			//			if(vrProcessBuffer[2] == 'O'){ configure_PressureBuildTime(vrProcessBuffer[4]);}
+			//			break;
+			/**************************************************/
+
+
+		default :
+			vrProcessBuffer[1] =  '^';
+			vrProcessBuffer[3] =  '0';
+			vrProcessBuffer[4] =  '0';
+		}
+		sendMsgToPC((uint8_t*)&vrProcessBuffer[1], 4, 0);
+	}
+}

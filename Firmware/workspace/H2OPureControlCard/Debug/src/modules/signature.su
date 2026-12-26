@@ -1,0 +1,4 @@
+../src/modules/signature.c:32:10:validate_signature	72	static
+../src/modules/signature.c:67:10:write_signature	48	static
+../src/modules/signature.c:99:10:validate_part	56	static
+../src/modules/signature.c:113:6:clear_signature_page	4	static

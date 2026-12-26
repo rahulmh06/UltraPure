@@ -1,0 +1,6 @@
+../src/drivers/GPIO_LPC17xx.c:40:6:GPIO_PortClock	16	static
+../src/drivers/GPIO_LPC17xx.c:59:6:GPIO_SetDir	24	static
+../src/drivers/GPIO_LPC17xx.c:74:6:GPIO_PinWrite	24	static
+../src/drivers/GPIO_LPC17xx.c:87:10:GPIO_PinRead	16	static
+../src/drivers/GPIO_LPC17xx.c:100:6:GPIO_PortWrite	24	static
+../src/drivers/GPIO_LPC17xx.c:111:10:GPIO_PortRead	16	static

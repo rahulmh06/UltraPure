@@ -1,0 +1,149 @@
+\doxysection{conductivity.\+h}
+\hypertarget{conductivity_8h_source}{}\label{conductivity_8h_source}\index{purifier\_app/conductivity.h@{purifier\_app/conductivity.h}}
+\mbox{\hyperlink{conductivity_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CONDUCTIVITY\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CONDUCTIVITY\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{iosyscontrol_8h}{../include/SDIO/iosyscontrol.h}}"{}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classconductivity_a0952c54bc2ca3adc391dd56bf774b5a0}{conductivity}}\ :\ \textcolor{keyword}{public}\ QObject}
+\DoxyCodeLine{00011\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00013\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a360939f6ad84b2d7b56e9f5f8a2a97a5}{feedWaterC}}\ READ\ \mbox{\hyperlink{classconductivity_a360939f6ad84b2d7b56e9f5f8a2a97a5}{feedWaterC}}\ WRITE\ \mbox{\hyperlink{classconductivity_ab8a37df31dc82bb9bea807e3f7168490}{setFeedWaterC}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_abd93c3db3471181bee4239d608527538}{feedWaterCChanged}})}
+\DoxyCodeLine{00014\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a9b5d782696cdf252614f948339b10d35}{reverseOsmC}}\ READ\ \mbox{\hyperlink{classconductivity_a9b5d782696cdf252614f948339b10d35}{reverseOsmC}}\ WRITE\ \mbox{\hyperlink{classconductivity_a5c0e0313d8c161f60def7a108d4065f5}{setReverseOsmC}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_a39710c323c1ce84ddc8a9fe1c97bafc3}{reverseOsmCChanged}})}
+\DoxyCodeLine{00015\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a647f465c19b451ce27569f142e4b6e62}{type\_IIC}}\ READ\ \mbox{\hyperlink{classconductivity_a647f465c19b451ce27569f142e4b6e62}{type\_IIC}}\ \ WRITE\ \mbox{\hyperlink{classconductivity_a89786e4aac6c0c53723f70a635439c74}{setType\_IIC}}\ \ NOTIFY\ \mbox{\hyperlink{classconductivity_a5e3d2c1bfd069a6f8d413d16a20ca241}{type\_IICChanged}})}
+\DoxyCodeLine{00016\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_abb83bf62ca861f0a30e33a6aed7fcd17}{tankC}}\ READ\ \mbox{\hyperlink{classconductivity_abb83bf62ca861f0a30e33a6aed7fcd17}{tankC}}\ WRITE\ \mbox{\hyperlink{classconductivity_a6ba18b80a8f54b46c3367369c4e50404}{setTankC}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_a80210a4843256f597a24a524ed6cb8c8}{tankChanged}})}
+\DoxyCodeLine{00017\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a0b10fbbfca2a4a811b03a8e06e9a2f6c}{type\_IC}}\ READ\ \mbox{\hyperlink{classconductivity_a0b10fbbfca2a4a811b03a8e06e9a2f6c}{type\_IC}}\ WRITE\ \mbox{\hyperlink{classconductivity_a007482439cd20a19cd0ed30d90785221}{setType\_IC}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_ac229ee5fe5f032578f769a785ee7a470}{type\_ICChanged}})}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a4ffa6c33c2608dbf16a59f23863e3798}{feedWaterT}}\ READ\ \mbox{\hyperlink{classconductivity_a4ffa6c33c2608dbf16a59f23863e3798}{feedWaterT}}\ WRITE\ \mbox{\hyperlink{classconductivity_a58234aa80e6168ada803a9041cdc09d9}{setFeedWaterT}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_abbc0a691ec8bac1df9a16659a075e977}{feedWaterTChanged}})}
+\DoxyCodeLine{00020\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a50301e49e3a535c96e6334b392fd6441}{reverseOsmT}}\ READ\ \mbox{\hyperlink{classconductivity_a50301e49e3a535c96e6334b392fd6441}{reverseOsmT}}\ WRITE\ \mbox{\hyperlink{classconductivity_aa89119580550e8e441a48aa12027d90a}{setReverseOsmT}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_ac065781352a95d587c0cef03c448b01e}{reverseOsmTChanged}})}
+\DoxyCodeLine{00021\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a990758490faffbd6e1636c62d7638229}{type\_IIT}}\ READ\ \mbox{\hyperlink{classconductivity_a990758490faffbd6e1636c62d7638229}{type\_IIT}}\ \ WRITE\ \mbox{\hyperlink{classconductivity_af69914cc178c2692f02d2b05895e51ae}{setType\_IIT}}\ \ NOTIFY\ \mbox{\hyperlink{classconductivity_a166117a378a5042a7e77cfdc79afdf50}{type\_IITChanged}})}
+\DoxyCodeLine{00022\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_ac9919d3fe14e1a018380ff3e723ca06e}{tankT}}\ READ\ \mbox{\hyperlink{classconductivity_ac9919d3fe14e1a018380ff3e723ca06e}{tankT}}\ WRITE\ \mbox{\hyperlink{classconductivity_a52fb2b3aa02359a61f625d5fb7fefd47}{setTankT}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_a1d1a047d69457c52c79810ff0ea122ac}{tankThanged}})}
+\DoxyCodeLine{00023\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_acbf32bfd5a32538d040eccee25cf60d7}{type\_IT}}\ READ\ \mbox{\hyperlink{classconductivity_acbf32bfd5a32538d040eccee25cf60d7}{type\_IT}}\ WRITE\ \mbox{\hyperlink{classconductivity_a0e02245647b57ba950cb993f16c389f1}{setType\_IT}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_a6057f920eb1bceb6a119d9eef7509fdd}{type\_ITChanged}})}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a412361af5e15d35ac55882a43db8db6d}{feedWaterU}}\ READ\ \mbox{\hyperlink{classconductivity_a412361af5e15d35ac55882a43db8db6d}{feedWaterU}}\ WRITE\ \mbox{\hyperlink{classconductivity_aa34996ca0b80048f51d2ababd575a261}{setFeedWaterU}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_a45d2ca4654b31ca34a43952f63377856}{feedWaterUChanged}})}
+\DoxyCodeLine{00026\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a9314c5869f362c5a5c7a4110d53747e0}{reverseOsmU}}\ READ\ \mbox{\hyperlink{classconductivity_a9314c5869f362c5a5c7a4110d53747e0}{reverseOsmU}}\ WRITE\ \mbox{\hyperlink{classconductivity_a26e5bda0d04b04cb7e5a243fca6ca2a8}{setReverseOsmU}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_a5e4fb397425486c693c702dddbea5f7d}{reverseOsmUChanged}})}
+\DoxyCodeLine{00027\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a83829f350be51a5218956792994c9c8c}{type\_IIU}}\ READ\ \mbox{\hyperlink{classconductivity_a83829f350be51a5218956792994c9c8c}{type\_IIU}}\ \ WRITE\ \mbox{\hyperlink{classconductivity_a52b60f81577984816e453f3f57c39bfd}{setType\_IIU}}\ \ NOTIFY\ \mbox{\hyperlink{classconductivity_a3ff20f829a5271a2b02fd23fe25ce1d0}{type\_IIUChanged}})}
+\DoxyCodeLine{00028\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_a87e993283e511e468ed17695f2a55c21}{tankU}}\ READ\ \mbox{\hyperlink{classconductivity_a87e993283e511e468ed17695f2a55c21}{tankU}}\ WRITE\ \mbox{\hyperlink{classconductivity_a052ef7266badbbe5a9782e22c817d495}{setTankU}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_ae51dcc37067740ff140fc005f32fc96e}{tankUhanged}})}
+\DoxyCodeLine{00029\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_ae9dcda3cbdcb338c47233d50d3ded700}{type\_IU}}\ READ\ \mbox{\hyperlink{classconductivity_ae9dcda3cbdcb338c47233d50d3ded700}{type\_IU}}\ WRITE\ \mbox{\hyperlink{classconductivity_a0751a207624f99a0bd17f8b403b000a5}{setType\_IU}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_a00346c22ae615197138fa2260d4889b1}{type\_IUChanged}})}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classconductivity_aec836ec43b0c089af04424c719372798}{tempComp}}\ READ\ \mbox{\hyperlink{classconductivity_aec836ec43b0c089af04424c719372798}{tempComp}}\ WRITE\ \mbox{\hyperlink{classconductivity_a1f6c0616bd6aed0b3bcbcf5ef9a82a3b}{setTempComp}}\ NOTIFY\ \mbox{\hyperlink{classconductivity_a6b984b38d27305c7aafc0ab41639c981}{tempCompChanged}})}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ public:}
+\DoxyCodeLine{00034\ \ \ \ \ typedef\ std::function<\textcolor{keywordtype}{void}(QString)>\ \mbox{\hyperlink{classconductivity_acb1946706e3a37f9dca5f71717e26934}{f\_resistivity\_t}};}
+\DoxyCodeLine{00035\ \ \ \ \ typedef\ std::function<\textcolor{keywordtype}{void}(QString)>\ \mbox{\hyperlink{classconductivity_a5aaa2ca62cb2f67ca8b5a2f12faff9bb}{f\_temperature\_t}};}
+\DoxyCodeLine{00036\ \ \ \ \ typedef\ std::map<\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int},\ \mbox{\hyperlink{classconductivity_acb1946706e3a37f9dca5f71717e26934}{f\_resistivity\_t}}>\ \mbox{\hyperlink{classconductivity_a2936ed4c258f4c9e01ab660bdca63717}{cell\_ID\_resistivity\_map\_t}};}
+\DoxyCodeLine{00037\ \ \ \ \ typedef\ std::map<\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int},\ \mbox{\hyperlink{classconductivity_a5aaa2ca62cb2f67ca8b5a2f12faff9bb}{f\_temperature\_t}}>\ \mbox{\hyperlink{classconductivity_a8f3d4b9110fe41870a77585746723260}{cell\_ID\_temperature\_map\_t}};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ explicit\ \mbox{\hyperlink{classconductivity_a0952c54bc2ca3adc391dd56bf774b5a0}{conductivity}}(QObject\ *parent\ =\ \textcolor{keywordtype}{nullptr});}
+\DoxyCodeLine{00040\ \ \ \ \ \string~\mbox{\hyperlink{classconductivity_a0952c54bc2ca3adc391dd56bf774b5a0}{conductivity}}();}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a220058ce6d0387c458366c7c539f4090}{io\_event\_handler}}(\mbox{\hyperlink{namespace_i_o_sys_control}{IOSysControl}}::IO\_EVENT\ event,\ std::\textcolor{keywordtype}{string}\ info);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a360939f6ad84b2d7b56e9f5f8a2a97a5}{feedWaterC}}()\ const;}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_ab8a37df31dc82bb9bea807e3f7168490}{setFeedWaterC}}(QString\ newFeedWaterC);}
+\DoxyCodeLine{00046\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a9b5d782696cdf252614f948339b10d35}{reverseOsmC}}()\ const;}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a5c0e0313d8c161f60def7a108d4065f5}{setReverseOsmC}}(QString\ newReverseOsmC);}
+\DoxyCodeLine{00048\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a647f465c19b451ce27569f142e4b6e62}{type\_IIC}}()\ const;}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a89786e4aac6c0c53723f70a635439c74}{setType\_IIC}}(QString\ newType\_IIC);}
+\DoxyCodeLine{00050\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_abb83bf62ca861f0a30e33a6aed7fcd17}{tankC}}()\ const;}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a6ba18b80a8f54b46c3367369c4e50404}{setTankC}}(QString\ newTankC);}
+\DoxyCodeLine{00052\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a0b10fbbfca2a4a811b03a8e06e9a2f6c}{type\_IC}}()\ const;}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a007482439cd20a19cd0ed30d90785221}{setType\_IC}}(QString\ newType\_IC);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a4ffa6c33c2608dbf16a59f23863e3798}{feedWaterT}}()\ const;}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a58234aa80e6168ada803a9041cdc09d9}{setFeedWaterT}}(const\ QString\ \&newFeedWaterT);}
+\DoxyCodeLine{00057\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a50301e49e3a535c96e6334b392fd6441}{reverseOsmT}}()\ const;}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_aa89119580550e8e441a48aa12027d90a}{setReverseOsmT}}(const\ QString\ \&newReverseOsmT);}
+\DoxyCodeLine{00059\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a990758490faffbd6e1636c62d7638229}{type\_IIT}}()\ const;}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_af69914cc178c2692f02d2b05895e51ae}{setType\_IIT}}(const\ QString\ \&newType\_IIT);}
+\DoxyCodeLine{00061\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_ac9919d3fe14e1a018380ff3e723ca06e}{tankT}}()\ const;}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a52fb2b3aa02359a61f625d5fb7fefd47}{setTankT}}(const\ QString\ \&newTankT);}
+\DoxyCodeLine{00063\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_acbf32bfd5a32538d040eccee25cf60d7}{type\_IT}}()\ const;}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a0e02245647b57ba950cb993f16c389f1}{setType\_IT}}(const\ QString\ \&newType\_IT);}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a412361af5e15d35ac55882a43db8db6d}{feedWaterU}}()\ const;}
+\DoxyCodeLine{00067\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_aa34996ca0b80048f51d2ababd575a261}{setFeedWaterU}}(const\ QString\ \&newFeedWaterU);}
+\DoxyCodeLine{00068\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a9314c5869f362c5a5c7a4110d53747e0}{reverseOsmU}}()\ const;}
+\DoxyCodeLine{00069\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a26e5bda0d04b04cb7e5a243fca6ca2a8}{setReverseOsmU}}(const\ QString\ \&newReverseOsmU);}
+\DoxyCodeLine{00070\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a83829f350be51a5218956792994c9c8c}{type\_IIU}}()\ const;}
+\DoxyCodeLine{00071\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a52b60f81577984816e453f3f57c39bfd}{setType\_IIU}}(const\ QString\ \&newType\_IIU);}
+\DoxyCodeLine{00072\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_a87e993283e511e468ed17695f2a55c21}{tankU}}()\ const;}
+\DoxyCodeLine{00073\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a052ef7266badbbe5a9782e22c817d495}{setTankU}}(const\ QString\ \&newTankU);}
+\DoxyCodeLine{00074\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_ae9dcda3cbdcb338c47233d50d3ded700}{type\_IU}}()\ const;}
+\DoxyCodeLine{00075\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a0751a207624f99a0bd17f8b403b000a5}{setType\_IU}}(const\ QString\ \&newType\_IU);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classconductivity_aec836ec43b0c089af04424c719372798}{tempComp}}()\ const;}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a1f6c0616bd6aed0b3bcbcf5ef9a82a3b}{setTempComp}}(const\ QString\ \&newTemp\_comp);}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a9038953e33bd0b8db14bc629f9a32790}{start\_reporting}}()\ \{report\_=\textcolor{keyword}{true};\}}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a73e54d8abbb2388f6aabbda4830d264d}{stop\_reporting}}()\{report\_=\textcolor{keyword}{false};\}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{void}\ prepare\_report\_function\_map();}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{void}\ init();}
+\DoxyCodeLine{00086\ \ \ \ \ QString\ get\_MegaOhms(\textcolor{keyword}{const}\ QString\ \&val);}
+\DoxyCodeLine{00087\ \ \ \ \ QString\ get\_MicroS(\textcolor{keyword}{const}\ QString\ \&val);}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ signals:}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_abd93c3db3471181bee4239d608527538}{feedWaterCChanged}}();}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a39710c323c1ce84ddc8a9fe1c97bafc3}{reverseOsmCChanged}}();}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a5e3d2c1bfd069a6f8d413d16a20ca241}{type\_IICChanged}}();}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a80210a4843256f597a24a524ed6cb8c8}{tankChanged}}();}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_ac229ee5fe5f032578f769a785ee7a470}{type\_ICChanged}}();}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_abbc0a691ec8bac1df9a16659a075e977}{feedWaterTChanged}}();}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_ac065781352a95d587c0cef03c448b01e}{reverseOsmTChanged}}();}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a166117a378a5042a7e77cfdc79afdf50}{type\_IITChanged}}();}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a1d1a047d69457c52c79810ff0ea122ac}{tankThanged}}();}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a6057f920eb1bceb6a119d9eef7509fdd}{type\_ITChanged}}();}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a45d2ca4654b31ca34a43952f63377856}{feedWaterUChanged}}();}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a5e4fb397425486c693c702dddbea5f7d}{reverseOsmUChanged}}();}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a3ff20f829a5271a2b02fd23fe25ce1d0}{type\_IIUChanged}}();}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_ae51dcc37067740ff140fc005f32fc96e}{tankUhanged}}();}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a00346c22ae615197138fa2260d4889b1}{type\_IUChanged}}();}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a6b984b38d27305c7aafc0ab41639c981}{tempCompChanged}}();}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a62d24d538245f37fdb0e0946256de58f}{temperature\_comp\_on}}();}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconductivity_a3b90d7f5c9ba14d2403d313aec90732b}{temperature\_comp\_off}}();}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00116\ \ \ \ \ \mbox{\hyperlink{classconductivity_a2936ed4c258f4c9e01ab660bdca63717}{cell\_ID\_resistivity\_map\_t}}\ show\_resistivity\_;}
+\DoxyCodeLine{00117\ \ \ \ \ \mbox{\hyperlink{classconductivity_a8f3d4b9110fe41870a77585746723260}{cell\_ID\_temperature\_map\_t}}\ show\_temperature\_;}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ QString\ m\_feedWaterC,\ m\_raw\_feedWaterC;}
+\DoxyCodeLine{00120\ \ \ \ \ QString\ m\_reverseOsmC,\ m\_raw\_reverseOsmC;}
+\DoxyCodeLine{00121\ \ \ \ \ QString\ m\_type\_IIC,\ m\_raw\_type\_IIC;}
+\DoxyCodeLine{00122\ \ \ \ \ QString\ m\_tankC,\ m\_raw\_tankC;}
+\DoxyCodeLine{00123\ \ \ \ \ QString\ m\_type\_IC,\ m\_raw\_type\_IC;}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \ \ \ \ QString\ m\_feedWaterT;}
+\DoxyCodeLine{00126\ \ \ \ \ QString\ m\_reverseOsmT;}
+\DoxyCodeLine{00127\ \ \ \ \ QString\ m\_type\_IIT;}
+\DoxyCodeLine{00128\ \ \ \ \ QString\ m\_tankT;}
+\DoxyCodeLine{00129\ \ \ \ \ QString\ m\_type\_IT;}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ QString\ m\_feedWaterU;}
+\DoxyCodeLine{00132\ \ \ \ \ QString\ m\_reverseOsmU;}
+\DoxyCodeLine{00133\ \ \ \ \ QString\ m\_type\_IIU;}
+\DoxyCodeLine{00134\ \ \ \ \ QString\ m\_tankU;}
+\DoxyCodeLine{00135\ \ \ \ \ QString\ m\_type\_IU;}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ QString\ m\_tem\_comp;}
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{bool}\ report\_=\textcolor{keyword}{false};\ \textcolor{comment}{//\ to\ control\ display\ update}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \};}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CONDUCTIVITY\_H}}
+
+\end{DoxyCode}

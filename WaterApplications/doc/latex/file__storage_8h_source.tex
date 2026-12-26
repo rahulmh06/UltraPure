@@ -1,0 +1,102 @@
+\doxysection{file\+\_\+storage.\+h}
+\hypertarget{file__storage_8h_source}{}\label{file__storage_8h_source}\index{settingsAdapter/ss/file\_storage.h@{settingsAdapter/ss/file\_storage.h}}
+\mbox{\hyperlink{file__storage_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#ifndef\ SS\_FILESTORAGE\_H}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ SS\_FILESTORAGE\_H}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{fwd_8h}{ss/fwd.h}}"{}}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{setting__storage_8h}{ss/setting\_storage.h}}"{}}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ when\ thread-\/safety\ on,\ you\ can\ have\ it\ run\ on\ a\ dedicated\ thread\ (to\ write\ the\ settings).\ Or,}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ otherwise,\ rewrite\ each\ time\ a\ setting\ is\ set.}}
+\DoxyCodeLine{00027\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classss_1_1file__storage_a8bb7ee27656aa09f7e6950f4112fc48b}{file\_storage}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classss_1_1setting__storage_a8c4087ac2def316599d1a078e7c2431e}{setting\_storage}}}
+\DoxyCodeLine{00028\ \{}
+\DoxyCodeLine{00029\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{classss_1_1file__storage_a69db5b84af17f72b61da1614d9481892}{open\_type}}\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//\ opens\ the\ file\ as\ writable}}
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{classss_1_1file__storage_a69db5b84af17f72b61da1614d9481892a258f5ba73671dad8f550e91ddd4bec7f}{open\_writable}},}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ treats\ the\ file\ as\ read-\/only\ -\/\ does\ not\ write\ to\ it}}
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{classss_1_1file__storage_a69db5b84af17f72b61da1614d9481892a513c39a881414e2ae7a21167b2f88993}{open\_read\_only}}}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{classss_1_1file__storage_a66a7f572e377eafd9936fd7b72913b25}{save\_type}}\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ saves\ settings\ only\ when\ requested\ to\ (when\ you\ save()\ the\ configuration\ =\ a\ call\ to\ configuration::save)}}
+\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{classss_1_1file__storage_a66a7f572e377eafd9936fd7b72913b25ad6129ff18509da8cb889643c6f64deaf}{save\_on\_request}},}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ saves\ each\ time\ a\ modification\ takes\ place}}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{classss_1_1file__storage_a66a7f572e377eafd9936fd7b72913b25afde97f6285a6e23ea6cdc039aceb9601}{save\_each\_modify}},}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ saves\ at\ a\ given\ interval,\ on\ a\ dedicated\ thread\ (like,\ every\ second)}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ IMPORTANT:\ At\ this\ time,\ only\ available\ for\ windows}}
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{classss_1_1file__storage_a66a7f572e377eafd9936fd7b72913b25a7315c385768dde6e7a5a8349d6a10390}{save\_at\_interval}}}
+\DoxyCodeLine{00046\ \};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \mbox{\hyperlink{classss_1_1file__storage_a8bb7ee27656aa09f7e6950f4112fc48b}{file\_storage}}(\textcolor{keyword}{const}\ std::string\ \&\ file\_name,\ \mbox{\hyperlink{classss_1_1file__storage_a69db5b84af17f72b61da1614d9481892}{open\_type}}\ open\ =\ \mbox{\hyperlink{classss_1_1file__storage_a69db5b84af17f72b61da1614d9481892a258f5ba73671dad8f550e91ddd4bec7f}{open\_writable}},\ \mbox{\hyperlink{classss_1_1file__storage_a66a7f572e377eafd9936fd7b72913b25}{save\_type}}\ \mbox{\hyperlink{classss_1_1file__storage_a1bde571e1ce3a05096c070cac14b6285}{save}}\ =\ \mbox{\hyperlink{classss_1_1file__storage_a66a7f572e377eafd9936fd7b72913b25afde97f6285a6e23ea6cdc039aceb9601}{save\_each\_modify}},\ \textcolor{keywordtype}{int}\ interval\_ms\ =\ 1000);}
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ Destructor}}
+\DoxyCodeLine{00050\ \mbox{\hyperlink{classss_1_1file__storage_a28cdb80680505ba4fca23f7a688ff2fc}{\string~file\_storage}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1file__storage_a1bde571e1ce3a05096c070cac14b6285}{save}}();}
+\DoxyCodeLine{00053\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1file__storage_a1d0d9df3dfcd1f72bd120411a864404e}{get\_setting}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \textcolor{keywordtype}{string}\ \&\ value,\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\&)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00054\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1file__storage_a418aad62cfd281fd5f42269baba6aea3}{set\_setting}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ value,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\&);}
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1file__storage_a1a81eee1c0867590ff641c5ffd8954ee}{enum\_settings}}(std::map<string,\ string>\ \&\ values)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00058\ \textcolor{keywordtype}{void}\ load();}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00061\ std::string\ m\_file\_name;}
+\DoxyCodeLine{00062\ \mbox{\hyperlink{classss_1_1file__storage_a69db5b84af17f72b61da1614d9481892}{open\_type}}\ m\_open;}
+\DoxyCodeLine{00063\ \mbox{\hyperlink{classss_1_1file__storage_a66a7f572e377eafd9936fd7b72913b25}{save\_type}}\ m\_save;}
+\DoxyCodeLine{00064\ \textcolor{keywordtype}{int}\ m\_interval\_ms;}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{keywordtype}{bool}\ m\_is\_dirty;}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{comment}{//\ information\ about\ ONE\ setting}}
+\DoxyCodeLine{00069\ \textcolor{keyword}{struct\ }info\ \{}
+\DoxyCodeLine{00070\ \ \ \ \ info()\ :\ idx(0)}
+\DoxyCodeLine{00071\ \ \ \ \ \{}
+\DoxyCodeLine{00072\ \ \ \ \ \}}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{string}\ \ \ \ \ \ name;}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{string}\ \ \ \ \ \ value;}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{string}\ \ \ \ \ \ comment;}
+\DoxyCodeLine{00076\ \ \ \ \ typeinfo\ \ \ \ type;}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{comment}{//\ the\ setting's\ index\ (this\ is\ useful\ when\ saving,\ to\ preserve\ the\ original\ layout\ of\ the\ file)}}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ idx;}
+\DoxyCodeLine{00079\ \};}
+\DoxyCodeLine{00080\ \textcolor{keyword}{typedef}\ std::map<string,\ info>\ info\_coll;}
+\DoxyCodeLine{00081\ info\_coll\ m\_infos;}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ read\_setting(\textcolor{keywordtype}{string}\ line,\ info\ \&\ parsed);}
+\DoxyCodeLine{00084\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ write\_setting(\mbox{\hyperlink{namespacess_afe921822861bb669e3a74acffa011142}{ofstream}}\ \&\ out,\ \textcolor{keyword}{const}\ info\ \&\ parsed);}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \textcolor{comment}{//\ FIXME(later)\ at\ this\ time\ save\_at\_interval\ is\ available\ only\ for\ windows}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#ifdef\ SS\_TS\_WIN}}
+\DoxyCodeLine{00089\ \textcolor{keyword}{static}\ DWORD\ WINAPI\ save\_thread(LPVOID);}
+\DoxyCodeLine{00090\ HANDLE\ m\_dedicated\_thread;}
+\DoxyCodeLine{00091\ \textcolor{keywordtype}{bool}\ m\_is\_dedicated\_thread\_running;}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00093\ \};}
+\DoxyCodeLine{00094\ \}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

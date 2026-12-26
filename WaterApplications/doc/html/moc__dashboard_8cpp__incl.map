@@ -1,0 +1,21 @@
+<map id="build/Desktop_Qt_5_15_2_MSVC2019_64bit&#45;Debug/SysConfig/debug/moc_dashboard.cpp" name="build/Desktop_Qt_5_15_2_MSVC2019_64bit&#45;Debug/SysConfig/debug/moc_dashboard.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="158,5,326,80"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,136,74,163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,83,79,131,76,126,169,78"/>
+<area shape="rect" id="Node000003" href="$dashboard_8h.html" title=" " alt="" coords="98,128,229,171"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,82,190,118,186,114,213,79"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="253,136,391,163"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="272,79,305,122,301,125,268,82"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="415,136,554,163"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="327,78,443,127,441,132,325,83"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="22,219,129,245"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="143,173,102,210,99,206,139,169"/>
+<area shape="rect" id="Node000005" href="$iosyscontrol_8h.html" title=" " alt="" coords="153,219,350,245"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="188,169,228,206,225,210,184,173"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="68,293,201,336"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="235,248,178,287,175,282,232,244"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="225,301,278,328"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="254,246,254,286,249,286,249,246"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="302,301,380,328"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="267,244,318,289,314,293,264,248"/>
+</map>

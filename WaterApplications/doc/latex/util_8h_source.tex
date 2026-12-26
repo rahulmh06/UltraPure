@@ -1,0 +1,48 @@
+\doxysection{util.\+h}
+\hypertarget{util_8h_source}{}\label{util_8h_source}\index{settingsAdapter/ss/util.h@{settingsAdapter/ss/util.h}}
+\mbox{\hyperlink{util_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#ifndef\ SS\_UTIL\_H}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ SS\_UTIL\_H}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \ \ \ std::string\ \mbox{\hyperlink{namespacess_1_1detail_a165314ae9a02e128c66200fe7a5d5798}{narrow}}(\textcolor{keyword}{const}\ std::wstring\ \&\ src);}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ std::string\ \mbox{\hyperlink{namespacess_1_1detail_a165314ae9a02e128c66200fe7a5d5798}{narrow}}(\textcolor{keyword}{const}\ std::string\ \&\ src)}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ src;}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ std::wstring\ \mbox{\hyperlink{namespacess_1_1detail_a1853dd9abdff29dbe432470637a95570}{widen}}(\textcolor{keyword}{const}\ std::string\ \&\ src);}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ std::wstring\ \mbox{\hyperlink{namespacess_1_1detail_a1853dd9abdff29dbe432470637a95570}{widen}}(\textcolor{keyword}{const}\ std::wstring\ \&\ src)}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ src;}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}{full\_setting\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ place,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ sett\_name);}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacess_1_1detail_a239bb735c76158c1ef21ed1dddde98b3}{trim}}(\textcolor{keywordtype}{string}\ \&\ value);}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{namespacess_1_1detail_a402e8914f26d8be7b677c658b4a036b7}{unescape\_string}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ value);}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{namespacess_1_1detail_adc0fd3b2213652ccdfc549952926ac09}{escape\_string}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ value);}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \}\ \}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

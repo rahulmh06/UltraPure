@@ -1,0 +1,5 @@
+../src/drivers/periferals/MCZ33996.c:30:9:select_MCZ33996	8	static
+../src/drivers/periferals/MCZ33996.c:36:9:release_MCZ33996	8	static
+../src/drivers/periferals/MCZ33996.c:42:9:reset_MCZ33996	8	static
+../src/drivers/periferals/MCZ33996.c:49:9:MCZ33996_control	24	static
+../src/drivers/periferals/MCZ33996.c:75:9:MCZ33996_control_speed	16	static

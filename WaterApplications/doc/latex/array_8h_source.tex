@@ -1,0 +1,202 @@
+\doxysection{array.\+h}
+\hypertarget{array_8h_source}{}\label{array_8h_source}\index{settingsAdapter/ss/array.h@{settingsAdapter/ss/array.h}}
+\mbox{\hyperlink{array_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#ifndef\ SS\_ARRAY\_H}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ SS\_ARRAY\_H}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{}
+\DoxyCodeLine{00025\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structss_1_1array__stl_aa8d36532736c665f3514ce89e7a8226f}{array\_stl}}\ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{structss_1_1array__stl_aa8d36532736c665f3514ce89e7a8226f}{array\_stl}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classss_1_1simple__setting}{simple\_setting}}\ \&\ a)\ :\ m\_array(a)}
+\DoxyCodeLine{00027\ \ \ \ \ \{}
+\DoxyCodeLine{00028\ \ \ \ \ \}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ array\_type>\ \textcolor{keyword}{operator}\ array\_type()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00031\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ array\_type::value\_type\ value\_type;}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ array\_type\ result;}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ prefix\ =\ \mbox{\hyperlink{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}{detail::full\_setting\_name}}(m\_array.place(),\ m\_array.name());}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ count\ =\ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(prefix\ +\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.count"{}}));}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ count;\ ++i)\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ostringstream}}\ out;}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ prefix\ <<\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.elems."{}})\ <<\ (i\ +\ 1);}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ value\_type\ val\ =\ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(out.str());}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ result.push\_back(val);}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00044\ \ \ \ \ \}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ array\_type>\ \mbox{\hyperlink{structss_1_1array__stl_aa8d36532736c665f3514ce89e7a8226f}{array\_stl}}\ \&\mbox{\hyperlink{structss_1_1array__stl_a2379d5e9282b0695070da54272a150d0}{operator=}}(\textcolor{keyword}{const}\ array\_type\ \&\ src)}
+\DoxyCodeLine{00047\ \ \ \ \ \{}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ array\_type::value\_type\ value\_type;}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ array\_type::const\_iterator\ const\_iterator;}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ prefix\ =\ \mbox{\hyperlink{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}{detail::full\_setting\_name}}(m\_array.place(),\ m\_array.name());}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ count\ =\ (int)src.size();}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(prefix\ +\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.count"{}}))\ =\ count;}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ i\ =\ 0;}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (const\_iterator\ b\ =\ src.begin(),\ e\ =\ src.end();\ b\ !=\ e;\ ++b)\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ostringstream}}\ out;}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ prefix\ <<\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.elems."{}})\ <<\ ++i;}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(out.str())\ =\ *b;}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00062\ \ \ \ \ \}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00066\ \ \ \ \ \mbox{\hyperlink{classss_1_1simple__setting}{simple\_setting}}\ m\_array;}
+\DoxyCodeLine{00067\ \};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structss_1_1array__c__like_a320eb60d5689470d0218223da6e1bf02}{array\_c\_like}}\ \{}
+\DoxyCodeLine{00070\ \ \ \ \ \mbox{\hyperlink{structss_1_1array__c__like_a320eb60d5689470d0218223da6e1bf02}{array\_c\_like}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classss_1_1simple__setting}{simple\_setting}}\ \&\ a,\ \textcolor{keywordtype}{int}\ count)\ :\ m\_array(a),\ m\_count(count)}
+\DoxyCodeLine{00071\ \ \ \ \ \{}
+\DoxyCodeLine{00072\ \ \ \ \ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ value\_type>\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structss_1_1array__c__like_a1345c65ef16113ab26baa6016679c4fe}{set\_elem\_at\_idx}}(value\_type\ *p,\ \textcolor{keywordtype}{int}\ idx,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name)}
+\DoxyCodeLine{00075\ \ \ \ \ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ value\_type\ val\ =\ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(name);}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ p[idx]\ =\ val;}
+\DoxyCodeLine{00079\ \ \ \ \ \}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ array\_type>\ \textcolor{keyword}{operator}\ array\_type()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00082\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ array\_type\ result;}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ prefix\ =\ \mbox{\hyperlink{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}{detail::full\_setting\_name}}(m\_array.place(),\ m\_array.name());}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ count\ =\ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(prefix\ +\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.count"{}}));}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ count;\ ++i)\ \{}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ostringstream}}\ out;}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ prefix\ <<\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.elems."{}})\ <<\ (i\ +\ 1);}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structss_1_1array__c__like_a1345c65ef16113ab26baa6016679c4fe}{set\_elem\_at\_idx}}(result,\ i,\ out.str());}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00095\ \ \ \ \ \}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#if\ 0}}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ elem\_type,\ \textcolor{keywordtype}{int}\ n>\ \textcolor{keyword}{operator}\ elem\_type[n]\ ()\ \textcolor{keyword}{const}\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ elem\_type\ result[n];}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ prefix\ =\ \mbox{\hyperlink{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}{detail::full\_setting\_name}}(m\_array.\mbox{\hyperlink{classss_1_1simple__setting_a68f2d351d6acc55bba4fa882da0b89c2}{place}}(),\ m\_array.\mbox{\hyperlink{classss_1_1simple__setting_aa91106f99da7c5e39d0ccc1b5ecdef8a}{name}}());}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ count\ =\ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(prefix\ +\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.count"{}}));}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ count;\ ++i)\ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ostringstream}}\ out;}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ prefix\ <<\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.elems."{}})\ <<\ (i\ +\ 1);}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structss_1_1array__c__like_a1345c65ef16113ab26baa6016679c4fe}{set\_elem\_at\_idx}}(result,\ i,\ out.str());}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00108\ \ \ \ \ \}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ array\_type>\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structss_1_1array__c__like_a2d1d5c70971b35926e7eaa03f6f59dcb}{operator=}}(\textcolor{keyword}{const}\ array\_type\ *src)}
+\DoxyCodeLine{00113\ \ \ \ \ \{}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ prefix\ =\ \mbox{\hyperlink{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}{detail::full\_setting\_name}}(m\_array.place(),\ m\_array.name());}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(prefix\ +\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.count"{}}))\ =\ m\_count;}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ m\_count;\ ++i)\ \{}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ostringstream}}\ out;}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ prefix\ <<\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.elems."{}})\ <<\ (i\ +\ 1);}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(out.str())\ =\ src[i];}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00122\ \ \ \ \ \}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00125\ \ \ \ \ \mbox{\hyperlink{classss_1_1simple__setting}{simple\_setting}}\ \ \ \ m\_array;}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ m\_count;}
+\DoxyCodeLine{00127\ \};}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{structss_1_1array__stl}{array\_stl}}\ \mbox{\hyperlink{namespacess_ab35fd8384b63ab0c25c6a1eaf70399c8}{array}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classss_1_1simple__setting}{simple\_setting}}\ \&\ s)}
+\DoxyCodeLine{00131\ \{}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{structss_1_1array__stl}{array\_stl}}(s);}
+\DoxyCodeLine{00133\ \}}
+\DoxyCodeLine{00134\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{structss_1_1array__c__like}{array\_c\_like}}\ \mbox{\hyperlink{namespacess_ab35fd8384b63ab0c25c6a1eaf70399c8}{array}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classss_1_1simple__setting}{simple\_setting}}\ \&\ s,\ \textcolor{keywordtype}{int}\ count)}
+\DoxyCodeLine{00135\ \{}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{structss_1_1array__c__like}{array\_c\_like}}(s,\ count);}
+\DoxyCodeLine{00137\ \}}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structss_1_1coll_a93a2d74b102c0414e0153acd768c3a5f}{coll}}\ \{}
+\DoxyCodeLine{00142\ \ \ \ \ \mbox{\hyperlink{structss_1_1coll_a93a2d74b102c0414e0153acd768c3a5f}{coll}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classss_1_1simple__setting}{simple\_setting}}\ \&\ c)\ :\ m\_coll(c)}
+\DoxyCodeLine{00143\ \ \ \ \ \{}
+\DoxyCodeLine{00144\ \ \ \ \ \}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ coll\_type>\ \textcolor{keyword}{operator}\ coll\_type()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00147\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ coll\_type::mapped\_type\ value\_type;}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ coll\_type::key\_type\ key\_type;}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ coll\_type\ result;}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ prefix\ =\ \mbox{\hyperlink{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}{detail::full\_setting\_name}}(m\_coll.place(),\ m\_coll.name());}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ count\ =\ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(prefix\ +\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.count"{}}));}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ count;\ ++i)\ \{}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ostringstream}}\ out\_val;}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ostringstream}}\ out\_key;}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ out\_val\ <<\ prefix\ <<\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.elems."{}})\ <<\ (i\ +\ 1)\ <<\ \textcolor{stringliteral}{"{}\_val"{}};}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ out\_key\ <<\ prefix\ <<\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.elems."{}})\ <<\ (i\ +\ 1)\ <<\ \textcolor{stringliteral}{"{}\_key"{}};}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ value\_type\ val\ =\ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(out\_val.str());}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ key\_type\ \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}}\ =\ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(out\_key.str());}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ result.insert(std::make\_pair(\mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}},\ val));}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00164\ \ \ \ \ \}}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ coll\_type>\ \mbox{\hyperlink{structss_1_1coll_a93a2d74b102c0414e0153acd768c3a5f}{coll}}\ \&\mbox{\hyperlink{structss_1_1coll_ac79b0c8d6a788a81ffc6cc2c03113f37}{operator=}}(\textcolor{keyword}{const}\ coll\_type\ \&\ src)}
+\DoxyCodeLine{00167\ \ \ \ \ \{}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ coll\_type::mapped\_type\ value\_type;}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ coll\_type::key\_type\ key\_type;}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ coll\_type::const\_iterator\ const\_iterator;}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ prefix\ =\ \mbox{\hyperlink{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}{detail::full\_setting\_name}}(m\_coll.place(),\ m\_coll.name());}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ count\ =\ (int)src.size();}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(prefix\ +\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.count"{}}))\ =\ count;}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ i\ =\ 0;}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (const\_iterator\ b\ =\ src.begin(),\ e\ =\ src.end();\ b\ !=\ e;\ ++b)\ \{}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ostringstream}}\ out\_val;}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_afc5348b8167fcd56667d7ae657d0c893}{ostringstream}}\ out\_key;}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ out\_val\ <<\ prefix\ <<\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.elems."{}})\ <<\ (i\ +\ 1)\ <<\ \textcolor{stringliteral}{"{}\_val"{}};}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ out\_key\ <<\ prefix\ <<\ \mbox{\hyperlink{fwd_8h_ab256988737db5a264fe88213fa6c1dfd}{TTEXT}}(\textcolor{stringliteral}{"{}.elems."{}})\ <<\ (i\ +\ 1)\ <<\ \textcolor{stringliteral}{"{}\_key"{}};}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(out\_key.str())\ =\ b-\/>first;}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacess_af5d963e5ffcc15ff706999b361045e15}{setting}}(out\_val.str())\ =\ b-\/>second;}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ ++i;}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00188\ \ \ \ \ \}}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00192\ \ \ \ \ \mbox{\hyperlink{classss_1_1simple__setting}{simple\_setting}}\ m\_coll;}
+\DoxyCodeLine{00193\ \};}
+\DoxyCodeLine{00194\ \}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,20 @@
+<map id="settingsAdapter/ss/configuration.h" name="settingsAdapter/ss/configuration.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="316,5,446,48"/>
+<area shape="rect" id="Node000002" href="$setting_8h.html" title=" " alt="" coords="214,96,344,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="348,60,304,97,301,93,344,56"/>
+<area shape="rect" id="Node000003" href="$configuration_8cpp.html" title=" " alt="" coords="5,187,155,229"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="302,50,246,70,191,98,163,119,137,143,97,188,93,185,133,139,159,115,188,94,244,65,300,45"/>
+<area shape="rect" id="Node000004" href="$enum_8cpp.html" title=" " alt="" coords="179,187,309,229"/>
+<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="302,40,274,48,247,60,223,76,204,97,197,119,201,142,213,165,227,185,223,188,208,168,196,144,191,119,199,95,219,72,245,56,272,43,300,35"/>
+<area shape="rect" id="Node000005" href="$settingsadapter_8cpp.html" title=" " alt="" coords="334,187,498,229"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="391,63,415,186,409,187,386,64"/>
+<area shape="rect" id="Node000006" href="$bulk__setting_8cpp.html" title=" " alt="" coords="419,96,565,139"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="421,56,468,93,464,97,417,60"/>
+<area shape="rect" id="Node000007" href="$defaults__holder_8cpp.html" title=" " alt="" coords="589,96,752,139"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="462,50,604,93,602,98,461,55"/>
+<area shape="rect" id="Node000008" href="$file__storage_8cpp.html" title=" " alt="" coords="777,96,919,139"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="462,38,765,93,777,96,776,101,763,99,461,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="219,148,128,188,126,184,217,143"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="268,154,254,187,250,185,263,152"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="325,145,385,184,383,188,322,150"/>
+</map>

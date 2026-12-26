@@ -1,0 +1,95 @@
+\doxysection{custom\+\_\+gui\+\_\+events.\+h}
+\hypertarget{custom__gui__events_8h_source}{}\label{custom__gui__events_8h_source}\index{include/customEvents/custom\_gui\_events.h@{include/customEvents/custom\_gui\_events.h}}
+\mbox{\hyperlink{custom__gui__events_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CUSTOM\_GUI\_EVENTS}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CUSTOM\_GUI\_EVENTS}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QEvent>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{const}\ QEvent::Type\ \mbox{\hyperlink{custom__gui__events_8h_a1ed939f70b08d2250bc0d2e76b0c2cee}{EVENT\_IO\_CONNECTED}}\ \ \ \ \ \ \ =\ \textcolor{keyword}{static\_cast<}QEvent::Type\textcolor{keyword}{>}(QEvent::User\ +\ 1);}
+\DoxyCodeLine{00007\ \textcolor{keyword}{const}\ QEvent::Type\ \mbox{\hyperlink{custom__gui__events_8h_ae1fbd5b112dfd4f475274ae213656e8a}{EVENT\_IO\_DISCONNECTED}}\ \ \ \ =\ \textcolor{keyword}{static\_cast<}QEvent::Type\textcolor{keyword}{>}(QEvent::User\ +\ 2);}
+\DoxyCodeLine{00008\ \textcolor{keyword}{const}\ QEvent::Type\ \mbox{\hyperlink{custom__gui__events_8h_aa0390896f33d197394bb13e212d8bf06}{EVENT\_LEAK\_ALARM\_INTERRUPT}}\ =\ \textcolor{keyword}{static\_cast<}QEvent::Type\textcolor{keyword}{>}(QEvent::User\ +\ 3);}
+\DoxyCodeLine{00009\ \textcolor{keyword}{const}\ QEvent::Type\ \mbox{\hyperlink{custom__gui__events_8h_ac2a3871a6cf08c482dd60742855d43c3}{EVENT\_UVFB\_ALARM\_INTERRUPT}}\ =\ \textcolor{keyword}{static\_cast<}QEvent::Type\textcolor{keyword}{>}(QEvent::User\ +\ 4);}
+\DoxyCodeLine{00010\ \textcolor{keyword}{const}\ QEvent::Type\ \mbox{\hyperlink{custom__gui__events_8h_a7363df1dbde41a8345c85fbc3b038437}{EVENT\_TEMPERATURE\_RESISTIVIY\_RESULT\_INTERRUPT}}\ =\ \textcolor{keyword}{static\_cast<}QEvent::Type\textcolor{keyword}{>}(QEvent::User\ +\ 5);}
+\DoxyCodeLine{00011\ \textcolor{keyword}{const}\ QEvent::Type\ \mbox{\hyperlink{custom__gui__events_8h_ac0b3e25e23b62b9689a1ac0cb9b34510}{EVENT\_MEASURED\_LEVEL\_RESULT\_INTERRUPT}}\ =\ \textcolor{keyword}{static\_cast<}QEvent::Type\textcolor{keyword}{>}(QEvent::User\ +\ 6);}
+\DoxyCodeLine{00012\ \textcolor{keyword}{const}\ QEvent::Type\ \mbox{\hyperlink{custom__gui__events_8h_abc60f9fd078d358fd0d2691b64ae144e}{EVENT\_VERSION\_INFO}}\ =\ \textcolor{keyword}{static\_cast<}QEvent::Type\textcolor{keyword}{>}(QEvent::User\ +\ 7);}
+\DoxyCodeLine{00013\ \textcolor{keyword}{const}\ QEvent::Type\ \mbox{\hyperlink{custom__gui__events_8h_ae9a937c33fa777bed675debed66132ef}{EVENT\_TYPE\_2\_STATE\_STATUS\_INTERRUPT}}\ =\ \textcolor{keyword}{static\_cast<}QEvent::Type\textcolor{keyword}{>}(QEvent::User\ +\ 8);}
+\DoxyCodeLine{00014\ \textcolor{keyword}{const}\ QEvent::Type\ \mbox{\hyperlink{custom__gui__events_8h_ac94b6e95fdc374fe65474f43d5458032}{EVENT\_PRESURE\_LOW\_ALARM\_INTERRUPT}}\ =\ \textcolor{keyword}{static\_cast<}QEvent::Type\textcolor{keyword}{>}(QEvent::User\ +\ 9);}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_c_message_i_o_connected_a8df64a2c12235dcaa8159891a05a9be8}{CMessageIOConnected}}:\ \textcolor{keyword}{public}\ QEvent\{}
+\DoxyCodeLine{00017\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{class_c_message_i_o_connected_a8df64a2c12235dcaa8159891a05a9be8}{CMessageIOConnected}}(\textcolor{keyword}{const}\ std::string\ \&info)}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ :\ QEvent(\mbox{\hyperlink{custom__gui__events_8h_a1ed939f70b08d2250bc0d2e76b0c2cee}{EVENT\_IO\_CONNECTED}})}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ ,\mbox{\hyperlink{class_c_message_i_o_connected_ae5e91d7b449fcb5841eb612ebc6268f6}{info\_}}(info)\{\}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{class_c_message_i_o_connected_ae5e91d7b449fcb5841eb612ebc6268f6}{info\_}};}
+\DoxyCodeLine{00022\ \};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_c_message_i_o_disconnected_a26b4c34ff020bcd34942904e0a8b0ec6}{CMessageIODisconnected}}:\ \textcolor{keyword}{public}\ QEvent\{}
+\DoxyCodeLine{00025\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{class_c_message_i_o_disconnected_a26b4c34ff020bcd34942904e0a8b0ec6}{CMessageIODisconnected}}(\textcolor{keyword}{const}\ std::string\ \&info)}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ :\ QEvent(\mbox{\hyperlink{custom__gui__events_8h_ae1fbd5b112dfd4f475274ae213656e8a}{EVENT\_IO\_DISCONNECTED}})}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ ,\mbox{\hyperlink{class_c_message_i_o_disconnected_abd6fc4a447d702edc3a59259eb0dc33a}{info\_}}(info)\{\}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{class_c_message_i_o_disconnected_abd6fc4a447d702edc3a59259eb0dc33a}{info\_}};}
+\DoxyCodeLine{00030\ \};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_c_message_leak_alarm_interrupt_acdac14368e40b08ee18a460ae1fe1df1}{CMessageLeakAlarmInterrupt}}:\ \textcolor{keyword}{public}\ QEvent\{}
+\DoxyCodeLine{00033\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{class_c_message_leak_alarm_interrupt_acdac14368e40b08ee18a460ae1fe1df1}{CMessageLeakAlarmInterrupt}}(\textcolor{keyword}{const}\ std::string\&\ alarm\_id)}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ :\ QEvent(\mbox{\hyperlink{custom__gui__events_8h_aa0390896f33d197394bb13e212d8bf06}{EVENT\_LEAK\_ALARM\_INTERRUPT}})}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{class_c_message_leak_alarm_interrupt_a374eacee4927e300924f353868128681}{alarm\_id\_}}(alarm\_id)\{\}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{class_c_message_leak_alarm_interrupt_a374eacee4927e300924f353868128681}{alarm\_id\_}};}
+\DoxyCodeLine{00038\ \};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_c_messageuvfb_alarm_interrupt_aecae67a0bc7c652edfea083d8456ab8c}{CMessageuvfbAlarmInterrupt}}:\ \textcolor{keyword}{public}\ QEvent\{}
+\DoxyCodeLine{00041\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00042\ \ \ \ \ \mbox{\hyperlink{class_c_messageuvfb_alarm_interrupt_aecae67a0bc7c652edfea083d8456ab8c}{CMessageuvfbAlarmInterrupt}}(\textcolor{keyword}{const}\ std::string\&\ alarm\_id)}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ :\ QEvent(\mbox{\hyperlink{custom__gui__events_8h_ac2a3871a6cf08c482dd60742855d43c3}{EVENT\_UVFB\_ALARM\_INTERRUPT}})}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{class_c_messageuvfb_alarm_interrupt_a2cc9a58ac66ad3b5746ca4036198ba94}{alarm\_id\_}}(alarm\_id)\{\}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{class_c_messageuvfb_alarm_interrupt_a2cc9a58ac66ad3b5746ca4036198ba94}{alarm\_id\_}};}
+\DoxyCodeLine{00046\ \};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_c_messagepressure_low_alarm_interrupt_a384d5adedf5a657c7a1f4fdcf330bc42}{CMessagepressureLowAlarmInterrupt}}:\ \textcolor{keyword}{public}\ QEvent\{}
+\DoxyCodeLine{00049\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{class_c_messagepressure_low_alarm_interrupt_a384d5adedf5a657c7a1f4fdcf330bc42}{CMessagepressureLowAlarmInterrupt}}(\textcolor{keyword}{const}\ std::string\&\ alarm\_id)}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ :\ QEvent(\mbox{\hyperlink{custom__gui__events_8h_ac94b6e95fdc374fe65474f43d5458032}{EVENT\_PRESURE\_LOW\_ALARM\_INTERRUPT}})}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{class_c_messagepressure_low_alarm_interrupt_a8fcdf239ac41c48f7c368133de9fdcc4}{alarm\_id\_}}(alarm\_id)\{\}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{class_c_messagepressure_low_alarm_interrupt_a8fcdf239ac41c48f7c368133de9fdcc4}{alarm\_id\_}};}
+\DoxyCodeLine{00054\ \};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_c_message_version_info_a3aa9f97525fd065d72329aae6b9941b1}{CMessageVersionInfo}}:\ \textcolor{keyword}{public}\ QEvent\{}
+\DoxyCodeLine{00057\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00058\ \ \ \ \ \mbox{\hyperlink{class_c_message_version_info_a3aa9f97525fd065d72329aae6b9941b1}{CMessageVersionInfo}}(\textcolor{keyword}{const}\ std::string\&\ vInfo)}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ :\ QEvent(\mbox{\hyperlink{custom__gui__events_8h_abc60f9fd078d358fd0d2691b64ae144e}{EVENT\_VERSION\_INFO}})}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{class_c_message_version_info_a355b36d587f6097006d66d6bc023019f}{vInfo\_}}(vInfo)\{\}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{class_c_message_version_info_a355b36d587f6097006d66d6bc023019f}{vInfo\_}};}
+\DoxyCodeLine{00062\ \};}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_c_message_temperature_resistivity_interrupt_aec1f714dff01fc67bba265ec3d68abcb}{CMessageTemperatureResistivityInterrupt}}:\ \textcolor{keyword}{public}\ QEvent\{}
+\DoxyCodeLine{00065\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00066\ \ \ \ \ \mbox{\hyperlink{class_c_message_temperature_resistivity_interrupt_aec1f714dff01fc67bba265ec3d68abcb}{CMessageTemperatureResistivityInterrupt}}(\textcolor{keyword}{const}\ std::string\&\ result)}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ :\ QEvent(\mbox{\hyperlink{custom__gui__events_8h_a7363df1dbde41a8345c85fbc3b038437}{EVENT\_TEMPERATURE\_RESISTIVIY\_RESULT\_INTERRUPT}})}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{class_c_message_temperature_resistivity_interrupt_acd47e5ae4824050a9a0c05b1410a1bb4}{temp\_res\_}}(result)\{\}}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{class_c_message_temperature_resistivity_interrupt_acd47e5ae4824050a9a0c05b1410a1bb4}{temp\_res\_}};}
+\DoxyCodeLine{00070\ \};}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_c_message_measured_level_interrupt_ada2410c50acd6c5f1dac40e2ae623285}{CMessageMeasuredLevelInterrupt}}:\ \textcolor{keyword}{public}\ QEvent\{}
+\DoxyCodeLine{00073\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00074\ \ \ \ \ \mbox{\hyperlink{class_c_message_measured_level_interrupt_ada2410c50acd6c5f1dac40e2ae623285}{CMessageMeasuredLevelInterrupt}}(\textcolor{keyword}{const}\ std::string\&\ result)}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ :\ QEvent(\mbox{\hyperlink{custom__gui__events_8h_ac0b3e25e23b62b9689a1ac0cb9b34510}{EVENT\_MEASURED\_LEVEL\_RESULT\_INTERRUPT}})}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{class_c_message_measured_level_interrupt_a505af39abc33d31f66d26a8195eff413}{level\_}}(result)\{\}}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{class_c_message_measured_level_interrupt_a505af39abc33d31f66d26a8195eff413}{level\_}};}
+\DoxyCodeLine{00078\ \};}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_c_message_type2_state_status_interrupt_a1f3c230f6f32fe20b632fb91533fb14f}{CMessageType2StateStatusInterrupt}}:\ \textcolor{keyword}{public}\ QEvent\{}
+\DoxyCodeLine{00081\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{class_c_message_type2_state_status_interrupt_a1f3c230f6f32fe20b632fb91533fb14f}{CMessageType2StateStatusInterrupt}}(\textcolor{keyword}{const}\ std::string\&\ result)}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ :\ QEvent(\mbox{\hyperlink{custom__gui__events_8h_ae9a937c33fa777bed675debed66132ef}{EVENT\_TYPE\_2\_STATE\_STATUS\_INTERRUPT}})}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{class_c_message_type2_state_status_interrupt_ac8d4535dc9577219f6f88a0731ab765f}{t2\_state\_}}(result)\{\}}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{class_c_message_type2_state_status_interrupt_ac8d4535dc9577219f6f88a0731ab765f}{t2\_state\_}};}
+\DoxyCodeLine{00086\ \};}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CUSTOM\_GUI\_EVENTS}}
+\DoxyCodeLine{00089\ }
+
+\end{DoxyCode}

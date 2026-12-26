@@ -1,0 +1,9 @@
+../src/modules/status_indicator.c:41:6:vUpdateStatusCallback	16	static
+../src/modules/status_indicator.c:60:9:lLED_ON	16	static
+../src/modules/status_indicator.c:65:9:lLED_OFF	16	static
+../src/modules/status_indicator.c:70:6:set_error	16	static
+../src/modules/status_indicator.c:75:10:get_error	4	static
+../src/modules/status_indicator.c:80:6:set_worning	16	static
+../src/modules/status_indicator.c:85:10:get_worning	4	static
+../src/modules/status_indicator.c:90:6:clear_error	16	static
+../src/modules/status_indicator.c:95:6:clear_worning	16	static

@@ -1,0 +1,47 @@
+\doxysection{configconductivity.\+h}
+\hypertarget{configconductivity_8h_source}{}\label{configconductivity_8h_source}\index{SysConfig/configconductivity.h@{SysConfig/configconductivity.h}}
+\mbox{\hyperlink{configconductivity_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CONFIGCONDUCTIVITY\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CONFIGCONDUCTIVITY\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QDialog>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{iosyscontrol_8h}{../include/SDIO/iosyscontrol.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespace_ui}{Ui}}\ \{}
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_ui_1_1config_conductivity}{configConductivity}};}
+\DoxyCodeLine{00009\ \}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classconfig_conductivity_a01298d34740ea6785e5d7da38c532190}{configConductivity}}\ :\ \textcolor{keyword}{public}\ QDialog}
+\DoxyCodeLine{00012\ \{}
+\DoxyCodeLine{00013\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classconfig_conductivity_a01298d34740ea6785e5d7da38c532190}{configConductivity}}(QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{classconfig_conductivity_aedad23b78f6f15bfcaa8fe786cfb2695}{\string~configConductivity}}();}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconfig_conductivity_ada1b0c7fab05b7dd91ccf50e5bebb227}{customEvent}}(QEvent\ *event);}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classconfig_conductivity_ae628a28bd800d36bba2487e3025125fb}{io\_event\_handler}}(\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IOSysControl::IO\_EVENT}}\ event,\ std::string\ info);}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ init\_ui();}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_type\_2\_cell();}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ save\_type\_2\_cell();}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ void\ enable\_type\_2\_cell();}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_type\_1\_cell();}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ save\_type\_1\_cell();}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ enable\_type\_1\_cell();}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_pushButton\_setCell\_clicked();}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_pushButtonclose\_clicked();}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{class_ui_1_1config_conductivity}{Ui::configConductivity}}\ *ui;}
+\DoxyCodeLine{00039\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CONFIGCONDUCTIVITY\_H}}
+
+\end{DoxyCode}

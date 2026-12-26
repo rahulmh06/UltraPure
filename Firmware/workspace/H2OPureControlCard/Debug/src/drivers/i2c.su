@@ -1,0 +1,17 @@
+D:\Rahul Oturkar\Firmware\workspace\CMSIS_CORE_LPC17xx\inc/core_cm3.h:1323:22:NVIC_EnableIRQ	16	static
+../src/drivers/i2c.c:48:10:i2c1_stat_buf	4	static
+../src/drivers/i2c.c:49:10:i2c1_stat_pos	4	static
+../src/drivers/i2c.c:50:10:i2c2_stat_buf	4	static
+../src/drivers/i2c.c:51:10:i2c2_stat_pos	4	static
+../src/drivers/i2c.c:58:6:i2c1_init	24	static
+../src/drivers/i2c.c:114:6:i2c2_init	24	static
+../src/drivers/i2c.c:170:10:i2c1_send	24	static
+../src/drivers/i2c.c:203:10:i2c2_send	24	static
+../src/drivers/i2c.c:235:10:i2c1_receive	24	static
+../src/drivers/i2c.c:267:10:i2c2_receive	24	static
+../src/drivers/i2c.c:298:6:I2C1_IRQHandler	16	static
+../src/drivers/i2c.c:465:6:I2C2_IRQHandler	16	static
+../src/drivers/i2c.c:631:16:to_i2c1_read_address	16	static
+../src/drivers/i2c.c:634:16:to_i2c1_write_address	16	static
+../src/drivers/i2c.c:638:16:to_i2c2_read_address	16	static
+../src/drivers/i2c.c:641:16:to_i2c2_write_address	16	static

@@ -1,0 +1,37 @@
+\doxysection{level\+\_\+control.\+h}
+\hypertarget{level__control_8h_source}{}\label{level__control_8h_source}\index{IOCom/level\_control.h@{IOCom/level\_control.h}}
+\mbox{\hyperlink{level__control_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ LEVEL\_CONTROL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ LEVEL\_CONTROL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include"{}\mbox{\hyperlink{commands_8h}{sdio/commands.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classlevel__control_aac0fc9df75420e04f9d01af597271fc2}{level\_control}}}
+\DoxyCodeLine{00008\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00010\ \ \ \ \ \mbox{\hyperlink{classlevel__control_aac0fc9df75420e04f9d01af597271fc2}{level\_control}}();}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel__control_a8502d25849078c34cff3bff3d9744cab}{load\_level\_config}}();}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel__control_ad0d3a9560278d5920554eb98f56134a3}{calibrate\_level}}(std::string\ calLvl,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{void}\ enable\_level\_measurement(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}\ value);}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_level\_calibration();}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_level\_setpoints();}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ calibrate\_level\_full(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ calibrate\_level\_empty(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ calibrate\_level\_min(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{void}\ calibrate\_level\_max(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ calibrate\_level\_start(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ calibrate\_level\_liters(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{bool}\ level\_eneable\_=\textcolor{keyword}{false};}
+\DoxyCodeLine{00029\ \};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ LEVEL\_CONTROL\_H}}
+
+\end{DoxyCode}

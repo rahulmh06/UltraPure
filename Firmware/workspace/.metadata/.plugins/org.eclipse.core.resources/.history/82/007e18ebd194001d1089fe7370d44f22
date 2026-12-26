@@ -1,0 +1,523 @@
+#include "SM_PureWater.h"
+#include "StateMachine.h"
+#include "output_controller.h"
+#include "input.h"
+#include "fb_allocator.h"
+#include "task.h"
+
+typedef enum {STOP=0, RINSING, PRODUCTION, UNDEFINED=0xff} RUN_MODE;
+
+typedef struct
+{
+	RUN_MODE run_mode;
+
+	unsigned short rinsingValveOnTime;
+	unsigned short diverValveOnTime;
+	unsigned short pressureBuildTime;
+	unsigned short diverValveOffTime;
+
+	// output control Id
+	unsigned short FeedWaterPressurePumpID;
+	unsigned short FeedwaterValveID;
+	unsigned short RO_PumpID;
+	unsigned short RinsingValveID;
+
+	unsigned short DiversionValveID;
+
+	unsigned short PermeateValveID;
+
+	unsigned short EDIValveID;
+
+	// input check
+	unsigned short FeedWaterPressureSensorID;
+
+
+} PureWaterControl;
+
+
+// Define private instance of PureWaterControl state machine
+PureWaterControl PureWaterControlObj; // state machine data object
+SM_DEFINE(PureWaterSM, &PureWaterControlObj)
+t2_status stat_t2;
+
+// State enumeration order must match the order of state
+// method entries in the state map
+enum States
+{
+	ST_IDLE=0,
+	ST_COMPLETED,
+	ST_FAILED,
+
+	ST_START_PUREWATER,
+	ST_BUILD_PRESSURE,
+	ST_RINSING,
+	ST_DIVERSION,
+	ST_PERMEATE,
+	ST_PRODUCTION,
+
+	ST_MAX_STATES
+};
+
+// State machine state functions
+STATE_DECLARE(Idle, NoEventData)
+ENTRY_DECLARE(Idle, NoEventData)
+
+STATE_DECLARE(Completed, NoEventData)
+
+STATE_DECLARE(Failed, NoEventData)
+
+STATE_DECLARE(StartPureWater, RUN_MODE)
+GUARD_DECLARE(StartPureWater, RUN_MODE)
+
+STATE_DECLARE(BuildPressure, NoEventData)
+ENTRY_DECLARE(BuildPressure, NoEventData)
+
+STATE_DECLARE(Rinsing, NoEventData)
+ENTRY_DECLARE(Rinsing, NoEventData)
+
+STATE_DECLARE(Diversion, NoEventData)
+ENTRY_DECLARE(Diversion, NoEventData)
+
+STATE_DECLARE(Permeate, NoEventData)
+ENTRY_DECLARE(Permeate, NoEventData)
+
+STATE_DECLARE(Production, NoEventData)
+
+
+// State map to define state function order
+BEGIN_STATE_MAP_EX(PureWaterControl)
+STATE_MAP_ENTRY_ALL_EX(ST_Idle, 0, EN_Idle, 0)
+STATE_MAP_ENTRY_EX(ST_Completed)
+STATE_MAP_ENTRY_EX(ST_Failed)
+
+STATE_MAP_ENTRY_ALL_EX(ST_StartPureWater, GD_StartPureWater, 0, 0)
+STATE_MAP_ENTRY_ALL_EX(ST_BuildPressure, 0, EN_BuildPressure, 0)
+STATE_MAP_ENTRY_ALL_EX(ST_Rinsing, 0, EN_Rinsing, 0)
+STATE_MAP_ENTRY_ALL_EX(ST_Diversion, 0, EN_Diversion, 0)
+STATE_MAP_ENTRY_ALL_EX(ST_Permeate, 0, EN_Permeate, 0)
+STATE_MAP_ENTRY_EX(ST_Production)
+END_STATE_MAP_EX(PureWaterControl)
+
+//set sm start external event
+EVENT_DEFINE(CFG_Start, NoEventData)
+{
+	BEGIN_TRANSITION_MAP   							// - Current State -
+	TRANSITION_MAP_ENTRY(ST_START_PUREWATER)        // ST_IDLE
+	TRANSITION_MAP_ENTRY(CANNOT_HAPPEN)             // ST_COMPLETED
+	TRANSITION_MAP_ENTRY(CANNOT_HAPPEN)             // ST_FAILED
+
+	TRANSITION_MAP_ENTRY(EVENT_IGNORED)             // ST_START_PUREWATER
+	TRANSITION_MAP_ENTRY(EVENT_IGNORED)             // ST_BUILD_PRESSURE
+	TRANSITION_MAP_ENTRY(EVENT_IGNORED)             // ST_RINSING
+	TRANSITION_MAP_ENTRY(EVENT_IGNORED)             // ST_DIVERSION
+	TRANSITION_MAP_ENTRY(EVENT_IGNORED)             // ST_PERMEATE
+	TRANSITION_MAP_ENTRY(EVENT_IGNORED)             // ST_PRODUCTION
+	END_TRANSITION_MAP(PureWaterControl, pEventData)
+}
+
+//set sm cancel external event
+EVENT_DEFINE(CFG_Cancel, NoEventData)
+{
+	BEGIN_TRANSITION_MAP							// - Current State -
+	TRANSITION_MAP_ENTRY(ST_FAILED)  				// ST_IDLE
+	TRANSITION_MAP_ENTRY(ST_FAILED)  				// ST_COMPLETED
+	TRANSITION_MAP_ENTRY(ST_FAILED)      			// ST_FAILED
+
+	TRANSITION_MAP_ENTRY(ST_FAILED)                 // ST_START_PUREWATER
+	TRANSITION_MAP_ENTRY(ST_FAILED)             	// ST_START_PRESSURE
+	TRANSITION_MAP_ENTRY(ST_FAILED)             	// ST_RINSING
+	TRANSITION_MAP_ENTRY(ST_FAILED)             	// ST_DIVERSION
+	TRANSITION_MAP_ENTRY(ST_FAILED)             	// ST_PERMEATE
+	TRANSITION_MAP_ENTRY(ST_FAILED)             	// ST_PRODUCTION
+	END_TRANSITION_MAP(PureWaterControl, pEventData)
+}
+
+/***********************************************************/
+//         Miscellaneous
+/***********************************************************/
+
+void pureWater_event(uint8_t eventId)
+{
+	RUN_MODE *mode;
+	switch(eventId){
+	case '0':
+		mode = SM_XAlloc(sizeof(RUN_MODE));
+		*mode = STOP;
+		SM_Event(PureWaterSM, CFG_Cancel, mode);
+		break;
+	case'1':
+		mode = SM_XAlloc(sizeof(RUN_MODE));
+		*mode = PRODUCTION;
+		SM_Event(PureWaterSM, CFG_Start, mode);
+		break;
+	}
+}
+
+void init_PureWaterSM()
+{
+	ALLOC_Init();
+
+	PureWaterControlObj.run_mode=STOP;
+	//	PureWaterControlObj.pollActive=FALSE;
+	PureWaterControlObj.rinsingValveOnTime=0;
+	PureWaterControlObj.diverValveOnTime=0;
+	PureWaterControlObj.pressureBuildTime=0;
+	PureWaterControlObj.diverValveOffTime=0;
+
+	PureWaterControlObj.FeedWaterPressurePumpID=MAX_DO;
+	PureWaterControlObj.FeedwaterValveID=MAX_DO;
+	PureWaterControlObj.RO_PumpID=MAX_DO;
+	PureWaterControlObj.RinsingValveID=MAX_DO;
+	PureWaterControlObj.DiversionValveID=MAX_DO;
+	PureWaterControlObj.PermeateValveID=MAX_DO;
+	PureWaterControlObj.EDIValveID=MAX_DO;
+
+	PureWaterControlObj.FeedWaterPressureSensorID=MAXINPUTS;
+
+
+	stat_t2.stateId=ST_IDLE;
+	stat_t2.progressTime=0;
+
+	//	ALLOC_Term(); // on exit sm
+}
+
+void configure_type2_output(uint8_t fnId, int DOId)
+{
+	if(DOId >= MAX_DO) return;
+
+	switch(fnId){
+	case'A':
+		PureWaterControlObj.FeedWaterPressurePumpID = DOId;
+		break;
+	case'B':
+		PureWaterControlObj.FeedwaterValveID = DOId;
+		break;
+	case'C':
+		PureWaterControlObj.RO_PumpID = DOId;
+		break;
+	case 'D':
+		PureWaterControlObj.RinsingValveID = DOId;
+		break;
+	case 'E':
+		PureWaterControlObj.DiversionValveID = DOId;
+		break;
+	case 'F':
+		PureWaterControlObj.PermeateValveID = DOId;
+		break;
+	case 'G':
+		PureWaterControlObj.EDIValveID = DOId;
+		break;
+	default:
+		break;
+	}
+}
+
+void configure_type2_input(uint8_t fnId, int DIId)
+{
+	if(DIId >= MAXINPUTS) return;
+	switch(fnId){
+	case'!':
+		PureWaterControlObj.FeedWaterPressureSensorID = DIId;
+		break;
+	default:
+		break;
+	}
+}
+
+void configure_type2_timing(uint8_t fnId, int value)
+{
+	if(value >= 999999) return;
+
+	switch(fnId){
+	case'a':
+		PureWaterControlObj.rinsingValveOnTime = value;
+		break;
+	case'b':
+		PureWaterControlObj.diverValveOnTime = value;
+		break;
+	case 'c':
+		PureWaterControlObj.diverValveOffTime = value;
+		break;
+	case 'd':
+		PureWaterControlObj.pressureBuildTime = value;
+		break;
+	default:
+		break;
+	}
+
+}
+
+void init_t2_output(BOOL enable)
+{
+	if(enable == FALSE){
+		//set all output to low + disable all output
+		lDO_OFF(PureWaterControlObj.FeedWaterPressurePumpID);
+		lDO_disable(PureWaterControlObj.FeedWaterPressurePumpID);
+		lDO_OFF(PureWaterControlObj.FeedwaterValveID);
+		lDO_disable(PureWaterControlObj.FeedwaterValveID);
+		lDO_OFF(PureWaterControlObj.RO_PumpID);
+		lDO_disable(PureWaterControlObj.RO_PumpID);
+		lDO_OFF(PureWaterControlObj.RinsingValveID);
+		lDO_disable(PureWaterControlObj.RinsingValveID);
+		lDO_OFF(PureWaterControlObj.DiversionValveID);
+		lDO_disable(PureWaterControlObj.DiversionValveID);
+		lDO_OFF(PureWaterControlObj.PermeateValveID);
+		lDO_disable(PureWaterControlObj.PermeateValveID);
+		lDO_OFF(PureWaterControlObj.EDIValveID);
+		lDO_disable(PureWaterControlObj.EDIValveID);
+	}else{
+		//enable all output
+		lDO_enable(PureWaterControlObj.FeedWaterPressurePumpID);
+		lDO_enable(PureWaterControlObj.FeedwaterValveID);
+		lDO_enable(PureWaterControlObj.RO_PumpID);
+		lDO_enable(PureWaterControlObj.RinsingValveID);
+		lDO_enable(PureWaterControlObj.DiversionValveID);
+		lDO_enable(PureWaterControlObj.PermeateValveID);
+		lDO_enable(PureWaterControlObj.EDIValveID);
+	}
+}
+
+void init_t2_input(BOOL enable)
+{
+	if(enable == FALSE){
+		lDI_disable(PureWaterControlObj.FeedWaterPressureSensorID);
+	}else{
+		lDI_enable(PureWaterControlObj.FeedWaterPressureSensorID);
+	}
+}
+
+/***********************************************************/
+//         ST_IDLE
+/***********************************************************/
+STATE_DEFINE(Idle, NoEventData)
+{
+	stat_t2.stateId=ST_IDLE;
+	stat_t2.progressTime=0;
+
+	PureWaterControlObj.run_mode = STOP;
+
+}
+
+ENTRY_DEFINE(Idle, NoEventData)
+{
+	stat_t2.stateId=ST_IDLE;
+	stat_t2.progressTime=0;
+
+	init_t2_output(FALSE);
+	init_t2_input(FALSE);
+}
+
+/***********************************************************/
+//         ST_COMPLETED
+/***********************************************************/
+STATE_DEFINE(Completed, NoEventData)
+{
+	stat_t2.stateId=ST_COMPLETED;
+	stat_t2.progressTime=0;
+
+	SM_InternalEvent(ST_IDLE, NULL);
+}
+/***********************************************************/
+//         ST_FAILED
+/***********************************************************/
+STATE_DEFINE(Failed, NoEventData)
+{
+	stat_t2.stateId=ST_FAILED;
+	stat_t2.progressTime=0;
+
+
+	// switch off all operations
+	SM_InternalEvent(ST_IDLE, NULL);
+}  
+/***********************************************************/
+//         ST_START_PUREWATER
+/***********************************************************/
+// Start the SM.
+STATE_DEFINE(StartPureWater, RUN_MODE)
+{
+	stat_t2.stateId=ST_START_PUREWATER;
+	stat_t2.progressTime=0;
+
+	PureWaterControlObj.run_mode = *pEventData;
+	if(PureWaterControlObj.run_mode != STOP){
+		init_t2_output(TRUE);
+		init_t2_input(TRUE);
+		SM_InternalEvent(ST_BUILD_PRESSURE, NULL);
+	}
+}
+
+// Guard condition to determine whether StartPureWater state is in progress.
+GUARD_DEFINE(StartPureWater, RUN_MODE)
+{
+	stat_t2.stateId=ST_START_PUREWATER;
+	stat_t2.progressTime=0;
+
+	//stop is allowed in all states
+	// all other are ignored if not in stop condition
+
+	if ((*pEventData == STOP)||(PureWaterControlObj.run_mode == STOP ))
+		return TRUE;    // event to stop or sm is stopped so ready to start.
+	else
+		return FALSE;   // sm running. Can't change / restart.
+}
+/***********************************************************/
+//         ST_BUILD_PRESSURE
+/***********************************************************/
+// wait for pressure building
+STATE_DEFINE(BuildPressure, NoEventData)
+{
+	stat_t2.stateId=ST_BUILD_PRESSURE;
+	stat_t2.progressTime=PureWaterControlObj.pressureBuildTime;
+
+	TickType_t xDelay = PureWaterControlObj.pressureBuildTime / portTICK_PERIOD_MS;
+
+	if(PureWaterControlObj.FeedWaterPressureSensorID == MAXINPUTS){ // sensor not configured
+		SM_InternalEvent(ST_RINSING, NULL); // next stage
+	}else{ // wait for pressure build
+		while(xDelay){
+			if(xDelay > 100){
+				xDelay -= 100;
+				vTaskDelay(100);
+			}else{
+				if(xDelay){
+					vTaskDelay(xDelay);
+					xDelay=0;
+				}
+			}
+
+			if(!lSENSOR_Read(PureWaterControlObj.FeedWaterPressureSensorID)){
+				SM_InternalEvent(ST_RINSING, NULL);
+				break;
+			}
+		}
+
+		if(!xDelay){
+			SM_InternalEvent(ST_FAILED, NULL);
+		}
+	}
+}
+
+ENTRY_DEFINE(BuildPressure, NoEventData)
+{
+	stat_t2.stateId=ST_BUILD_PRESSURE;
+	stat_t2.progressTime=PureWaterControlObj.pressureBuildTime;
+
+	if(PureWaterControlObj.FeedWaterPressurePumpID != MAX_DO){
+		// switch on external pump
+		lDO_ON(PureWaterControlObj.FeedWaterPressurePumpID);
+	}
+}
+
+/***********************************************************/
+//         ST_RINSING
+/***********************************************************/
+// Start rinsing
+STATE_DEFINE(Rinsing, NoEventData)
+{
+	stat_t2.stateId=ST_RINSING;
+	stat_t2.progressTime=PureWaterControlObj.rinsingValveOnTime;
+
+	TickType_t xDelay = PureWaterControlObj.rinsingValveOnTime / portTICK_PERIOD_MS;
+
+	vTaskDelay(xDelay);
+
+	SM_InternalEvent(ST_DIVERSION, NULL);
+
+}
+
+ENTRY_DEFINE(Rinsing, NoEventData)
+{
+	stat_t2.stateId=ST_RINSING;
+	stat_t2.progressTime=PureWaterControlObj.rinsingValveOnTime;
+
+
+	if(PureWaterControlObj.FeedwaterValveID != MAX_DO){
+		// switch on RO feed water valve
+		lDO_ON(PureWaterControlObj.FeedwaterValveID);
+	}
+
+	if(PureWaterControlObj.RO_PumpID != MAX_DO){
+		// switch on RO pump valve
+		lDO_ON(PureWaterControlObj.RO_PumpID);
+	}
+
+	if(PureWaterControlObj.RinsingValveID != MAX_DO){
+		// switch on rinsing valve
+		lDO_ON(PureWaterControlObj.RinsingValveID);
+	}
+}
+
+/***********************************************************/
+//         ST_DIVERSION
+/***********************************************************/
+// Start diversion
+STATE_DEFINE(Diversion, NoEventData)
+{
+	stat_t2.stateId=ST_DIVERSION;
+	stat_t2.progressTime=PureWaterControlObj.diverValveOnTime;
+
+	TickType_t xDelay = PureWaterControlObj.diverValveOnTime / portTICK_PERIOD_MS;
+
+	vTaskDelay(xDelay);
+
+	if(PureWaterControlObj.run_mode==PRODUCTION){
+		SM_InternalEvent(ST_PERMEATE, NULL);
+	}else{
+		SM_InternalEvent(ST_COMPLETED, NULL);
+	}
+}
+
+ENTRY_DEFINE(Diversion, NoEventData)
+{
+	if(PureWaterControlObj.DiversionValveID != MAX_DO){
+		// switch on diversion valve
+		lDO_ON(PureWaterControlObj.DiversionValveID);
+	}
+
+}
+/***********************************************************/
+//         ST_PERMEATE
+/***********************************************************/
+// Start Permeate
+STATE_DEFINE(Permeate, NoEventData)
+{
+	stat_t2.stateId=ST_PERMEATE;
+	stat_t2.progressTime=PureWaterControlObj.diverValveOnTime;
+
+	TickType_t xDelay = PureWaterControlObj.diverValveOffTime / portTICK_PERIOD_MS;
+
+	vTaskDelay(xDelay);
+
+	lDO_OFF(PureWaterControlObj.DiversionValveID);
+
+	if(PureWaterControlObj.run_mode==PRODUCTION){
+		SM_InternalEvent(ST_PRODUCTION, NULL);
+	}else{
+		SM_InternalEvent(ST_COMPLETED, NULL);
+	}
+}
+
+ENTRY_DEFINE(Permeate, NoEventData)
+{
+	stat_t2.stateId=ST_PERMEATE;
+	stat_t2.progressTime=PureWaterControlObj.diverValveOnTime;
+
+	if(PureWaterControlObj.PermeateValveID != MAX_DO){
+		// switch on permeate valve
+		lDO_ON(PureWaterControlObj.PermeateValveID);
+	}
+}
+/***********************************************************/
+//         ST_PRODUCTION
+/***********************************************************/
+STATE_DEFINE(Production, NoEventData)
+{
+	stat_t2.stateId=ST_PRODUCTION;
+	stat_t2.progressTime=0;
+
+	while(PureWaterControlObj.run_mode==STOP) // + production stop
+	{}
+
+	SM_InternalEvent(ST_COMPLETED, NULL);
+}
+/***********************************************************/

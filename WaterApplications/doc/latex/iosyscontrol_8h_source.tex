@@ -1,0 +1,54 @@
+\doxysection{iosyscontrol.\+h}
+\hypertarget{iosyscontrol_8h_source}{}\label{iosyscontrol_8h_source}\index{include/SDIO/iosyscontrol.h@{include/SDIO/iosyscontrol.h}}
+\mbox{\hyperlink{iosyscontrol_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IOSYSCONTROL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IOSYSCONTROL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../include/shairedlib\_global.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespace_i_o_sys_control}{IOSysControl}}}
+\DoxyCodeLine{00009\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IO\_EVENT}}\{}
+\DoxyCodeLine{00011\ \ \ \ \ \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa55a99f925686214c079dd2e9655c105b}{EVENT\_CONNECTED}},}
+\DoxyCodeLine{00012\ \ \ \ \ \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aad941a311eaec32839454568e5b6b6ac7}{EVENT\_DISCONNECTED}},}
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa99d5b16f4c814d3d8248346a99051724}{EVENT\_VERSION\_INFO}},}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa786ee36e816a3d405f1cff048d6d90f6}{TYPE2\_STATE\_STATUS}},}
+\DoxyCodeLine{00015\ \ \ \ \ \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa6f67f731953a292cb132afccaae5aa63}{LEAK\_ALARM}},}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa42dc704ccb4d2a9eb29d135e95e1e350}{UV\_FB\_ALARM}},}
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa0a60bdb58a3b7d1a1cd837b52f8a61ad}{PRESSURE\_LOW\_ALARM}},}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa97c2ebc9bacfcc5adf87db0235e770b8}{TEMPERATURE\_RESISTIVITY}},}
+\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa9f30db4170ceceb17d9d91f6ebe3ed63}{MEASURED\_LEVEL}}}
+\DoxyCodeLine{00020\ \};}
+\DoxyCodeLine{00021\ \textcolor{keyword}{typedef}\ std::function<void\ (\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IO\_EVENT}},\ std::string)>\ \mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IO\_EVENT\_HANDLER}};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_sys_control_a3837227d5dd3cea71988efe3f50a55ea}{init}}();}
+\DoxyCodeLine{00024\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_sys_control_a346c2bd8fbaa6b5e679eb3a389dd76af}{finish}}();}
+\DoxyCodeLine{00025\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_sys_control_a87fe898d1883b5b958bef06639643e67}{register\_event\_handler}}(std::string\ uid,\ \mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IO\_EVENT\_HANDLER}}\ hndl);}
+\DoxyCodeLine{00026\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_sys_control_a24b088efaceb3dbc0ed5c112b6f6e914}{clear\_event\_handler}}(std::string\ uid);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_sys_control_a1a876017561de9879309944566178fbd}{set\_productionMode}}(std::string\ mode);}
+\DoxyCodeLine{00029\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_sys_control_a3ba2ba7e80262b1733a2ce846edec294}{enable\_temperature\_compensation}}(std::string\ stat);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{//calLvl\ -\/>}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ "{}min"{}\ \%}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ "{}max"{}\ \%}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ "{}start"{}\ \%}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ "{}liters"{}}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ "{}empty"{}\ count}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ "{}full"{}\ count}}
+\DoxyCodeLine{00039\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespace_i_o_sys_control_aaeae41bb3c6faaed89ae99d816f6f1ed}{calibrate\_level}}(std::string\ calLvl,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{comment}{//\ \{}}
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ CSDIO::instance\_.enable\_uvfb\_detection(fbID,CSDIO::control::CONTROL\_ON);}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ IOSYSCONTROL\_H}}
+
+\end{DoxyCode}

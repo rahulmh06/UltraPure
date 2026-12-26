@@ -1,0 +1,201 @@
+\doxysection{configuration.\+h}
+\hypertarget{include_2configuration_8h_source}{}\label{include_2configuration_8h_source}\index{include/configuration.h@{include/configuration.h}}
+\mbox{\hyperlink{include_2configuration_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CONFIGURATION}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CONFIGURATION}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QtCore/QtGlobal>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#if\ defined(Q\_OS\_LINUX)}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#elif\ defined(Q\_OS\_WIN)}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ CFG\_FILE\ \ "{}C:/Windows/AppData/etc/setpws.cfg"{}}}
+\DoxyCodeLine{00011\ \textcolor{keyword}{const}\ std::string\ CFG\_LOG\_PATH(\textcolor{stringliteral}{"{}C:/Windows/AppData/var/Log\_Files/"{}});}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ CFG\_STORAGE\_NAME\ \ \ \ "{}setpws"{}}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ MAX\_DO\ 18}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ MAX\_DI\ 5}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ MAX\_UVFB\ 3}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ MAX\_CELL\ 12}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ system\ configuration}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ CFG\_SYS\_NAME\ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.sys.name"{}}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{comment}{//input}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ CFG\_SYS\_LEAKDETECTOR\_1\ \ \ "{}app\_settings.sys.LEAKDETECTOR\_1"{}}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ CFG\_SYS\_LEAKDETECTOR\_2\ \ \ "{}app\_settings.sys.LEAKDETECTOR\_2"{}}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//optput}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ CFG\_SYS\_OUTPUT\_EN\_DIS\ \ \ "{}app\_settings.sys.output\_enable\_disable"{}}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ temperature\ compensation}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ CFG\_SYS\_TEMP\_COMP\ \ \ \ \ \ \ \ "{}app\_settings.sys.temp\_comp"{}}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ const\ std::string\ CFG\_LOG\_PATH("{}C:/Windows/App\_Data/var/Log\_Files/"{});}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{comment}{//\#define\ VERSION\_FILE\ \ "{}C:/Windows/AppData/etc/app\_version.cfg"{}}}
+\DoxyCodeLine{00042\ \textcolor{comment}{//\#define\ REMOTE\_LANGUAGE\_FILE\ \ "{}C:/Windows/AppData/etc/language\_settings.cfg"{}}}
+\DoxyCodeLine{00043\ \textcolor{comment}{//\#define\ REMOTE\_LOGOUT\_FILE\ \ "{}C:/Windows/AppData/etc/AutologOffTime.cfg"{}}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\#define\ REMOTE\_LOGED\_IN\_USER\_FILE\ \ "{}C:/Windows/AppData/etc/LoggedInUser.cfg"{}}}
+\DoxyCodeLine{00045\ \textcolor{comment}{//\#define\ REMOTE\_DATE\_FORMAT\_FILE\ \ "{}C:/Windows/AppData/etc/UniformDateFormat.cfg"{}}}
+\DoxyCodeLine{00046\ \textcolor{comment}{//\#define\ REMOTE\_THEME\_FILE\ \ "{}C:/Windows/AppData/etc/theme.cfg"{}}}
+\DoxyCodeLine{00047\ \textcolor{comment}{//const\ std::string\ CFG\_DATA\_PATH("{}C:/Windows/AppData/var/data/"{});}}
+\DoxyCodeLine{00048\ \textcolor{comment}{//const\ std::string\ CFG\_REPORTS\_PATH("{}C:/Windows/AppData/var/Reports/"{});}}
+\DoxyCodeLine{00049\ \textcolor{comment}{//const\ std::string\ CFG\_LOG\_PATH("{}C:/Windows/AppData/var/Log\_Files/"{});}}
+\DoxyCodeLine{00050\ \textcolor{comment}{//const\ std::string\ CFG\_REFERENCE\_INFO\_PATH("{}C:/Windows/AppData/var/Images/"{});}}
+\DoxyCodeLine{00051\ \textcolor{comment}{//const\ std::string\ CFG\_REFERENCE\_INFO\_OCV\_PATH("{}C:/Windows/AppData/var/data/OCV/"{});}}
+\DoxyCodeLine{00052\ \textcolor{comment}{//const\ std::string\ CFG\_REFERENCE\_INFO\_PRESENCE\_PATH("{}C:/Windows/AppData/var/data/PRESENCE/"{});}}
+\DoxyCodeLine{00053\ \textcolor{comment}{//const\ std::string\ CFG\_LICENCE\_PATH("{}C:/Windows/AppData/var/License/"{});}}
+\DoxyCodeLine{00054\ \textcolor{comment}{//const\ std::string\ CFG\_WORKING\_FOLDER\_PATH\ ("{}C:/VisionSystem/packages/VisionSystem/data/"{});}}
+\DoxyCodeLine{00055\ \textcolor{comment}{//const\ std::string\ CFG\_IMAGE\_NOT\_AVAILABLE\_PATH\ ("{}C:/VisionSystem/packages/VisionSystem/data/imgnotavailable/"{});}}
+\DoxyCodeLine{00056\ \textcolor{comment}{//const\ std::string\ CFG\_ADOBE\_EXECUTABLE("{}SlimPDF\ Reader"{});}}
+\DoxyCodeLine{00057\ \textcolor{comment}{//const\ std::string\ CFG\_THIRD\_PARTY\_LICENSE("{}C:/Program\ Files/MVTec/HALCON-\/13.0/license/"{});}}
+\DoxyCodeLine{00058\ \textcolor{comment}{//const\ std::string\ CFG\_WEIGHT\_DATA\_FILE\_PATH("{}C:/Windows/AppData/etc/weight\_parameters.xml"{});}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{comment}{//\#define\ CFG\_CODE\_AND\_TEXT\_DATA\_FILE\_PATH\ "{}C:/Windows/AppData/etc/"{}}}
+\DoxyCodeLine{00061\ \textcolor{comment}{//const\ std::string\ CFG\_IO\_CONNECTION\_SETTING\_FILE\_PTH\ ("{}C:/Windows/AppData/etc/IO\_connection\_Details.txt"{});}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{comment}{//\#define\ CFG\_WEIGHT\_GRAPH\_SUPPORT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.enable\_weight\_graph"{}}}
+\DoxyCodeLine{00068\ \textcolor{comment}{//\#define\ CFG\_COMPANY\_NAME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.user\_policy.company\_name"{}}}
+\DoxyCodeLine{00069\ \textcolor{comment}{//\#define\ CFG\_COMPANY\_LOGO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.user\_policy.company\_logo"{}}}
+\DoxyCodeLine{00070\ \textcolor{comment}{//\#define\ CFG\_EXPORT\_PDF\_PATH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.user\_policy.export\_pdf\_path"{}}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{comment}{//\#define\ CFG\_UI\_LANGUAGE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.ui\_language"{}}}
+\DoxyCodeLine{00073\ \textcolor{comment}{//\#define\ CFG\_LANGUAGE\_FILE\_PATH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.ui\_language\_path"{}}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{comment}{//\#define\ CFG\_MIN\_PWD\_LENGTH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.user\_policy.min\_pwd\_length"{}}}
+\DoxyCodeLine{00076\ \textcolor{comment}{//\#define\ CFG\_PWD\_VALID\_PERIOD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.user\_policy.pwd\_valid\_period"{}}}
+\DoxyCodeLine{00077\ \textcolor{comment}{//\#define\ CFG\_PWD\_EXPIRY\_PROMPT\_PERIOD\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.user\_policy.pwd\_expiry\_prompt\_peroid"{}}}
+\DoxyCodeLine{00078\ \textcolor{comment}{//\#define\ CFG\_PWD\_USE\_COMPLEX\_PWD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.user\_policy.use\_complex\_pwd"{}}}
+\DoxyCodeLine{00079\ \textcolor{comment}{//\#define\ CFG\_USE\_KEYBOARD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.user\_policy.use\_keyboard"{}}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{comment}{//\#define\ CFG\_AUTHENTICATE\_CRITICAL\_OP\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.authenticate\_for\_critical\_op"{}}}
+\DoxyCodeLine{00082\ \textcolor{comment}{//\#define\ CFG\_AUTHENTICATE\_FOR\_SPECIFIC\_USER\ \ \ \ \ \ "{}app\_settings.global.auth\_alarms"{}}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{comment}{//\#define\ CFG\_CHECK\_BATCH\_STATUS\_IN\_INSPECTION\ \ \ \ "{}app\_settings.global.check\_batch\_status\_in\_inspection"{}}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \textcolor{comment}{//\#define\ CFG\_FINGER\_ACCESS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.finger\_access\_allowed"{}}}
+\DoxyCodeLine{00087\ \textcolor{comment}{//\#define\ CFG\_FPR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.fpr"{}}}
+\DoxyCodeLine{00088\ \textcolor{comment}{//\#define\ CFG\_FPR\_DBASE\_CONN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.fpr.db\_conn"{}}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{comment}{//\#define\ CFG\_REPORT\_PATH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.report\_path"{}}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{comment}{//\#define\ CFG\_NO\_OF\_LOGIN\_ATTEMPTS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.globel.no\_of\_login\_attempts"{}}}
+\DoxyCodeLine{00093\ \textcolor{comment}{//\#define\ CFG\_NO\_OF\_LAST\_ALLOWED\_PWD\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.globel.no\_of\_last\_allowed\_password"{}}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{comment}{//\#define\ CFG\_SYSTEM\_AUTOLOGOUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.system\_auto\_logout\_enable"{}}}
+\DoxyCodeLine{00096\ \textcolor{comment}{//\#define\ CFG\_SYSTEM\_AUTOLOGOUT\_TIMEOUT\ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.system\_auto\_logout\_tout"{}}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \textcolor{comment}{//\#define\ CFG\_SAVE\_INSPECTED\_IMAGES\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.save\_inspected\_images"{}\ //Save\ inspection\ images?\ (default\ is\ false)}}
+\DoxyCodeLine{00099\ \textcolor{comment}{//\#define\ CFG\_SAVE\_TYPE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.save\_type"{}\ //type\ of\ image\ to\ store:\ good\ 1,\ bad\ 2,\ both\ 3}}
+\DoxyCodeLine{00100\ \textcolor{comment}{//\#define\ CFG\_SAVE\_NUM\_IMAGES\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.number\_of\_images\_to\_save"{}\ //total\ images\ to\ store}}
+\DoxyCodeLine{00101\ \textcolor{comment}{//\#define\ CFG\_SAVE\_WHERE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.save\_insp\_imag\_dir"{}\ //directory\ path}}
+\DoxyCodeLine{00102\ \textcolor{comment}{//\#define\ CFG\_BKP\_PATH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.bkp\_path"{}}}
+\DoxyCodeLine{00103\ \textcolor{comment}{//\#define\ CFG\_BKP\_AUTO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.bkp\_auto"{}}}
+\DoxyCodeLine{00104\ \textcolor{comment}{//\#define\ CFG\_BKP\_DAYS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.bkp\_days"{}}}
+\DoxyCodeLine{00105\ \textcolor{comment}{//\#define\ CFG\_BKP\_DATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.bkp\_date"{}}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \textcolor{comment}{//\#define\ CFG\_MACHINE\_ID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.machine\_id"{}}}
+\DoxyCodeLine{00108\ \textcolor{comment}{//\#define\ CFG\_PDF\_LINES\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.lineEdit\_PDF\_Lines"{}}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{comment}{//\#define\ CFG\_APPS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.apps"{}}}
+\DoxyCodeLine{00111\ \textcolor{comment}{//\#define\ CFG\_APP\_CAM\_MAP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_cam\_map"{}}}
+\DoxyCodeLine{00112\ \textcolor{comment}{//\#define\ CFG\_APP\_DBASE\_CONN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.db\_conn"{}}}
+\DoxyCodeLine{00114\ \textcolor{comment}{//\#define\ CFG\_APP\_HIGH\_SPEED\_APP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.is\_high\_speed\_app"{}}}
+\DoxyCodeLine{00115\ \textcolor{comment}{//\#define\ CFG\_APP\_TNT\_PLUGIN\_AVAILABLE\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.is\_tnt\_plugin\_available"{}}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \textcolor{comment}{//\#define\ CFG\_PRINT\_TO\_INSPECT\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.print\_to\_inspect\_offset"{}}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{comment}{//\#define\ CFG\_DNT\_ASK\_REF\_PHARMACODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.pharmacode.dont\_ask\_reference"{}}}
+\DoxyCodeLine{00122\ \textcolor{comment}{//\#define\ CFG\_TEACH\_INTERLOCK\_PHARMACODE\ \ \ \ \ \ \ \ \ \ "{}app\_settings.pharmacode.teach\_interlock"{}}}
+\DoxyCodeLine{00123\ \textcolor{comment}{//\#define\ CFG\_STOP\_ON\_PHARMACODE\_ERROR\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.barcode.stop\_on\_pharmacode\_error"{}}}
+\DoxyCodeLine{00124\ \textcolor{comment}{//\#define\ CFG\_STOP\_ON\_FOREIGN\_BATCH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.barcode.stop\_on\_foreign\_batch"{}}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \textcolor{comment}{//\#define\ CFG\_DNT\_ASK\_REF\_BARCODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.barcode.dont\_ask\_reference"{}}}
+\DoxyCodeLine{00127\ \textcolor{comment}{//\#define\ CFG\_TEACH\_INTERLOCK\_BARCODE\ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.barcode.teach\_interlock"{}}}
+\DoxyCodeLine{00128\ \textcolor{comment}{//\#define\ CFG\_STOP\_ON\_BARCODE\_ERROR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.barcode.stop\_on\_barcode\_error"{}}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{comment}{//\#define\ CFG\_DNT\_ASK\_REF\_DATAMATRIX\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.datamatrix.dont\_ask\_reference"{}}}
+\DoxyCodeLine{00131\ \textcolor{comment}{//\#define\ CFG\_TEACH\_INTERLOCK\_DATAMATRIX\ \ \ \ \ \ \ \ \ \ "{}app\_settings.datamatrix.teach\_interlock"{}}}
+\DoxyCodeLine{00132\ \textcolor{comment}{//\#define\ CFG\_STOP\_ON\_DATAMATRIX\_ERROR\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.datamatrix.stop\_on\_datamatrix\_error"{}}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \textcolor{comment}{//\#define\ CFG\_DOWNLOAD\_NO\_IN\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.tnt.download\_no\_in\_count"{}}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{comment}{//\#define\ CFG\_PRINTER\_BUFFER\_LENGTH\_TEACH\ \ \ \ \ \ \ \ \ "{}app\_settings.printer.teach\_buffer"{}}}
+\DoxyCodeLine{00137\ \textcolor{comment}{//\#define\ CFG\_PRINTER\_BUFFER\_LENGTH\_INSPECTION\ \ \ \ "{}app\_settings.printer.inspection\_buffer"{}}}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \textcolor{comment}{//\#define\ CFG\_DNT\_ASK\_REF\_OCV\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.ocv.dont\_ask\_reference"{}}}
+\DoxyCodeLine{00140\ \textcolor{comment}{//\#define\ CFG\_TEACH\_INTERLOCK\_OCV\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.ocv.teach\_interlock"{}}}
+\DoxyCodeLine{00141\ \textcolor{comment}{//\#define\ CFG\_STOP\_ON\_OCV\_ERROR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.ocv.stop\_on\_ocv\_error"{}}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \textcolor{comment}{//\#define\ CFG\_TEACH\_DATAMATRIX\_GRADING\_BYPASS\ \ \ \ \ "{}app\_settings.datamatrix.grading\_bypass"{}}}
+\DoxyCodeLine{00144\ \textcolor{comment}{//\#define\ CFG\_TEACH\_BARCODE\_GRADING\_BYPASS\ \ \ \ \ \ \ \ "{}app\_settings.barcode.grading\_bypass"{}}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \textcolor{comment}{//\#define\ CFG\_APP\_IO\_MAP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.io\_map"{}}}
+\DoxyCodeLine{00147\ \textcolor{comment}{//\#define\ CFG\_FREE\_RUN\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.free\_run\_grab\_count"{}}}
+\DoxyCodeLine{00148\ \textcolor{comment}{//\#define\ CFG\_JOB\_IMAGES\_PATH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.save\_teach\_image\_dir"{}}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \textcolor{comment}{//\#define\ CFG\_DATE\_FORMAT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.date\_format"{}}}
+\DoxyCodeLine{00151\ \textcolor{comment}{//\#define\ CFG\_DAYS\_TO\_PURGE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.days\_to\_purge"{}}}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \textcolor{comment}{//\#define\ CFG\_SET\_CAM\_LAST\_SETTINGS\_AS\_DEFAULT\ \ \ \ "{}app\_settings.global.camera.set\_last\_settings\_as\_default"{}}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \textcolor{comment}{//\#define\ CFG\_BRAND\_IMAGE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.brand\_image"{}}}
+\DoxyCodeLine{00156\ \textcolor{comment}{//\#define\ CFG\_TYPE\_OF\_REPORTS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.globel.type\_of\_reports"{}}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \textcolor{comment}{//\#define\ CFG\_FLUSH\_TOUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.globel.flushTout"{}}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00163\ \textcolor{comment}{//\#define\ CFG\_PLUGIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app.plugin"{}}}
+\DoxyCodeLine{00165\ \textcolor{comment}{//\#define\ CFG\_ENABLE\_REMOTE\_LOGIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.enable\_remote\_login"{}}}
+\DoxyCodeLine{00166\ \textcolor{comment}{//\#define\ CFG\_REMOTE\_LOGIN\_SERVER\_ADDR\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.remote\_server\_addr"{}}}
+\DoxyCodeLine{00167\ \textcolor{comment}{//\#define\ CFG\_REMOVE\_LOGIN\_SERVER\_PORT\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.remote\_server\_port"{}}}
+\DoxyCodeLine{00168\ \textcolor{comment}{//\#define\ CFG\_INPUT\_BATCH\_NUMBER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.input\_batch\_number"{}}}
+\DoxyCodeLine{00169\ \textcolor{comment}{//\#define\ CFG\_LOG\_INFORMATION\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.logTnTInfo"{}}}
+\DoxyCodeLine{00170\ \textcolor{comment}{//\#define\ CFG\_PRINTER\_MAKE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.printerMake"{}}}
+\DoxyCodeLine{00171\ \textcolor{comment}{//\#define\ CFG\_CHK\_FB\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.chk\_feedback"{}}}
+\DoxyCodeLine{00172\ \textcolor{comment}{//\#define\ CFG\_CHK\_FB\_TOUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.chk\_feedback\_tout"{}}}
+\DoxyCodeLine{00173\ \textcolor{comment}{//\#define\ CFG\_RES\_UPDT\_TRG\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.result\_update\_trigger"{}}}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \textcolor{comment}{//\#define\ CFG\_REJECTED\_STATUS\_BUFFER\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.rejected\_status\_buffer"{}}}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00177\ \textcolor{comment}{//\#define\ CFG\_ENABLE\_TIME\_LOG\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.enable\_time\_log"{}}}
+\DoxyCodeLine{00178\ \textcolor{comment}{//\#define\ CFG\_ENABLE\_PRODUCTION\_DATA\_LOG\ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.enable\_production\_data\_log"{}}}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \textcolor{comment}{//\#define\ EVT\_ON\_INSPECT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_inspect"{}}}
+\DoxyCodeLine{00181\ \textcolor{comment}{//\#define\ EVT\_ON\_START\_INSPECTION\ \ \ \ \ \ \ \ \ "{}on\_start\_inspection"{}}}
+\DoxyCodeLine{00182\ \textcolor{comment}{//\#define\ EVT\_ON\_RESTART\_INSPECTION\ \ \ \ \ \ \ "{}on\_restart\_inspection"{}}}
+\DoxyCodeLine{00183\ \textcolor{comment}{//\#define\ EVT\_ON\_STOP\_INSPECTION\ \ \ \ \ \ \ \ \ \ "{}on\_stop\_inspection"{}}}
+\DoxyCodeLine{00184\ \textcolor{comment}{//\#define\ EVT\_ON\_EXIT\_INSPECT\ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_exit\_inspect"{}}}
+\DoxyCodeLine{00185\ \textcolor{comment}{//\#define\ EVT\_ON\_START\_TEACH\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_start\_teach"{}}}
+\DoxyCodeLine{00186\ \textcolor{comment}{//\#define\ EVT\_ON\_START\_EDIT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_start\_edit"{}}}
+\DoxyCodeLine{00187\ \textcolor{comment}{//\#define\ EVT\_ON\_EXIT\_EDIT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_exit\_edit"{}}}
+\DoxyCodeLine{00188\ \textcolor{comment}{//\#define\ EVT\_ON\_CONT\_GRAB\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_start\_cont\_grab"{}}}
+\DoxyCodeLine{00189\ \textcolor{comment}{//\#define\ EVT\_ON\_STOP\_CONT\_GRAB\ \ \ \ \ \ \ \ \ \ \ "{}on\_stop\_cont\_grab"{}}}
+\DoxyCodeLine{00190\ \textcolor{comment}{//\#define\ EVT\_ON\_EXIT\_TEACH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_exit\_teach"{}}}
+\DoxyCodeLine{00191\ \textcolor{comment}{//\#define\ EVT\_ON\_ADD\_ON\_INSPECT\ \ \ \ \ \ \ \ \ \ \ "{}on\_add\_on\_inspect"{}}}
+\DoxyCodeLine{00192\ \textcolor{comment}{//\#define\ EVT\_ON\_SET\_OPERATING\_MODE\ \ \ \ \ \ \ "{}on\_set\_operating\_mode"{}}}
+\DoxyCodeLine{00193\ \textcolor{comment}{//\#define\ EVT\_ON\_TEST\_PRINTER\ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_test\_printer"{}}}
+\DoxyCodeLine{00194\ \textcolor{comment}{//\#define\ EVT\_ON\_IMAGE\_GRAB\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_image\_grab"{}}}
+\DoxyCodeLine{00195\ \textcolor{comment}{//\#define\ EVT\_ON\_STOP\_BUFFER\_UPDATE\ \ \ \ \ \ \ "{}on\_stop\_buffer\_update"{}}}
+\DoxyCodeLine{00196\ \textcolor{comment}{//\#define\ EVT\_ON\_FLUSH\_BUFFER\ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_flush\_buffer"{}}}
+\DoxyCodeLine{00197\ \textcolor{comment}{//\#define\ EVT\_ON\_GET\_BATCH\_SUMMARY\ \ \ \ \ \ \ \ "{}on\_batch\_summary\_status"{}}}
+\DoxyCodeLine{00198\ \textcolor{comment}{//\#define\ EVT\_ON\_SYNC\_DATA\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}on\_sync\_db"{}}}
+\DoxyCodeLine{00199\ \textcolor{comment}{//\#define\ EVT\_ON\_SET\_PRODUCTION\_MODE\ \ \ \ \ \ "{}on\_set\_production\_mode"{}}}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CONFIGURATION}}
+
+\end{DoxyCode}

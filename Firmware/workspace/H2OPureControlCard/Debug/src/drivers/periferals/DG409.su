@@ -1,0 +1,6 @@
+../src/drivers/periferals/DG409.c:20:9:select_DG409	16	static
+../src/drivers/periferals/DG409.c:66:9:select_DG409_channel	16	static
+../src/drivers/periferals/DG409.c:74:9:select_DG409_1	8	static
+../src/drivers/periferals/DG409.c:83:9:select_DG409_2	8	static
+../src/drivers/periferals/DG409.c:92:9:select_DG409_3	8	static
+../src/drivers/periferals/DG409.c:102:6:set_channel	16	static

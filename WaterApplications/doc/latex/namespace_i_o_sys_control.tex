@@ -1,0 +1,198 @@
+\doxysection{IOSys\+Control Namespace Reference}
+\hypertarget{namespace_i_o_sys_control}{}\label{namespace_i_o_sys_control}\index{IOSysControl@{IOSysControl}}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef std\+::function$<$ void(\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IO\+\_\+\+EVENT}}, std\+::string)$>$ \mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IO\+\_\+\+EVENT\+\_\+\+HANDLER}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IO\+\_\+\+EVENT}} \{ \newline
+\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa55a99f925686214c079dd2e9655c105b}{EVENT\+\_\+\+CONNECTED}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aad941a311eaec32839454568e5b6b6ac7}{EVENT\+\_\+\+DISCONNECTED}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa99d5b16f4c814d3d8248346a99051724}{EVENT\+\_\+\+VERSION\+\_\+\+INFO}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa786ee36e816a3d405f1cff048d6d90f6}{TYPE2\+\_\+\+STATE\+\_\+\+STATUS}}
+, \newline
+\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa6f67f731953a292cb132afccaae5aa63}{LEAK\+\_\+\+ALARM}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa42dc704ccb4d2a9eb29d135e95e1e350}{UV\+\_\+\+FB\+\_\+\+ALARM}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa0a60bdb58a3b7d1a1cd837b52f8a61ad}{PRESSURE\+\_\+\+LOW\+\_\+\+ALARM}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa97c2ebc9bacfcc5adf87db0235e770b8}{TEMPERATURE\+\_\+\+RESISTIVITY}}
+, \newline
+\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa9f30db4170ceceb17d9d91f6ebe3ed63}{MEASURED\+\_\+\+LEVEL}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a3837227d5dd3cea71988efe3f50a55ea}{init}} ()
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a346c2bd8fbaa6b5e679eb3a389dd76af}{finish}} ()
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a87fe898d1883b5b958bef06639643e67}{register\+\_\+event\+\_\+handler}} (std\+::string uid, \mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IO\+\_\+\+EVENT\+\_\+\+HANDLER}} hndl)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a24b088efaceb3dbc0ed5c112b6f6e914}{clear\+\_\+event\+\_\+handler}} (std\+::string uid)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a1a876017561de9879309944566178fbd}{set\+\_\+production\+Mode}} (std\+::string mode)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a3ba2ba7e80262b1733a2ce846edec294}{enable\+\_\+temperature\+\_\+compensation}} (std\+::string stat)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_aaeae41bb3c6faaed89ae99d816f6f1ed}{calibrate\+\_\+level}} (std\+::string cal\+Lvl, unsigned int val)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}\index{IOSysControl@{IOSysControl}!IO\_EVENT\_HANDLER@{IO\_EVENT\_HANDLER}}
+\index{IO\_EVENT\_HANDLER@{IO\_EVENT\_HANDLER}!IOSysControl@{IOSysControl}}
+\doxysubsubsection{\texorpdfstring{IO\_EVENT\_HANDLER}{IO\_EVENT\_HANDLER}}
+{\footnotesize\ttfamily \label{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00} 
+typedef std\+::function$<$void (\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IO\+\_\+\+EVENT}}, std\+::string)$>$ \mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IOSys\+Control\+::\+IO\+\_\+\+EVENT\+\_\+\+HANDLER}}}
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}\index{IOSysControl@{IOSysControl}!IO\_EVENT@{IO\_EVENT}}
+\index{IO\_EVENT@{IO\_EVENT}!IOSysControl@{IOSysControl}}
+\doxysubsubsection{\texorpdfstring{IO\_EVENT}{IO\_EVENT}}
+{\footnotesize\ttfamily \label{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a} 
+enum \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IOSys\+Control\+::\+IO\+\_\+\+EVENT}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EVENT\_CONNECTED@{EVENT\_CONNECTED}!IOSysControl@{IOSysControl}}\index{IOSysControl@{IOSysControl}!EVENT\_CONNECTED@{EVENT\_CONNECTED}}}\Hypertarget{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa55a99f925686214c079dd2e9655c105b}\label{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa55a99f925686214c079dd2e9655c105b} 
+EVENT\+\_\+\+CONNECTED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EVENT\_DISCONNECTED@{EVENT\_DISCONNECTED}!IOSysControl@{IOSysControl}}\index{IOSysControl@{IOSysControl}!EVENT\_DISCONNECTED@{EVENT\_DISCONNECTED}}}\Hypertarget{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aad941a311eaec32839454568e5b6b6ac7}\label{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aad941a311eaec32839454568e5b6b6ac7} 
+EVENT\+\_\+\+DISCONNECTED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EVENT\_VERSION\_INFO@{EVENT\_VERSION\_INFO}!IOSysControl@{IOSysControl}}\index{IOSysControl@{IOSysControl}!EVENT\_VERSION\_INFO@{EVENT\_VERSION\_INFO}}}\Hypertarget{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa99d5b16f4c814d3d8248346a99051724}\label{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa99d5b16f4c814d3d8248346a99051724} 
+EVENT\+\_\+\+VERSION\+\_\+\+INFO&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TYPE2\_STATE\_STATUS@{TYPE2\_STATE\_STATUS}!IOSysControl@{IOSysControl}}\index{IOSysControl@{IOSysControl}!TYPE2\_STATE\_STATUS@{TYPE2\_STATE\_STATUS}}}\Hypertarget{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa786ee36e816a3d405f1cff048d6d90f6}\label{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa786ee36e816a3d405f1cff048d6d90f6} 
+TYPE2\+\_\+\+STATE\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LEAK\_ALARM@{LEAK\_ALARM}!IOSysControl@{IOSysControl}}\index{IOSysControl@{IOSysControl}!LEAK\_ALARM@{LEAK\_ALARM}}}\Hypertarget{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa6f67f731953a292cb132afccaae5aa63}\label{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa6f67f731953a292cb132afccaae5aa63} 
+LEAK\+\_\+\+ALARM&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UV\_FB\_ALARM@{UV\_FB\_ALARM}!IOSysControl@{IOSysControl}}\index{IOSysControl@{IOSysControl}!UV\_FB\_ALARM@{UV\_FB\_ALARM}}}\Hypertarget{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa42dc704ccb4d2a9eb29d135e95e1e350}\label{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa42dc704ccb4d2a9eb29d135e95e1e350} 
+UV\+\_\+\+FB\+\_\+\+ALARM&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PRESSURE\_LOW\_ALARM@{PRESSURE\_LOW\_ALARM}!IOSysControl@{IOSysControl}}\index{IOSysControl@{IOSysControl}!PRESSURE\_LOW\_ALARM@{PRESSURE\_LOW\_ALARM}}}\Hypertarget{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa0a60bdb58a3b7d1a1cd837b52f8a61ad}\label{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa0a60bdb58a3b7d1a1cd837b52f8a61ad} 
+PRESSURE\+\_\+\+LOW\+\_\+\+ALARM&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TEMPERATURE\_RESISTIVITY@{TEMPERATURE\_RESISTIVITY}!IOSysControl@{IOSysControl}}\index{IOSysControl@{IOSysControl}!TEMPERATURE\_RESISTIVITY@{TEMPERATURE\_RESISTIVITY}}}\Hypertarget{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa97c2ebc9bacfcc5adf87db0235e770b8}\label{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa97c2ebc9bacfcc5adf87db0235e770b8} 
+TEMPERATURE\+\_\+\+RESISTIVITY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MEASURED\_LEVEL@{MEASURED\_LEVEL}!IOSysControl@{IOSysControl}}\index{IOSysControl@{IOSysControl}!MEASURED\_LEVEL@{MEASURED\_LEVEL}}}\Hypertarget{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa9f30db4170ceceb17d9d91f6ebe3ed63}\label{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa9f30db4170ceceb17d9d91f6ebe3ed63} 
+MEASURED\+\_\+\+LEVEL&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespace_i_o_sys_control_aaeae41bb3c6faaed89ae99d816f6f1ed}\index{IOSysControl@{IOSysControl}!calibrate\_level@{calibrate\_level}}
+\index{calibrate\_level@{calibrate\_level}!IOSysControl@{IOSysControl}}
+\doxysubsubsection{\texorpdfstring{calibrate\_level()}{calibrate\_level()}}
+{\footnotesize\ttfamily \label{namespace_i_o_sys_control_aaeae41bb3c6faaed89ae99d816f6f1ed} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void IOSys\+Control\+::calibrate\+\_\+level (\begin{DoxyParamCaption}\item[{std\+::string}]{cal\+Lvl}{, }\item[{unsigned int}]{val}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=342pt]{namespace_i_o_sys_control_aaeae41bb3c6faaed89ae99d816f6f1ed_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_i_o_sys_control_a24b088efaceb3dbc0ed5c112b6f6e914}\index{IOSysControl@{IOSysControl}!clear\_event\_handler@{clear\_event\_handler}}
+\index{clear\_event\_handler@{clear\_event\_handler}!IOSysControl@{IOSysControl}}
+\doxysubsubsection{\texorpdfstring{clear\_event\_handler()}{clear\_event\_handler()}}
+{\footnotesize\ttfamily \label{namespace_i_o_sys_control_a24b088efaceb3dbc0ed5c112b6f6e914} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void IOSys\+Control\+::clear\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{std\+::string}]{uid}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_i_o_sys_control_a24b088efaceb3dbc0ed5c112b6f6e914_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_i_o_sys_control_a3ba2ba7e80262b1733a2ce846edec294}\index{IOSysControl@{IOSysControl}!enable\_temperature\_compensation@{enable\_temperature\_compensation}}
+\index{enable\_temperature\_compensation@{enable\_temperature\_compensation}!IOSysControl@{IOSysControl}}
+\doxysubsubsection{\texorpdfstring{enable\_temperature\_compensation()}{enable\_temperature\_compensation()}}
+{\footnotesize\ttfamily \label{namespace_i_o_sys_control_a3ba2ba7e80262b1733a2ce846edec294} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void IOSys\+Control\+::enable\+\_\+temperature\+\_\+compensation (\begin{DoxyParamCaption}\item[{std\+::string}]{stat}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_i_o_sys_control_a3ba2ba7e80262b1733a2ce846edec294_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_i_o_sys_control_a346c2bd8fbaa6b5e679eb3a389dd76af}\index{IOSysControl@{IOSysControl}!finish@{finish}}
+\index{finish@{finish}!IOSysControl@{IOSysControl}}
+\doxysubsubsection{\texorpdfstring{finish()}{finish()}}
+{\footnotesize\ttfamily \label{namespace_i_o_sys_control_a346c2bd8fbaa6b5e679eb3a389dd76af} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void IOSys\+Control\+::finish (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_i_o_sys_control_a346c2bd8fbaa6b5e679eb3a389dd76af_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_i_o_sys_control_a3837227d5dd3cea71988efe3f50a55ea}\index{IOSysControl@{IOSysControl}!init@{init}}
+\index{init@{init}!IOSysControl@{IOSysControl}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{namespace_i_o_sys_control_a3837227d5dd3cea71988efe3f50a55ea} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void IOSys\+Control\+::init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_i_o_sys_control_a3837227d5dd3cea71988efe3f50a55ea_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_i_o_sys_control_a87fe898d1883b5b958bef06639643e67}\index{IOSysControl@{IOSysControl}!register\_event\_handler@{register\_event\_handler}}
+\index{register\_event\_handler@{register\_event\_handler}!IOSysControl@{IOSysControl}}
+\doxysubsubsection{\texorpdfstring{register\_event\_handler()}{register\_event\_handler()}}
+{\footnotesize\ttfamily \label{namespace_i_o_sys_control_a87fe898d1883b5b958bef06639643e67} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void IOSys\+Control\+::register\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{std\+::string}]{uid}{, }\item[{\mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IO\+\_\+\+EVENT\+\_\+\+HANDLER}}}]{hndl}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_i_o_sys_control_a87fe898d1883b5b958bef06639643e67_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_i_o_sys_control_a1a876017561de9879309944566178fbd}\index{IOSysControl@{IOSysControl}!set\_productionMode@{set\_productionMode}}
+\index{set\_productionMode@{set\_productionMode}!IOSysControl@{IOSysControl}}
+\doxysubsubsection{\texorpdfstring{set\_productionMode()}{set\_productionMode()}}
+{\footnotesize\ttfamily \label{namespace_i_o_sys_control_a1a876017561de9879309944566178fbd} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void IOSys\+Control\+::set\+\_\+production\+Mode (\begin{DoxyParamCaption}\item[{std\+::string}]{mode}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_i_o_sys_control_a1a876017561de9879309944566178fbd_icgraph}
+\end{center}
+\end{figure}

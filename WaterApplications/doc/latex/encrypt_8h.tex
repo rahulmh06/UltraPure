@@ -1,0 +1,91 @@
+\doxysection{settings\+Adapter/encode\+\_\+decode/encrypt.h File Reference}
+\hypertarget{encrypt_8h}{}\label{encrypt_8h}\index{settingsAdapter/encode\_decode/encrypt.h@{settingsAdapter/encode\_decode/encrypt.h}}
+{\ttfamily \#include "{}Base64.\+h"{}}\newline
+{\ttfamily \#include "{}vigenere.\+h"{}}\newline
+{\ttfamily \#include $<$string$>$}\newline
+Include dependency graph for encrypt.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{encrypt_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{encrypt_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{encrypt_8h_a4ad91f5f9a7a9c94f01f6d8d06be8ad5}{encrypt}} (std\+::string \&msg, std\+::string \&\mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}})
+\item 
+std\+::string \mbox{\hyperlink{encrypt_8h_a894894319910546f008a217fb0c26793}{sanitize\+\_\+utf8}} (std\+::string \&str)
+\item 
+std\+::string \mbox{\hyperlink{encrypt_8h_ab31a504b514aa092b18c8804f0b972ea}{decrypt}} (std\+::string \&encrypted\+\_\+msg, std\+::string \&\mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{encrypt_8h_ab31a504b514aa092b18c8804f0b972ea}\index{encrypt.h@{encrypt.h}!decrypt@{decrypt}}
+\index{decrypt@{decrypt}!encrypt.h@{encrypt.h}}
+\doxysubsubsection{\texorpdfstring{decrypt()}{decrypt()}}
+{\footnotesize\ttfamily \label{encrypt_8h_ab31a504b514aa092b18c8804f0b972ea} 
+std\+::string decrypt (\begin{DoxyParamCaption}\item[{std\+::string \&}]{encrypted\+\_\+msg}{, }\item[{std\+::string \&}]{key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=330pt]{encrypt_8h_ab31a504b514aa092b18c8804f0b972ea_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=201pt]{encrypt_8h_ab31a504b514aa092b18c8804f0b972ea_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{encrypt_8h_a4ad91f5f9a7a9c94f01f6d8d06be8ad5}\index{encrypt.h@{encrypt.h}!encrypt@{encrypt}}
+\index{encrypt@{encrypt}!encrypt.h@{encrypt.h}}
+\doxysubsubsection{\texorpdfstring{encrypt()}{encrypt()}}
+{\footnotesize\ttfamily \label{encrypt_8h_a4ad91f5f9a7a9c94f01f6d8d06be8ad5} 
+std\+::string encrypt (\begin{DoxyParamCaption}\item[{std\+::string \&}]{msg}{, }\item[{std\+::string \&}]{key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{encrypt_8h_a4ad91f5f9a7a9c94f01f6d8d06be8ad5_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{encrypt_8h_a4ad91f5f9a7a9c94f01f6d8d06be8ad5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{encrypt_8h_a894894319910546f008a217fb0c26793}\index{encrypt.h@{encrypt.h}!sanitize\_utf8@{sanitize\_utf8}}
+\index{sanitize\_utf8@{sanitize\_utf8}!encrypt.h@{encrypt.h}}
+\doxysubsubsection{\texorpdfstring{sanitize\_utf8()}{sanitize\_utf8()}}
+{\footnotesize\ttfamily \label{encrypt_8h_a894894319910546f008a217fb0c26793} 
+std\+::string sanitize\+\_\+utf8 (\begin{DoxyParamCaption}\item[{std\+::string \&}]{str}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=309pt]{encrypt_8h_a894894319910546f008a217fb0c26793_icgraph}
+\end{center}
+\end{figure}

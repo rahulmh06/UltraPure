@@ -1,0 +1,36 @@
+<map id="build/Desktop_Qt_5_15_2_MSVC2019_64bit&#45;Debug/purifier_app/debug/moc_csession.cpp" name="build/Desktop_Qt_5_15_2_MSVC2019_64bit&#45;Debug/purifier_app/debug/moc_csession.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="145,5,318,80"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,136,74,163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,83,78,130,75,126,163,78"/>
+<area shape="rect" id="Node000003" href="$csession_8h.html" title=" " alt="" coords="97,128,214,171"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,82,181,117,177,114,203,79"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="238,136,377,163"/>
+<area shape="poly" id="edge19_Node000001_Node000013" title=" " alt="" coords="260,79,292,122,287,125,256,82"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="400,136,540,163"/>
+<area shape="poly" id="edge20_Node000001_Node000014" title=" " alt="" coords="317,78,428,127,426,132,315,83"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="9,293,78,320"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="117,173,88,194,64,220,52,249,47,278,42,277,47,247,60,217,85,190,114,169"/>
+<area shape="rect" id="Node000005" href="$purifier__app_2type2control_8h.html" title=" " alt="" coords="157,219,260,245"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="171,170,194,204,190,207,167,173"/>
+<area shape="rect" id="Node000011" href="$conductivity_8h.html" title=" " alt="" coords="285,219,386,245"/>
+<area shape="poly" id="edge11_Node000003_Node000011" title=" " alt="" coords="203,169,294,210,292,214,201,174"/>
+<area shape="rect" id="Node000012" href="$level_8h.html" title=" " alt="" coords="74,219,133,245"/>
+<area shape="poly" id="edge16_Node000003_Node000012" title=" " alt="" coords="144,173,122,207,118,204,140,170"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="181,248,88,289,86,284,179,243"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="323,293,369,320"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="234,244,310,284,308,288,232,248"/>
+<area shape="rect" id="Node000007" href="$iosyscontrol_8h.html" title=" " alt="" coords="103,293,299,320"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="210,246,207,278,201,277,205,246"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="156,368,289,411"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="207,320,215,353,210,354,202,321"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="357,376,410,403"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="230,318,344,368,341,373,228,323"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="54,376,132,403"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="186,323,123,369,120,365,182,318"/>
+<area shape="poly" id="edge12_Node000011_Node000004" title=" " alt="" coords="285,248,94,295,93,290,284,243"/>
+<area shape="poly" id="edge13_Node000011_Node000006" title=" " alt="" coords="340,245,345,278,339,278,335,246"/>
+<area shape="poly" id="edge15_Node000011_Node000007" title=" " alt="" coords="313,248,239,288,237,283,311,244"/>
+<area shape="poly" id="edge14_Node000011_Node000009" title=" " alt="" coords="351,244,369,265,383,292,390,328,390,361,384,361,385,328,378,294,364,268,347,247"/>
+<area shape="poly" id="edge17_Node000012_Node000004" title=" " alt="" coords="95,248,65,283,61,280,91,244"/>
+<area shape="poly" id="edge18_Node000012_Node000007" title=" " alt="" coords="122,244,174,282,171,286,119,248"/>
+</map>

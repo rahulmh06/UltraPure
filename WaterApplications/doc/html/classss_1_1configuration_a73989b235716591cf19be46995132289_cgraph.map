@@ -1,0 +1,9 @@
+<map id="ss::configuration::remove_storage" name="ss::configuration::remove_storage">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,39,131,81"/>
+<area shape="rect" id="Node000002" href="$classss_1_1setting__storage.html#ae0e99d6321561c236f6e36255a55ad55" title=" " alt="" coords="179,5,311,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,46,163,39,164,45,132,51"/>
+<area shape="rect" id="Node000004" href="$classss_1_1setting__storage.html#a0c489f24a3d189761bc2ea2125851ea4" title=" " alt="" coords="179,72,311,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="132,69,164,75,163,81,131,74"/>
+<area shape="rect" id="Node000003" href="$classss_1_1setting__storage.html#a62cf5b9d86daa3a21ffc375bdd65e6ff" title=" " alt="" coords="359,5,491,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="311,24,344,24,344,29,311,29"/>
+</map>

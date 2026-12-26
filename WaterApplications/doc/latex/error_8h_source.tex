@@ -1,0 +1,58 @@
+\doxysection{error.\+h}
+\hypertarget{error_8h_source}{}\label{error_8h_source}\index{settingsAdapter/ss/error.h@{settingsAdapter/ss/error.h}}
+\mbox{\hyperlink{error_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#if\ !defined(SS\_ERROR\_H)}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ SS\_ERROR\_H}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#if\ \_MSC\_VER\ >\ 1000}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_MSC\_VER\ >\ 1000}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#pragma\ warning\ (disable\ :4786)\ }\textcolor{comment}{//\ msvc}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{}
+\DoxyCodeLine{00029\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess_1_1err}{err}}\ \{}
+\DoxyCodeLine{00030\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{namespacess_1_1err_a4b5ade24a33c8e437a0414c592267131}{type}}\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{namespacess_1_1err_a4b5ade24a33c8e437a0414c592267131a4c16c899bd2a828c4d498719080fc182}{storage\_not\_found}}\ =\ 1,}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ value\ cannot\ be\ converted\ from\ string\ to\ underlying\ type,\ or\ the\ other\ way\ around}}
+\DoxyCodeLine{00033\ \ \ \ \ \mbox{\hyperlink{namespacess_1_1err_a4b5ade24a33c8e437a0414c592267131afc4448c51bb6abb000f273490527b359}{cannot\_convert}},}
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{namespacess_1_1err_a4b5ade24a33c8e437a0414c592267131aae7f13f70f52a43389f57c46abc21d94}{no\_storages}},}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{comment}{//\ an\ invalid\ setting\ name\ -\/\ like,\ an\ empty\ name\ or\ something\ that\ starts\ with\ "{}."{}}}
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{namespacess_1_1err_a4b5ade24a33c8e437a0414c592267131a99fda431ac792edfe1b2f8ce6754d3a3}{bad\_setting\_name}},}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{namespacess_1_1err_a4b5ade24a33c8e437a0414c592267131aef8011b14d5fe700b762dcbcf8f91879}{storage\_already\_exists}},}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ this\ is\ not\ necessary\ an\ error\ -\/\ it\ just\ signals\ that\ we\ cannot\ enumerate\ a\ certain\ storage's\ settings}}
+\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{namespacess_1_1err_a4b5ade24a33c8e437a0414c592267131a58a56be32750223e56f56ef5c3b03972}{cannot\_enum\_settings}},}
+\DoxyCodeLine{00040\ \ \ \ \ \mbox{\hyperlink{namespacess_1_1err_a4b5ade24a33c8e437a0414c592267131a55b6f7a25eb0840298b9cf351d1ba22b}{const\_setting}}}
+\DoxyCodeLine{00041\ \};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ Existing\ error\ function\ impleemntation}}
+\DoxyCodeLine{00045\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacess_1_1err_ab80c8a8783d7a238a325dc48b1e9d6a9}{do\_ignore}}(\textcolor{keywordtype}{int},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&);}
+\DoxyCodeLine{00046\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacess_1_1err_aa36d7172894e822bac7e28630eac47d7}{do\_log\_to\_console}}(\textcolor{keywordtype}{int},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&);}
+\DoxyCodeLine{00047\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacess_1_1err_af71f09c4840303d8514105bef4a79b93}{do\_log\_do\_dbg\_wnd}}(\textcolor{keywordtype}{int},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&);}
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacess_1_1err_afa26b90bc3cdec7967cd38b64069f6a6}{do\_assert}}(\textcolor{keywordtype}{int},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&);}
+\DoxyCodeLine{00049\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacess_1_1err_af3a064e119c9dd75c9a208a77031c592}{do\_throw}}(\textcolor{keywordtype}{int},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&);}
+\DoxyCodeLine{00050\ \};}
+\DoxyCodeLine{00051\ \}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

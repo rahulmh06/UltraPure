@@ -1,0 +1,27 @@
+<map id="build/Desktop_Qt_5_15_2_MSVC2019_64bit&#45;Debug/SysConfig/ui_configconductivity.h" name="build/Desktop_Qt_5_15_2_MSVC2019_64bit&#45;Debug/SysConfig/ui_configconductivity.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="878,5,1143,64"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,112,123,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="878,47,546,72,344,91,139,114,138,109,344,86,546,67,878,41"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="147,112,309,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="878,52,325,114,324,109,878,47"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="332,112,494,139"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="878,58,510,112,510,107,878,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="518,112,652,139"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="878,66,661,111,660,106,877,61"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="677,112,811,139"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="925,67,797,109,796,104,923,62"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="836,112,996,139"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="982,66,942,103,939,99,978,62"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="1021,112,1190,139"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1043,62,1083,99,1079,103,1039,66"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1214,112,1343,139"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1099,62,1227,104,1225,109,1097,67"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1367,112,1532,139"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1144,60,1372,106,1371,111,1143,65"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="1556,112,1721,139"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1144,52,1542,108,1541,113,1143,57"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="1745,112,1890,139"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1144,46,1410,73,1730,109,1729,114,1410,78,1143,51"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="1914,112,2083,139"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1144,43,1482,70,1899,109,1898,114,1481,75,1143,48"/>
+</map>

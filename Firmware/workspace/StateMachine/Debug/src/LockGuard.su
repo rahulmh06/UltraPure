@@ -1,0 +1,4 @@
+../src/LockGuard.c:11:13:LK_Create	4	static
+../src/LockGuard.c:21:6:LK_Destroy	16	static
+../src/LockGuard.c:31:6:LK_Lock	16	static
+../src/LockGuard.c:41:6:LK_Unlock	16	static

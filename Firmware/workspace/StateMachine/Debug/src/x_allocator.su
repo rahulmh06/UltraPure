@@ -1,0 +1,8 @@
+../src/x_allocator.c:14:14:XALLOC_PutAllocatorPtrInBlock	24	static
+../src/x_allocator.c:35:25:XALLOC_GetAllocatorPtrFromBlock	24	static
+../src/x_allocator.c:54:14:XALLOC_GetBlockPtr	24	static
+../src/x_allocator.c:70:25:XALLOC_GetAllocator	24	static
+../src/x_allocator.c:99:7:XALLOC_Alloc	32	static
+../src/x_allocator.c:133:6:XALLOC_Free	24	static
+../src/x_allocator.c:156:7:XALLOC_Realloc	40	static
+../src/x_allocator.c:193:7:XALLOC_Calloc	32	static

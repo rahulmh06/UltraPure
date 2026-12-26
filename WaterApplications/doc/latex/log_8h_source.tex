@@ -1,0 +1,272 @@
+\doxysection{log.\+h}
+\hypertarget{log_8h_source}{}\label{log_8h_source}\index{include/log/log.h@{include/log/log.h}}
+\mbox{\hyperlink{log_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ \_\_LOG\_H\_\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ \_\_LOG\_H\_\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <QDateTime>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{inline}\ std::string\ \mbox{\hyperlink{log_8h_af90a9d943a7fb800048cdfb29a177f30}{NowTime}}();}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLogLevel}}\ \{\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a00c5d522f5edc558893e379e82e60b2c}{logERROR}},}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778accc9591e30f70a2ca02d7db6d0af934b}{logWARNING}},}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af89bc4b50a7582d62dab3ae5445698d5}{logINFO}},}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac70f598f6c3b872ac51b0b7e93e7ac7d}{logRX}},}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d3d8d34b47ae41c2dd44c559f508ae2}{logPrnRX}},}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a0fbd1fb46068b857590516901e598d44}{logSerRX}},}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a63c3d86941f3fb30119a0449d8572f3c}{logTX}},}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a3dd512c52e2a055f0460669f3b092dc9}{logPrnTX}},}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a625739cf5105e3d0ef9247bba6b33d29}{logSerTX}},}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d808294d75c0d93ee6ed0eb22d8c43c}{logPHARMACODE}},}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac33e84cec2c3405f3bf02f2888d7a7a2}{logBARCODE}},}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1787d6cbd85d82c8a30f89b4c525d088}{logDATAMATRIX}},}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a8f89a422350ffb99fcdeb613bac6143b}{logLIQUIDLEVEL}},}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778aa5d41e3de49f70499713ad819ba3905a}{logOCV}},}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a69b83bdec07714d74533b7e9ca0a3302}{logBYPASS}},}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a46ea721098beda683ca9488c58fee1b4}{logPRESENCE}},}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a4b33d057d0f91f940c883d3c480233d0}{logDEBUG}},}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af6da08fabae7e669dec50dd23fd78afe}{logDEBUG1}},}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a55c17ce3f32801f3848439cc9bdc271e}{logDEBUG2}},}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ae3717b2042272078bee9af7ed2f1489f}{logDEBUG3}},}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1dddb4c419a69585a6d6f34add649d22}{logDEBUG4}}\};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_log_ad55df14b1034b676de6e71de64c1a04c}{Log}}}
+\DoxyCodeLine{00035\ \{}
+\DoxyCodeLine{00036\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{class_log_ad55df14b1034b676de6e71de64c1a04c}{Log}}();}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_log_a63b4053be167c0215c0968a49f4edf39}{\string~Log}}();}
+\DoxyCodeLine{00039\ \ \ \ \ std::ostringstream\&\ \mbox{\hyperlink{class_log_a12ec4dcec5ebdb1e27ff1da0b3026759}{Get}}(\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLogLevel}}\ \mbox{\hyperlink{classlevel}{level}}\ =\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af89bc4b50a7582d62dab3ae5445698d5}{TLogLevel::logINFO}});}
+\DoxyCodeLine{00040\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLogLevel}}\&\ \mbox{\hyperlink{class_log_a7e74a1454fd3d52a408eaa1c04ab4d23}{ReportingLevel}}();}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{static}\ std::string\ \mbox{\hyperlink{class_log_aa889a30fd8ee83904e193ec5e9446216}{ToString}}(\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLogLevel}}\ \mbox{\hyperlink{classlevel}{level}});}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLogLevel}}\ \mbox{\hyperlink{class_log_a684966272ade00c32c6e9744eb6b3e9c}{FromString}}(\textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classlevel}{level}});}
+\DoxyCodeLine{00044\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00045\ \ \ \ \ std::ostringstream\ \mbox{\hyperlink{class_log_a01de1c92999fe0c55e5b4a50ffe02336}{os}};}
+\DoxyCodeLine{00046\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00047\ \ \ \ \ \mbox{\hyperlink{class_log_ad55df14b1034b676de6e71de64c1a04c}{Log}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_log_ad55df14b1034b676de6e71de64c1a04c}{Log}}\&);}
+\DoxyCodeLine{00048\ \ \ \ \ \mbox{\hyperlink{class_log_ad55df14b1034b676de6e71de64c1a04c}{Log}}\&\ operator\ =(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_log_ad55df14b1034b676de6e71de64c1a04c}{Log}}\&);}
+\DoxyCodeLine{00049\ \};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00052\ \mbox{\hyperlink{class_log_ad55df14b1034b676de6e71de64c1a04c}{Log<T>::Log}}()}
+\DoxyCodeLine{00053\ \{}
+\DoxyCodeLine{00054\ \}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00057\ std::ostringstream\&\ \mbox{\hyperlink{class_log_a12ec4dcec5ebdb1e27ff1da0b3026759}{Log<T>::Get}}(\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLogLevel}}\ \mbox{\hyperlink{classlevel}{level}})}
+\DoxyCodeLine{00058\ \{}
+\DoxyCodeLine{00059\ \ \ \ \ \mbox{\hyperlink{class_log_a01de1c92999fe0c55e5b4a50ffe02336}{os}}\ <<\ \textcolor{stringliteral}{"{}-\/\ "{}}\ <<\ \mbox{\hyperlink{log_8h_af90a9d943a7fb800048cdfb29a177f30}{NowTime}}();}
+\DoxyCodeLine{00060\ \ \ \ \ \mbox{\hyperlink{class_log_a01de1c92999fe0c55e5b4a50ffe02336}{os}}\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ \mbox{\hyperlink{class_log_aa889a30fd8ee83904e193ec5e9446216}{ToString}}(\mbox{\hyperlink{classlevel}{level}})\ <<\ \textcolor{stringliteral}{"{}:\ "{}};}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{int}\ add\_tab=0;}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1dddb4c419a69585a6d6f34add649d22}{TLogLevel::logDEBUG4}})}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ add\_tab=5;}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ae3717b2042272078bee9af7ed2f1489f}{TLogLevel::logDEBUG3}})}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ add\_tab=5;}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a55c17ce3f32801f3848439cc9bdc271e}{TLogLevel::logDEBUG2}})}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ add\_tab=5;}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af6da08fabae7e669dec50dd23fd78afe}{TLogLevel::logDEBUG1}})}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ add\_tab=5;}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a4b33d057d0f91f940c883d3c480233d0}{TLogLevel::logDEBUG}})}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ add\_tab=5;}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af89bc4b50a7582d62dab3ae5445698d5}{TLogLevel::logINFO}})}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ add\_tab=4;}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778accc9591e30f70a2ca02d7db6d0af934b}{TLogLevel::logWARNING}})}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ add\_tab=3;}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a00c5d522f5edc558893e379e82e60b2c}{TLogLevel::logERROR}})}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ add\_tab=2;}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac70f598f6c3b872ac51b0b7e93e7ac7d}{TLogLevel::logRX}})||(\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d3d8d34b47ae41c2dd44c559f508ae2}{TLogLevel::logPrnRX}})||(\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a0fbd1fb46068b857590516901e598d44}{TLogLevel::logSerRX}}))}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ add\_tab=1;}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a63c3d86941f3fb30119a0449d8572f3c}{TLogLevel::logTX}})||(\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a3dd512c52e2a055f0460669f3b092dc9}{TLogLevel::logPrnTX}})||(\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a625739cf5105e3d0ef9247bba6b33d29}{TLogLevel::logSerTX}}))}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ add\_tab=0;}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d808294d75c0d93ee6ed0eb22d8c43c}{TLogLevel::logPHARMACODE}})}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ add\_tab=0;}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac33e84cec2c3405f3bf02f2888d7a7a2}{TLogLevel::logBARCODE}})}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ add\_tab=0;}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1787d6cbd85d82c8a30f89b4c525d088}{TLogLevel::logDATAMATRIX}})}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ add\_tab=0;}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778aa5d41e3de49f70499713ad819ba3905a}{TLogLevel::logOCV}})}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ add\_tab=0;}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a69b83bdec07714d74533b7e9ca0a3302}{TLogLevel::logBYPASS}})}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ add\_tab=0;}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a46ea721098beda683ca9488c58fee1b4}{TLogLevel::logPRESENCE}})}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ add\_tab=0;}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a8f89a422350ffb99fcdeb613bac6143b}{TLogLevel::logLIQUIDLEVEL}})}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ add\_tab=0;}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ \mbox{\hyperlink{class_log_a01de1c92999fe0c55e5b4a50ffe02336}{os}}\ <<\ std::string(add\_tab,\textcolor{charliteral}{'\(\backslash\)t'});}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_log_a01de1c92999fe0c55e5b4a50ffe02336}{os}};}
+\DoxyCodeLine{00099\ \}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00102\ \mbox{\hyperlink{class_log_a63b4053be167c0215c0968a49f4edf39}{Log<T>::\string~Log}}()}
+\DoxyCodeLine{00103\ \{}
+\DoxyCodeLine{00104\ \ \ \ \ \mbox{\hyperlink{class_log_a01de1c92999fe0c55e5b4a50ffe02336}{os}}\ <<\ std::endl;}
+\DoxyCodeLine{00105\ \ \ \ \ T::Output(\mbox{\hyperlink{class_log_a01de1c92999fe0c55e5b4a50ffe02336}{os}}.str());}
+\DoxyCodeLine{00106\ \}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00109\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLogLevel}}\&\ \mbox{\hyperlink{class_log_a7e74a1454fd3d52a408eaa1c04ab4d23}{Log<T>::ReportingLevel}}()}
+\DoxyCodeLine{00110\ \{}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLogLevel}}\ reportingLevel\ =\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1dddb4c419a69585a6d6f34add649d22}{TLogLevel::logDEBUG4}};}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordflow}{return}\ reportingLevel;}
+\DoxyCodeLine{00113\ \}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00116\ std::string\ \mbox{\hyperlink{class_log_aa889a30fd8ee83904e193ec5e9446216}{Log<T>::ToString}}(\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLogLevel}}\ \mbox{\hyperlink{classlevel}{level}})}
+\DoxyCodeLine{00117\ \{}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1dddb4c419a69585a6d6f34add649d22}{TLogLevel::logDEBUG4}})}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}DEBUG4"{}};}
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ae3717b2042272078bee9af7ed2f1489f}{TLogLevel::logDEBUG3}})}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}DEBUG3"{}};}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a55c17ce3f32801f3848439cc9bdc271e}{TLogLevel::logDEBUG2}})}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}DEBUG2"{}};}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af6da08fabae7e669dec50dd23fd78afe}{TLogLevel::logDEBUG1}})}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}DEBUG1"{}};}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a63c3d86941f3fb30119a0449d8572f3c}{TLogLevel::logTX}})}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}TX"{}};}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a3dd512c52e2a055f0460669f3b092dc9}{TLogLevel::logPrnTX}})}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}PrnTX"{}};}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a625739cf5105e3d0ef9247bba6b33d29}{TLogLevel::logSerTX}})}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}SerTX"{}};}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac70f598f6c3b872ac51b0b7e93e7ac7d}{TLogLevel::logRX}})}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}RX"{}};}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d3d8d34b47ae41c2dd44c559f508ae2}{TLogLevel::logPrnRX}})}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}PrnRX"{}};}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a0fbd1fb46068b857590516901e598d44}{TLogLevel::logSerRX}})}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}SerRX"{}};}
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a4b33d057d0f91f940c883d3c480233d0}{TLogLevel::logDEBUG}})}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}DEBUG"{}};}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af89bc4b50a7582d62dab3ae5445698d5}{TLogLevel::logINFO}})}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}INFO"{}};}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778accc9591e30f70a2ca02d7db6d0af934b}{TLogLevel::logWARNING}})}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}WARNING"{}};}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a00c5d522f5edc558893e379e82e60b2c}{TLogLevel::logERROR}})}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}ERROR"{}};}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d808294d75c0d93ee6ed0eb22d8c43c}{TLogLevel::logPHARMACODE}})}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}PHM"{}};}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac33e84cec2c3405f3bf02f2888d7a7a2}{TLogLevel::logBARCODE}})}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}BAR"{}};}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1787d6cbd85d82c8a30f89b4c525d088}{TLogLevel::logDATAMATRIX}})}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}DAT"{}};}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778aa5d41e3de49f70499713ad819ba3905a}{TLogLevel::logOCV}})}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}OCV"{}};}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a69b83bdec07714d74533b7e9ca0a3302}{TLogLevel::logBYPASS}})}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}BYP"{}};}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a46ea721098beda683ca9488c58fee1b4}{TLogLevel::logPRESENCE}})}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}PRNS"{}};}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a8f89a422350ffb99fcdeb613bac6143b}{TLogLevel::logLIQUIDLEVEL}})}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}LVL"{}};}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}UNDEFINED"{}};}
+\DoxyCodeLine{00162\ \}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00165\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778}{TLogLevel}}\ \mbox{\hyperlink{class_log_a684966272ade00c32c6e9744eb6b3e9c}{Log<T>::FromString}}(\textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classlevel}{level}})}
+\DoxyCodeLine{00166\ \{}
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}DEBUG4"{}})}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1dddb4c419a69585a6d6f34add649d22}{TLogLevel::logDEBUG4}};}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}DEBUG3"{}})}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ae3717b2042272078bee9af7ed2f1489f}{TLogLevel::logDEBUG3}};}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}DEBUG2"{}})}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a55c17ce3f32801f3848439cc9bdc271e}{TLogLevel::logDEBUG2}};}
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}DEBUG1"{}})}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af6da08fabae7e669dec50dd23fd78afe}{TLogLevel::logDEBUG1}};}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}TX"{}})}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a63c3d86941f3fb30119a0449d8572f3c}{TLogLevel::logTX}};}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}PrnTX"{}})}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a3dd512c52e2a055f0460669f3b092dc9}{TLogLevel::logPrnTX}};}
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}SerTX"{}})}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a625739cf5105e3d0ef9247bba6b33d29}{TLogLevel::logSerTX}};}
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}RX"{}})}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac70f598f6c3b872ac51b0b7e93e7ac7d}{TLogLevel::logRX}};}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}PrnRX"{}})}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d3d8d34b47ae41c2dd44c559f508ae2}{TLogLevel::logPrnRX}};}
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}SerRX"{}})}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a0fbd1fb46068b857590516901e598d44}{TLogLevel::logSerRX}};}
+\DoxyCodeLine{00187\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}PHM"{}})}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a6d808294d75c0d93ee6ed0eb22d8c43c}{TLogLevel::logPHARMACODE}};}
+\DoxyCodeLine{00189\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}BAR"{}})}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778ac33e84cec2c3405f3bf02f2888d7a7a2}{TLogLevel::logBARCODE}};}
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}DAT"{}})}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a1787d6cbd85d82c8a30f89b4c525d088}{TLogLevel::logDATAMATRIX}};}
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}OCV"{}})}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778aa5d41e3de49f70499713ad819ba3905a}{TLogLevel::logOCV}};}
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}BYP"{}})}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a69b83bdec07714d74533b7e9ca0a3302}{TLogLevel::logBYPASS}};}
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}PRNS"{}})}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a46ea721098beda683ca9488c58fee1b4}{TLogLevel::logPRESENCE}};}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}LVL"{}})}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a8f89a422350ffb99fcdeb613bac6143b}{TLogLevel::logLIQUIDLEVEL}};}
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}DEBUG"{}})}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a4b33d057d0f91f940c883d3c480233d0}{TLogLevel::logDEBUG}};}
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}INFO"{}})}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af89bc4b50a7582d62dab3ae5445698d5}{TLogLevel::logINFO}};}
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}WARNING"{}})}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778accc9591e30f70a2ca02d7db6d0af934b}{TLogLevel::logWARNING}};}
+\DoxyCodeLine{00207\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classlevel}{level}}\ ==\ \textcolor{stringliteral}{"{}ERROR"{}})}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778a00c5d522f5edc558893e379e82e60b2c}{TLogLevel::logERROR}};}
+\DoxyCodeLine{00209\ \ \ \ \ \mbox{\hyperlink{class_log_ad55df14b1034b676de6e71de64c1a04c}{Log<T>}}().Get(\mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778accc9591e30f70a2ca02d7db6d0af934b}{TLogLevel::logWARNING}})\ <<\ \textcolor{stringliteral}{"{}Unknown\ logging\ level\ '"{}}\ <<\ \mbox{\hyperlink{classlevel}{level}}\ <<\ \textcolor{stringliteral}{"{}'.\ Using\ INFO\ level\ as\ default."{}};}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{log_8h_a2341a2a7c04d08eb40d2cb0b18b0b778af89bc4b50a7582d62dab3ae5445698d5}{TLogLevel::logINFO}};}
+\DoxyCodeLine{00211\ \}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_output2_f_i_l_e}{Output2FILE}}}
+\DoxyCodeLine{00214\ \{}
+\DoxyCodeLine{00215\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keyword}{static}\ FILE*\&\ \mbox{\hyperlink{class_output2_f_i_l_e_a10f20b32157af0d88e5ad9710f2dbd6e}{Stream}}();}
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_output2_f_i_l_e_a4e36a13eb54de8a0c81a90156d66f021}{Output}}(\textcolor{keyword}{const}\ std::string\&\ msg);}
+\DoxyCodeLine{00218\ \};}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ \textcolor{keyword}{inline}\ FILE*\&\ \mbox{\hyperlink{class_output2_f_i_l_e_a10f20b32157af0d88e5ad9710f2dbd6e}{Output2FILE::Stream}}()}
+\DoxyCodeLine{00221\ \{}
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{keyword}{static}\ FILE*\ pStream\ =\ stderr;}
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{keywordflow}{return}\ pStream;}
+\DoxyCodeLine{00224\ \}}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00226\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_output2_f_i_l_e_a4e36a13eb54de8a0c81a90156d66f021}{Output2FILE::Output}}(\textcolor{keyword}{const}\ std::string\&\ msg)}
+\DoxyCodeLine{00227\ \{\ \ \ }
+\DoxyCodeLine{00228\ \ \ \ \ FILE*\ pStream\ =\ \mbox{\hyperlink{class_output2_f_i_l_e_a10f20b32157af0d88e5ad9710f2dbd6e}{Stream}}();}
+\DoxyCodeLine{00229\ \ \ \ \ \textcolor{keywordflow}{if}\ (!pStream)}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00231\ \ \ \ \ fprintf(pStream,\ \textcolor{stringliteral}{"{}\%s"{}},\ msg.c\_str());}
+\DoxyCodeLine{00232\ \ \ \ \ fflush(pStream);}
+\DoxyCodeLine{00233\ \}}
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#if\ defined(WIN32)\ ||\ defined(\_WIN32)\ ||\ defined(\_\_WIN32\_\_)}}
+\DoxyCodeLine{00236\ \textcolor{preprocessor}{\#\ \ \ if\ defined\ (BUILDING\_FILELOG\_DLL)}}
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#\ \ \ \ \ \ \ define\ FILELOG\_DECLSPEC\ \ \ \_\_declspec\ (dllexport)}}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#\ \ \ elif\ defined\ (USING\_FILELOG\_DLL)}}
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#\ \ \ \ \ \ \ define\ FILELOG\_DECLSPEC\ \ \ \_\_declspec\ (dllimport)}}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#\ \ \ else}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\#\ \ \ \ \ \ \ define\ FILELOG\_DECLSPEC}}
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#\ \ \ endif\ }\textcolor{comment}{//\ BUILDING\_DBSIMPLE\_DLL}}
+\DoxyCodeLine{00243\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00244\ \textcolor{preprocessor}{\#\ \ \ define\ FILELOG\_DECLSPEC}}
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_WIN32}}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ \textcolor{keyword}{class\ }\mbox{\hyperlink{log_8h_a34823d79567394ed3d93d45af3e19abf}{FILELOG\_DECLSPEC}}\ \mbox{\hyperlink{class_f_i_l_e_log}{FILELog}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_log_ad55df14b1034b676de6e71de64c1a04c}{Log}}<Output2FILE>\ \{\};}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\#ifndef\ FILELOG\_MAX\_LEVEL}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\#define\ FILELOG\_MAX\_LEVEL\ TLogLevel::logDEBUG4}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\#define\ FILE\_LOG(level)\ \(\backslash\)}}
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\ \ \ \ if\ (level\ >\ FILELOG\_MAX\_LEVEL)\ ;\(\backslash\)}}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\ \ \ \ else\ if\ (level\ >\ FILELog::ReportingLevel()\ ||\ !Output2FILE::Stream())\ ;\ \(\backslash\)}}
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\ \ \ \ else\ FILELog().Get(level)}}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00258\ \textcolor{keyword}{inline}\ std::string\ \mbox{\hyperlink{log_8h_af90a9d943a7fb800048cdfb29a177f30}{NowTime}}()}
+\DoxyCodeLine{00259\ \{}
+\DoxyCodeLine{00260\ \ \ \ \ QDateTime\ dateTime\ =\ dateTime.currentDateTime();}
+\DoxyCodeLine{00261\ \ \ \ \ std::string\ date\_time\ =\ dateTime.toString(\textcolor{stringliteral}{"{}yyyy-\/MM-\/dd\ HH.mm.ss.zzz"{}}).toStdString();}
+\DoxyCodeLine{00262\ \ \ \ \ \textcolor{comment}{//QDateTime\ dateTime\ =\ QDateTime(QDateTime(),"{}dd-\/MMM-\/yy\ hh.mm.ss.zzz000000\ A"{})}}
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{keywordflow}{return}\ date\_time;}
+\DoxyCodeLine{00264\ \}}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\_\_LOG\_H\_\_}}
+
+\end{DoxyCode}

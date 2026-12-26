@@ -1,0 +1,7 @@
+<map id="level::init_ui" name="level::init_ui">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,96,32"/>
+<area shape="rect" id="Node000002" href="$classlevel.html#aee711c847badc6d54e0d5010428d4938" title=" " alt="" coords="144,5,276,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,16,128,16,128,21,96,21"/>
+<area shape="rect" id="Node000003" href="$classlevel.html#a38d601a82efbe8f2c51efeaf1cbf77fb" title=" " alt="" coords="324,5,486,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="276,16,308,16,308,21,276,21"/>
+</map>

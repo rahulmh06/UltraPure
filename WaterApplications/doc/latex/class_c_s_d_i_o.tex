@@ -1,0 +1,377 @@
+\doxysection{CSDIO Class Reference}
+\hypertarget{class_c_s_d_i_o}{}\label{class_c_s_d_i_o}\index{CSDIO@{CSDIO}}
+
+
+{\ttfamily \#include $<$sdio.\+h$>$}
+
+
+
+Collaboration diagram for CSDIO\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_c_s_d_i_o__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267}{type1\+\_\+\+Out\+Id}} \{ \newline
+\mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267ab6739f53979b04e981e9b8abf35369c3}{TANK\+\_\+\+PRESSURE\+\_\+\+PUMP}}
+, \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a16e4398580a3189b27b4a9e5fc6bb093}{FEEDWATER\+\_\+\+VALVE}}
+, \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a9358778e9fb4a5276a1b98d9917fc87e}{ULTRA\+\_\+\+PURE\+\_\+\+PUMP}}
+, \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267ae21fb4c982147b1dce8f0a9bcac9afd8}{UV\+\_\+\+LIGHT}}
+, \newline
+\mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267aafc2773194aff57de07b499a91ae4681}{RINSING\+\_\+\+VALVE}}
+, \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a47901e3cbda46f1c4e552d1c77b02ef9}{PRODUCT\+\_\+\+VALVE}}
+ \}
+\item 
+enum class \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017}{type1\+\_\+timing}} \{ \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a13a1d92ee94aae8b5673cbed10cdeb4f}{DISPENCING\+\_\+\+COUNT}}
+, \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a12df1b043ac42099930948c9aff5280e}{RECURSION\+\_\+\+RUN\+\_\+\+TIME}}
+, \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017af569509c23cccab298cd97133ad34636}{RECURSION\+\_\+\+PAUSE\+\_\+\+TIME}}
+, \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a6b3b5ad27731b19ef14c17097215c5ce}{T1\+\_\+\+RINSING\+\_\+\+VALVE\+\_\+\+ON\+\_\+\+TIME}}
+ \}
+\item 
+enum class \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219ee}{type1\+\_\+function}} \{ \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea785165142f4501778b39e8843361842e}{CONTROL\+\_\+\+UNDEFINED}}
+, \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219eeafa177138f94a7ea01f549b1aa7893d03}{SYSTEM}}
+, \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea65ef91313d4ee7c866a1c9afb4c7853b}{RECURSION}}
+, \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea6994206aa5146e62315e61b6ecf6f56b}{TOC}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a2f1458f8eb082c8c70697eb495939708}{register\+\_\+event\+\_\+handler}} (const std\+::string \&uid, \mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IOSys\+Control\+::\+IO\+\_\+\+EVENT\+\_\+\+HANDLER}} handler)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_aa5f328e2d91d2380e9739d5116f6f656}{clear\+\_\+event\+\_\+handler}} (const std\+::string \&uid)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a0d0a74ee77d308f21c21bd5629022560}{enable\+\_\+leak\+\_\+detection}} (unsigned int id, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}} value)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a989ba04fb0d81e3ec2768abc528f3f41}{ack\+\_\+leak\+\_\+alarm}} (unsigned int id)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a8d9da04dff5c6dacf43f869e2d5a86ab}{set\+\_\+digital\+\_\+output}} (unsigned int id, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}} value)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a4390e9b9d300eaac9b7bfa4efd56e9b9}{ack\+\_\+uvfb\+\_\+alarm}} (unsigned int id)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a4911be243d37129fd297898677d7d8f2}{enable\+\_\+cell\+\_\+measurement}} (unsigned int id, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}} value)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_ae1c330a15218800b2d96314bc19f5bcf}{enable\+\_\+cell\+\_\+temperature\+\_\+comp}} (unsigned int id, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}} value)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_aaffba1361a4f140ed178f26cecd8d8fb}{enable\+\_\+dispaly\+\_\+cell\+\_\+data}} (unsigned int id, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}} value)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_af3b318ca8111c37ab97bb25d986b835e}{calibrate\+\_\+cell\+\_\+constant}} (unsigned int id, unsigned int val)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_aab4f70e778d863067495acd8d590d761}{set\+\_\+cell\+\_\+referance\+\_\+resistor}} (unsigned int id, unsigned int val)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a94545a214dca2c8c94fd813580e7fa45}{set\+\_\+temperature\+\_\+referance\+\_\+resistor}} (unsigned int id, unsigned int val)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a69f8576a58c55b80eac6b119395042dc}{set\+\_\+type1\+\_\+system\+\_\+function}} (\mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219ee}{type1\+\_\+function}} fnc, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}} mode)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a1ab3c0d3fb0a872a75233951744eb648}{set\+\_\+dispence\+Mode}} (\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}} mode)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a9c9c21b44f14823d7f55b3e3d0c080de}{set\+\_\+type1\+\_\+output}} (\mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267}{type1\+\_\+\+Out\+Id}} select, unsigned int do\+ID)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a7167d60b85cd30f8b44b4ef9064def3b}{set\+\_\+type1\+\_\+timings}} (\mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017}{type1\+\_\+timing}} select, unsigned int value)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a31bcc425509a46a3c5214933d6e0aa83}{ini}} ()
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a1215b666c6a6c985894846eaee27d7c8}{fini}} ()
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_aa01d62dc39abb60d71354503a1904259}{get\+\_\+sys\+\_\+info}} (std\+::string query)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_aac15200d685db8c2c62755f0f42db5c6}{set\+\_\+sys\+\_\+info}} (std\+::string info\+Type, std\+::string info)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a8a3148cc317284b5a0e73acc7bfcf4da}{get\+\_\+port\+\_\+list}} (std\+::string \&port\+List)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a555e2fbb8fe328b55c2edeb67584b3d3}{enable\+\_\+digital\+\_\+output}} (unsigned int id, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}} value)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a37786b4c095a7641c699c00546b0d740}{enable\+\_\+uvfb\+\_\+detection}} (unsigned int id, \mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}} value)
+\item 
+void \mbox{\hyperlink{class_c_s_d_i_o_a7992d97f36fe478d38180ddfcdf47eb5}{enable\+\_\+temp\+\_\+comp}} (std\+::string stat)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_c_serial_interface}{CSerial\+Interface}} \mbox{\hyperlink{class_c_s_d_i_o_a1446939a0572df033e0a91d07aca6049}{io\+\_\+device\+\_\+}}
+\item 
+\mbox{\hyperlink{classtype2control}{type2control}} \mbox{\hyperlink{class_c_s_d_i_o_a8e8f70398707a51cf523e5b88fe19bcb}{tp2\+\_\+}}
+\item 
+\mbox{\hyperlink{classlevel__control}{level\+\_\+control}} \mbox{\hyperlink{class_c_s_d_i_o_a6e6ccc6cfd02ecdd3d6945ce30464579}{level\+\_\+}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{class_c_s_d_i_o}{CSDIO}} \mbox{\hyperlink{class_c_s_d_i_o_ae50adcfcdd2239ad850ee7bd9b787700}{instance\+\_\+}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_c_s_d_i_o_a739471ac2901359541acbd11747219ee}\index{CSDIO@{CSDIO}!type1\_function@{type1\_function}}
+\index{type1\_function@{type1\_function}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{type1\_function}{type1\_function}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a739471ac2901359541acbd11747219ee} 
+enum class \mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219ee}{CSDIO\+::type1\+\_\+function}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CONTROL\_UNDEFINED@{CONTROL\_UNDEFINED}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!CONTROL\_UNDEFINED@{CONTROL\_UNDEFINED}}}\Hypertarget{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea785165142f4501778b39e8843361842e}\label{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea785165142f4501778b39e8843361842e} 
+CONTROL\+\_\+\+UNDEFINED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SYSTEM@{SYSTEM}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!SYSTEM@{SYSTEM}}}\Hypertarget{class_c_s_d_i_o_a739471ac2901359541acbd11747219eeafa177138f94a7ea01f549b1aa7893d03}\label{class_c_s_d_i_o_a739471ac2901359541acbd11747219eeafa177138f94a7ea01f549b1aa7893d03} 
+SYSTEM&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RECURSION@{RECURSION}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!RECURSION@{RECURSION}}}\Hypertarget{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea65ef91313d4ee7c866a1c9afb4c7853b}\label{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea65ef91313d4ee7c866a1c9afb4c7853b} 
+RECURSION&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TOC@{TOC}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!TOC@{TOC}}}\Hypertarget{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea6994206aa5146e62315e61b6ecf6f56b}\label{class_c_s_d_i_o_a739471ac2901359541acbd11747219eea6994206aa5146e62315e61b6ecf6f56b} 
+TOC&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267}\index{CSDIO@{CSDIO}!type1\_OutId@{type1\_OutId}}
+\index{type1\_OutId@{type1\_OutId}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{type1\_OutId}{type1\_OutId}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267} 
+enum class \mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267}{CSDIO\+::type1\+\_\+\+Out\+Id}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TANK\_PRESSURE\_PUMP@{TANK\_PRESSURE\_PUMP}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!TANK\_PRESSURE\_PUMP@{TANK\_PRESSURE\_PUMP}}}\Hypertarget{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267ab6739f53979b04e981e9b8abf35369c3}\label{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267ab6739f53979b04e981e9b8abf35369c3} 
+TANK\+\_\+\+PRESSURE\+\_\+\+PUMP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FEEDWATER\_VALVE@{FEEDWATER\_VALVE}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!FEEDWATER\_VALVE@{FEEDWATER\_VALVE}}}\Hypertarget{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a16e4398580a3189b27b4a9e5fc6bb093}\label{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a16e4398580a3189b27b4a9e5fc6bb093} 
+FEEDWATER\+\_\+\+VALVE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ULTRA\_PURE\_PUMP@{ULTRA\_PURE\_PUMP}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!ULTRA\_PURE\_PUMP@{ULTRA\_PURE\_PUMP}}}\Hypertarget{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a9358778e9fb4a5276a1b98d9917fc87e}\label{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a9358778e9fb4a5276a1b98d9917fc87e} 
+ULTRA\+\_\+\+PURE\+\_\+\+PUMP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UV\_LIGHT@{UV\_LIGHT}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!UV\_LIGHT@{UV\_LIGHT}}}\Hypertarget{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267ae21fb4c982147b1dce8f0a9bcac9afd8}\label{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267ae21fb4c982147b1dce8f0a9bcac9afd8} 
+UV\+\_\+\+LIGHT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RINSING\_VALVE@{RINSING\_VALVE}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!RINSING\_VALVE@{RINSING\_VALVE}}}\Hypertarget{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267aafc2773194aff57de07b499a91ae4681}\label{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267aafc2773194aff57de07b499a91ae4681} 
+RINSING\+\_\+\+VALVE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PRODUCT\_VALVE@{PRODUCT\_VALVE}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!PRODUCT\_VALVE@{PRODUCT\_VALVE}}}\Hypertarget{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a47901e3cbda46f1c4e552d1c77b02ef9}\label{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267a47901e3cbda46f1c4e552d1c77b02ef9} 
+PRODUCT\+\_\+\+VALVE&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017}\index{CSDIO@{CSDIO}!type1\_timing@{type1\_timing}}
+\index{type1\_timing@{type1\_timing}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{type1\_timing}{type1\_timing}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017} 
+enum class \mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017}{CSDIO\+::type1\+\_\+timing}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DISPENCING\_COUNT@{DISPENCING\_COUNT}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!DISPENCING\_COUNT@{DISPENCING\_COUNT}}}\Hypertarget{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a13a1d92ee94aae8b5673cbed10cdeb4f}\label{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a13a1d92ee94aae8b5673cbed10cdeb4f} 
+DISPENCING\+\_\+\+COUNT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RECURSION\_RUN\_TIME@{RECURSION\_RUN\_TIME}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!RECURSION\_RUN\_TIME@{RECURSION\_RUN\_TIME}}}\Hypertarget{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a12df1b043ac42099930948c9aff5280e}\label{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a12df1b043ac42099930948c9aff5280e} 
+RECURSION\+\_\+\+RUN\+\_\+\+TIME&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RECURSION\_PAUSE\_TIME@{RECURSION\_PAUSE\_TIME}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!RECURSION\_PAUSE\_TIME@{RECURSION\_PAUSE\_TIME}}}\Hypertarget{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017af569509c23cccab298cd97133ad34636}\label{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017af569509c23cccab298cd97133ad34636} 
+RECURSION\+\_\+\+PAUSE\+\_\+\+TIME&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{T1\_RINSING\_VALVE\_ON\_TIME@{T1\_RINSING\_VALVE\_ON\_TIME}!CSDIO@{CSDIO}}\index{CSDIO@{CSDIO}!T1\_RINSING\_VALVE\_ON\_TIME@{T1\_RINSING\_VALVE\_ON\_TIME}}}\Hypertarget{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a6b3b5ad27731b19ef14c17097215c5ce}\label{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017a6b3b5ad27731b19ef14c17097215c5ce} 
+T1\+\_\+\+RINSING\+\_\+\+VALVE\+\_\+\+ON\+\_\+\+TIME&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_c_s_d_i_o_a989ba04fb0d81e3ec2768abc528f3f41}\index{CSDIO@{CSDIO}!ack\_leak\_alarm@{ack\_leak\_alarm}}
+\index{ack\_leak\_alarm@{ack\_leak\_alarm}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{ack\_leak\_alarm()}{ack\_leak\_alarm()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a989ba04fb0d81e3ec2768abc528f3f41} 
+void CSDIO\+::ack\+\_\+leak\+\_\+alarm (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a4390e9b9d300eaac9b7bfa4efd56e9b9}\index{CSDIO@{CSDIO}!ack\_uvfb\_alarm@{ack\_uvfb\_alarm}}
+\index{ack\_uvfb\_alarm@{ack\_uvfb\_alarm}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{ack\_uvfb\_alarm()}{ack\_uvfb\_alarm()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a4390e9b9d300eaac9b7bfa4efd56e9b9} 
+void CSDIO\+::ack\+\_\+uvfb\+\_\+alarm (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_af3b318ca8111c37ab97bb25d986b835e}\index{CSDIO@{CSDIO}!calibrate\_cell\_constant@{calibrate\_cell\_constant}}
+\index{calibrate\_cell\_constant@{calibrate\_cell\_constant}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{calibrate\_cell\_constant()}{calibrate\_cell\_constant()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_af3b318ca8111c37ab97bb25d986b835e} 
+void CSDIO\+::calibrate\+\_\+cell\+\_\+constant (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{, }\item[{unsigned int}]{val}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_aa5f328e2d91d2380e9739d5116f6f656}\index{CSDIO@{CSDIO}!clear\_event\_handler@{clear\_event\_handler}}
+\index{clear\_event\_handler@{clear\_event\_handler}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{clear\_event\_handler()}{clear\_event\_handler()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_aa5f328e2d91d2380e9739d5116f6f656} 
+void CSDIO\+::clear\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{uid}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_c_s_d_i_o_a4911be243d37129fd297898677d7d8f2}\index{CSDIO@{CSDIO}!enable\_cell\_measurement@{enable\_cell\_measurement}}
+\index{enable\_cell\_measurement@{enable\_cell\_measurement}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{enable\_cell\_measurement()}{enable\_cell\_measurement()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a4911be243d37129fd297898677d7d8f2} 
+void CSDIO\+::enable\+\_\+cell\+\_\+measurement (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{, }\item[{\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}}]{value}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_ae1c330a15218800b2d96314bc19f5bcf}\index{CSDIO@{CSDIO}!enable\_cell\_temperature\_comp@{enable\_cell\_temperature\_comp}}
+\index{enable\_cell\_temperature\_comp@{enable\_cell\_temperature\_comp}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{enable\_cell\_temperature\_comp()}{enable\_cell\_temperature\_comp()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_ae1c330a15218800b2d96314bc19f5bcf} 
+void CSDIO\+::enable\+\_\+cell\+\_\+temperature\+\_\+comp (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{, }\item[{\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}}]{value}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a555e2fbb8fe328b55c2edeb67584b3d3}\index{CSDIO@{CSDIO}!enable\_digital\_output@{enable\_digital\_output}}
+\index{enable\_digital\_output@{enable\_digital\_output}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{enable\_digital\_output()}{enable\_digital\_output()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a555e2fbb8fe328b55c2edeb67584b3d3} 
+void CSDIO\+::enable\+\_\+digital\+\_\+output (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{, }\item[{\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}}]{value}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_aaffba1361a4f140ed178f26cecd8d8fb}\index{CSDIO@{CSDIO}!enable\_dispaly\_cell\_data@{enable\_dispaly\_cell\_data}}
+\index{enable\_dispaly\_cell\_data@{enable\_dispaly\_cell\_data}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{enable\_dispaly\_cell\_data()}{enable\_dispaly\_cell\_data()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_aaffba1361a4f140ed178f26cecd8d8fb} 
+void CSDIO\+::enable\+\_\+dispaly\+\_\+cell\+\_\+data (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{, }\item[{\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}}]{value}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a0d0a74ee77d308f21c21bd5629022560}\index{CSDIO@{CSDIO}!enable\_leak\_detection@{enable\_leak\_detection}}
+\index{enable\_leak\_detection@{enable\_leak\_detection}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{enable\_leak\_detection()}{enable\_leak\_detection()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a0d0a74ee77d308f21c21bd5629022560} 
+void CSDIO\+::enable\+\_\+leak\+\_\+detection (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{, }\item[{\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}}]{value}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a7992d97f36fe478d38180ddfcdf47eb5}\index{CSDIO@{CSDIO}!enable\_temp\_comp@{enable\_temp\_comp}}
+\index{enable\_temp\_comp@{enable\_temp\_comp}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{enable\_temp\_comp()}{enable\_temp\_comp()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a7992d97f36fe478d38180ddfcdf47eb5} 
+void CSDIO\+::enable\+\_\+temp\+\_\+comp (\begin{DoxyParamCaption}\item[{std\+::string}]{stat}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a37786b4c095a7641c699c00546b0d740}\index{CSDIO@{CSDIO}!enable\_uvfb\_detection@{enable\_uvfb\_detection}}
+\index{enable\_uvfb\_detection@{enable\_uvfb\_detection}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{enable\_uvfb\_detection()}{enable\_uvfb\_detection()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a37786b4c095a7641c699c00546b0d740} 
+void CSDIO\+::enable\+\_\+uvfb\+\_\+detection (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{, }\item[{\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}}]{value}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a1215b666c6a6c985894846eaee27d7c8}\index{CSDIO@{CSDIO}!fini@{fini}}
+\index{fini@{fini}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{fini()}{fini()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a1215b666c6a6c985894846eaee27d7c8} 
+void CSDIO\+::fini (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a8a3148cc317284b5a0e73acc7bfcf4da}\index{CSDIO@{CSDIO}!get\_port\_list@{get\_port\_list}}
+\index{get\_port\_list@{get\_port\_list}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{get\_port\_list()}{get\_port\_list()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a8a3148cc317284b5a0e73acc7bfcf4da} 
+void CSDIO\+::get\+\_\+port\+\_\+list (\begin{DoxyParamCaption}\item[{std\+::string \&}]{port\+List}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_aa01d62dc39abb60d71354503a1904259}\index{CSDIO@{CSDIO}!get\_sys\_info@{get\_sys\_info}}
+\index{get\_sys\_info@{get\_sys\_info}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{get\_sys\_info()}{get\_sys\_info()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_aa01d62dc39abb60d71354503a1904259} 
+void CSDIO\+::get\+\_\+sys\+\_\+info (\begin{DoxyParamCaption}\item[{std\+::string}]{query}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a31bcc425509a46a3c5214933d6e0aa83}\index{CSDIO@{CSDIO}!ini@{ini}}
+\index{ini@{ini}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{ini()}{ini()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a31bcc425509a46a3c5214933d6e0aa83} 
+void CSDIO\+::ini (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=310pt]{class_c_s_d_i_o_a31bcc425509a46a3c5214933d6e0aa83_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_c_s_d_i_o_a2f1458f8eb082c8c70697eb495939708}\index{CSDIO@{CSDIO}!register\_event\_handler@{register\_event\_handler}}
+\index{register\_event\_handler@{register\_event\_handler}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{register\_event\_handler()}{register\_event\_handler()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a2f1458f8eb082c8c70697eb495939708} 
+void CSDIO\+::register\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{uid}{, }\item[{\mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IOSys\+Control\+::\+IO\+\_\+\+EVENT\+\_\+\+HANDLER}}}]{handler}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_c_s_d_i_o_aab4f70e778d863067495acd8d590d761}\index{CSDIO@{CSDIO}!set\_cell\_referance\_resistor@{set\_cell\_referance\_resistor}}
+\index{set\_cell\_referance\_resistor@{set\_cell\_referance\_resistor}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{set\_cell\_referance\_resistor()}{set\_cell\_referance\_resistor()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_aab4f70e778d863067495acd8d590d761} 
+void CSDIO\+::set\+\_\+cell\+\_\+referance\+\_\+resistor (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{, }\item[{unsigned int}]{val}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a8d9da04dff5c6dacf43f869e2d5a86ab}\index{CSDIO@{CSDIO}!set\_digital\_output@{set\_digital\_output}}
+\index{set\_digital\_output@{set\_digital\_output}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{set\_digital\_output()}{set\_digital\_output()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a8d9da04dff5c6dacf43f869e2d5a86ab} 
+void CSDIO\+::set\+\_\+digital\+\_\+output (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{, }\item[{\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}}]{value}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a1ab3c0d3fb0a872a75233951744eb648}\index{CSDIO@{CSDIO}!set\_dispenceMode@{set\_dispenceMode}}
+\index{set\_dispenceMode@{set\_dispenceMode}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{set\_dispenceMode()}{set\_dispenceMode()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a1ab3c0d3fb0a872a75233951744eb648} 
+void CSDIO\+::set\+\_\+dispence\+Mode (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}}]{mode}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_aac15200d685db8c2c62755f0f42db5c6}\index{CSDIO@{CSDIO}!set\_sys\_info@{set\_sys\_info}}
+\index{set\_sys\_info@{set\_sys\_info}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{set\_sys\_info()}{set\_sys\_info()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_aac15200d685db8c2c62755f0f42db5c6} 
+void CSDIO\+::set\+\_\+sys\+\_\+info (\begin{DoxyParamCaption}\item[{std\+::string}]{info\+Type}{, }\item[{std\+::string}]{info}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a94545a214dca2c8c94fd813580e7fa45}\index{CSDIO@{CSDIO}!set\_temperature\_referance\_resistor@{set\_temperature\_referance\_resistor}}
+\index{set\_temperature\_referance\_resistor@{set\_temperature\_referance\_resistor}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{set\_temperature\_referance\_resistor()}{set\_temperature\_referance\_resistor()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a94545a214dca2c8c94fd813580e7fa45} 
+void CSDIO\+::set\+\_\+temperature\+\_\+referance\+\_\+resistor (\begin{DoxyParamCaption}\item[{unsigned int}]{id}{, }\item[{unsigned int}]{val}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a9c9c21b44f14823d7f55b3e3d0c080de}\index{CSDIO@{CSDIO}!set\_type1\_output@{set\_type1\_output}}
+\index{set\_type1\_output@{set\_type1\_output}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{set\_type1\_output()}{set\_type1\_output()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a9c9c21b44f14823d7f55b3e3d0c080de} 
+void CSDIO\+::set\+\_\+type1\+\_\+output (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_c_s_d_i_o_a845e8e74db8b0f8fdff6f1e59c912267}{type1\+\_\+\+Out\+Id}}}]{select}{, }\item[{unsigned int}]{do\+ID}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a69f8576a58c55b80eac6b119395042dc}\index{CSDIO@{CSDIO}!set\_type1\_system\_function@{set\_type1\_system\_function}}
+\index{set\_type1\_system\_function@{set\_type1\_system\_function}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{set\_type1\_system\_function()}{set\_type1\_system\_function()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a69f8576a58c55b80eac6b119395042dc} 
+void CSDIO\+::set\+\_\+type1\+\_\+system\+\_\+function (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_c_s_d_i_o_a739471ac2901359541acbd11747219ee}{type1\+\_\+function}}}]{fnc}{, }\item[{\mbox{\hyperlink{commands_8h_ae1baa9f42256960b9f5b2161a808a3ac}{control}}}]{mode}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_c_s_d_i_o_a7167d60b85cd30f8b44b4ef9064def3b}\index{CSDIO@{CSDIO}!set\_type1\_timings@{set\_type1\_timings}}
+\index{set\_type1\_timings@{set\_type1\_timings}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{set\_type1\_timings()}{set\_type1\_timings()}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a7167d60b85cd30f8b44b4ef9064def3b} 
+void CSDIO\+::set\+\_\+type1\+\_\+timings (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_c_s_d_i_o_aa274a52ede6451651953e40564aec017}{type1\+\_\+timing}}}]{select}{, }\item[{unsigned int}]{value}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_c_s_d_i_o_ae50adcfcdd2239ad850ee7bd9b787700}\index{CSDIO@{CSDIO}!instance\_@{instance\_}}
+\index{instance\_@{instance\_}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{instance\_}{instance\_}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_ae50adcfcdd2239ad850ee7bd9b787700} 
+\mbox{\hyperlink{class_c_s_d_i_o}{CSDIO}} CSDIO\+::instance\+\_\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_c_s_d_i_o_a1446939a0572df033e0a91d07aca6049}\index{CSDIO@{CSDIO}!io\_device\_@{io\_device\_}}
+\index{io\_device\_@{io\_device\_}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{io\_device\_}{io\_device\_}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a1446939a0572df033e0a91d07aca6049} 
+\mbox{\hyperlink{class_c_serial_interface}{CSerial\+Interface}} CSDIO\+::io\+\_\+device\+\_\+}
+
+\Hypertarget{class_c_s_d_i_o_a6e6ccc6cfd02ecdd3d6945ce30464579}\index{CSDIO@{CSDIO}!level\_@{level\_}}
+\index{level\_@{level\_}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{level\_}{level\_}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a6e6ccc6cfd02ecdd3d6945ce30464579} 
+\mbox{\hyperlink{classlevel__control}{level\+\_\+control}} CSDIO\+::level\+\_\+}
+
+\Hypertarget{class_c_s_d_i_o_a8e8f70398707a51cf523e5b88fe19bcb}\index{CSDIO@{CSDIO}!tp2\_@{tp2\_}}
+\index{tp2\_@{tp2\_}!CSDIO@{CSDIO}}
+\doxysubsubsection{\texorpdfstring{tp2\_}{tp2\_}}
+{\footnotesize\ttfamily \label{class_c_s_d_i_o_a8e8f70398707a51cf523e5b88fe19bcb} 
+\mbox{\hyperlink{classtype2control}{type2control}} CSDIO\+::tp2\+\_\+}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+IOCom/sdio/\mbox{\hyperlink{sdio_8h}{sdio.\+h}}\item 
+IOCom/sdio/\mbox{\hyperlink{sdio_8cpp}{sdio.\+cpp}}\end{DoxyCompactItemize}

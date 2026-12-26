@@ -1,0 +1,6 @@
+../src/modules/uvLight.c:25:6:vMonitorUVFeedbackCallback	24	static
+../src/modules/uvLight.c:91:9:enable_uv_feedbak	16	static
+../src/modules/uvLight.c:120:9:disable_uv_feedbak	16	static
+../src/modules/uvLight.c:140:6:clear_uvfb_error	16	static
+../src/modules/uvLight.c:163:9:uv_on	16	static
+../src/modules/uvLight.c:184:9:uv_off	16	static

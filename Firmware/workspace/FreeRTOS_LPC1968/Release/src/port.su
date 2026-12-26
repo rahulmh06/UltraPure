@@ -1,0 +1,14 @@
+port.c:252:13:prvPortStartFirstTask	0	static
+port.c:201:17:pxPortInitialiseStack	0	static
+port.c:233:6:vPortSVCHandler	0	static
+port.c:338:6:vPortEndScheduler	0	static
+port.c:345:6:vPortYield	0	static
+port.c:376:40:ulPortSetInterruptMask	0	static
+port.c:219:13:prvTaskExitError	8	static
+port.c:357:6:vPortEnterCritical	8	static
+port.c:393:31:vPortClearInterruptMask	0	static
+port.c:366:6:vPortExitCritical	0	static
+port.c:407:6:xPortPendSVHandler	0	static
+port.c:442:6:xPortSysTickHandler	8	static
+port.c:618:30:vPortSetupTimerInterrupt	0	static
+port.c:269:15:xPortStartScheduler	8	static

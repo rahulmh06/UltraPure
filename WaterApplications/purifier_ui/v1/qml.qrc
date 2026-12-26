@@ -1,0 +1,31 @@
+<RCC>
+    <qresource prefix="/">
+        <file>main.qml</file>
+        <file>Original (1).png</file>
+        <file>element_2.png</file>
+        <file>Print-removebg-preview.png</file>
+        <file>maintenance-man-icon-11-removebg-preview.png</file>
+        <file>information-removebg-preview.png</file>
+        <file>information.png</file>
+        <file>11.png</file>
+        <file>10.png</file>
+        <file>9.png</file>
+        <file>8.png</file>
+        <file>7.png</file>
+        <file>6.png</file>
+        <file>5.png</file>
+        <file>4.png</file>
+        <file>3.png</file>
+        <file>2.png</file>
+        <file>1.png</file>
+        <file>TKA_logo-removebg-preview.png</file>
+        <file>MegaOhm.png</file>
+        <file>MegaOhmSymbol.png</file>
+        <file>MegaOhmSymbolNoBG.png</file>
+        <file>DegCNoBG.png</file>
+        <file>DispensekeyNoBG.png</file>
+        <file>DispensekeyNoBG1.png</file>
+        <file>MicrosiemensNoBG.png</file>
+        <file>PushButton.qml</file>
+    </qresource>
+</RCC>

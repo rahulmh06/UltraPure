@@ -1,0 +1,316 @@
+\doxysection{io\+\_\+settings.\+h}
+\hypertarget{io__settings_8h_source}{}\label{io__settings_8h_source}\index{include/SDIO/io\_settings.h@{include/SDIO/io\_settings.h}}
+\mbox{\hyperlink{io__settings_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IO\_SETTINGS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IO\_SETTINGS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ CFG\_IO\_DEF\_SETTINGS\_PORT\_ID\ \ \ \ \ "{}app\_settings.app\_io.def.settings.port\_id"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#define\ CFG\_IO\_DEF\_SETTINGS\_BAUD\_RATE\ \ \ "{}app\_settings.app\_io.def.settings.baud\_rate"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ CFG\_IO\_LOG\_COMMUNICATION\ \ \ \ \ \ \ \ "{}app\_settings.app\_io.log\_io\_communication"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ CFG\_IO\_LOG\_HEARTBEAT\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.log\_io\_heart\_beat"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ CFG\_IO\_HEARTBEAT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.io\_heartbeat"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ CFG\_IO\_REPLY\_HEARTBEAT\ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.io\_reply\_heartbeat"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_1\ "{}Reject\ At\ Once"{}}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_2\ "{}PLC\ Rejection"{}}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_3\ "{}Clock\ Rejection"{}}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_4\ "{}Stop\ On\ Reject"{}}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_5\ "{}MTIS\ Rejection"{}}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_6\ "{}LIS\ Combined\ sensor\ count"{}}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_7\ "{}ENSURA\ Combined\ sensor\ count"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_8\ "{}Combined\ output\ AND\ logic"{}}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_9\ "{}Combined\ output\ OR\ logic"{}}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_10\ "{}LIS\ Combined\ output\ AND\ logic"{}}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\#define\ REJECTION\_TYPE\_11\ "{}LIS\ Combined\ output\ OR\ logic"{}}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{comment}{//\#define\ REJECTION\_MODE\_1\ "{}Fixed"{}}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\#define\ REJECTION\_MODE\_2\ "{}Infinite"{}}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\#define\ REJECTION\_MODE\_3\ "{}Overwrite"{}}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{comment}{//\#define\ NO\ \ "{}No"{}}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//\#define\ YES\ "{}Yes"{}}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{//\#define\ OUTPUT\_ON\_ACCEPT\ "{}set\ on\ accept"{}}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\#define\ OUTPUT\_ON\_REJECT\ "{}set\ on\ reject"{}}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{comment}{//\#define\ HIGH\_ON\_REJECT\ \ "{}high\ on\ reject"{}}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\#define\ HIGH\_ON\_ACCEPT\ \ "{}high\ on\ accept"{}}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{comment}{//\#define\ NO\_OF\_SDIO\_INPUTS\ \ \ 16}}
+\DoxyCodeLine{00039\ \textcolor{comment}{//sdio\ card\ inputs\ supported.}}
+\DoxyCodeLine{00040\ \textcolor{comment}{//\#define\ SDIO\_8\_INPUTS\ \ \ \ \ \ \ \ "{}8"{}}}
+\DoxyCodeLine{00041\ \textcolor{comment}{//\#define\ SDIO\_16\_INPUTS\ \ \ \ \ \ \ "{}16"{}}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{comment}{//\#define\ SDIO\_8\_OUTPUTS\ \ \ \ \ \ \ \ "{}8"{}}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\#define\ SDIO\_18\_OUTPUTS\ \ \ \ \ \ \ "{}18"{}}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{comment}{//\#define\ CFG\_IO\_ENABLE\_MOCK\_IO\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.Mock\_IO\_mode"{}}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{comment}{//\#define\ CFG\_IO\_NO\_OF\_SDIO\_INPUTS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.no\_of\_sdio\_inputs"{}}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_IO\_TYPE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.io\_type"{}}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_MT\_BATCH\_CONFIG\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.mt\_batch\_config"{}}}
+\DoxyCodeLine{00057\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MT\_BATCH\_CONFIG\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.mt\_batch\_config\_def"{}}}
+\DoxyCodeLine{00058\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MT\_BATCH\_CONFIG\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.mt\_batch\_config\_min"{}}}
+\DoxyCodeLine{00059\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MT\_BATCH\_CONFIG\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.mt\_batch\_config\_max"{}}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_MT\_BATCH\_TOLERANCE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.mt\_batch\_tolerance"{}}}
+\DoxyCodeLine{00062\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MT\_BATCH\_TOLERANCE\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.mt\_batch\_tolerance\_def"{}}}
+\DoxyCodeLine{00063\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MT\_BATCH\_TOLERANCE\_MIN\ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.mt\_batch\_tolerance\_min"{}}}
+\DoxyCodeLine{00064\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MT\_BATCH\_TOLERANCE\_MAX\ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.mt\_batch\_tolerance\_max"{}}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_PRODUCT\_TO\_REJECTION\_SENCE\_DISTANCE\ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.product\_to\_rejection\_distance"{}}}
+\DoxyCodeLine{00067\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_PRODUCT\_TO\_REJECTION\_SENCE\_DISTANCE\ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.product\_to\_rejection\_distance\_def"{}}}
+\DoxyCodeLine{00068\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_PRODUCT\_TO\_REJECTION\_SENCE\_DISTANCE\_MIN\ \ \ \ \ "{}app\_settings.app\_io.def.settings.product\_to\_rejection\_distance\_min"{}}}
+\DoxyCodeLine{00069\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_PRODUCT\_TO\_REJECTION\_SENCE\_DISTANCE\_MAX\ \ \ \ \ "{}app\_settings.app\_io.def.settings.product\_to\_rejection\_distance\_max"{}}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_IS\_ENCODER\_SUPPORTED\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.is\_encoder\_supported"{}}}
+\DoxyCodeLine{00072\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_ENCODER\_TYPE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.encoder\_type"{}}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_ENCODER\_PULSES\_FOR\_1MM\ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.encoder\_pulses\_for\_1mm"{}}}
+\DoxyCodeLine{00075\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_NUMBER\_OF\_DRIVES\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.number\_of\_drives"{}}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_SDIO\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.sdio\_mode"{}}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_IS\_CONT\_CARTON\_ENABLED\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.is\_continuous\_carton\_enabled"{}}}
+\DoxyCodeLine{00080\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_IS\_CONT\_CARTON\_ENABLED\ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.is\_continuous\_carton\_enabled"{}}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_CONT\_CARTON\_EDGE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.continuous\_carton\_edge"{}}}
+\DoxyCodeLine{00083\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_CONT\_CARTON\_EDGE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.continuous\_carton\_edge"{}}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_CONT\_CARTON\_SIZE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.continuous\_carton\_size"{}}}
+\DoxyCodeLine{00086\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_CONT\_CARTON\_SIZE\ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.continuous\_carton\_size"{}}}
+\DoxyCodeLine{00087\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_CONT\_CARTON\_SIZE\_MIN\ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.continuous\_carton\_size\_min"{}}}
+\DoxyCodeLine{00088\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_CONT\_CARTON\_SIZE\_MAX\ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.continuous\_carton\_size\_max"{}}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_CONT\_CARTON\_TOLERANCE\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.continuous\_carton\_tolerance"{}}}
+\DoxyCodeLine{00091\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_CONT\_CARTON\_TOLERANCE\ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.continuous\_carton\_tolerance"{}}}
+\DoxyCodeLine{00092\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_CONT\_CARTON\_TOLERANCE\_MIN\ \ \ \ "{}app\_settings.app\_io.def.settings.continuous\_carton\_tolerance\_min"{}}}
+\DoxyCodeLine{00093\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_CONT\_CARTON\_TOLERANCE\_MAX\ \ \ \ "{}app\_settings.app\_io.def.settings.continuous\_carton\_tolerance\_max"{}}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_REJECTION\_SENSOR\_INITIAL\_DELAY\ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_sensor\_initial\_delay"{}}}
+\DoxyCodeLine{00096\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_INITIAL\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.initial\_delay"{}}}
+\DoxyCodeLine{00097\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_INITIAL\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.initial\_delay\_def"{}}}
+\DoxyCodeLine{00098\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_INITIAL\_DELAY\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.initial\_delay\_min"{}}}
+\DoxyCodeLine{00099\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_INITIAL\_DELAY\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.initial\_delay\_max"{}}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_AIR\_INITIAL\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.air\_initial\_delay"{}}}
+\DoxyCodeLine{00102\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_AIR\_INITIAL\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.air\_initial\_delay\_def"{}}}
+\DoxyCodeLine{00103\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_AIR\_INITIAL\_DELAY\_MIN\ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.air\_initial\_delay\_min"{}}}
+\DoxyCodeLine{00104\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_AIR\_INITIAL\_DELAY\_MAX\ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.air\_initial\_delay\_max"{}}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_OFFSET\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.sensor\_offset\_delay"{}}}
+\DoxyCodeLine{00107\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_OFFSET\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.sensor\_offset\_delay\_def"{}}}
+\DoxyCodeLine{00108\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_OFFSET\_DELAY\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.sensor\_offset\_delay\_min"{}}}
+\DoxyCodeLine{00109\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_OFFSET\_DELAY\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.sensor\_offset\_delay\_max"{}}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_INACTIVE\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.inactive\_time"{}}}
+\DoxyCodeLine{00112\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_INACTIVE\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.inactive\_time\_def"{}}}
+\DoxyCodeLine{00113\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_INACTIVE\_DELAY\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.inactive\_time\_min"{}}}
+\DoxyCodeLine{00114\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_INACTIVE\_DELAY\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.inactive\_time\_max"{}}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_HOLD\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.hold\_time"{}}}
+\DoxyCodeLine{00117\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_HOLD\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.hold\_time\_def"{}}}
+\DoxyCodeLine{00118\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_HOLD\_DELAY\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.hold\_time\_min"{}}}
+\DoxyCodeLine{00119\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_HOLD\_DELAY\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.hold\_time\_max"{}}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_AIR\_HOLD\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.air\_hold\_time"{}}}
+\DoxyCodeLine{00122\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_AIR\_HOLD\_DELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.air\_hold\_time\_def"{}}}
+\DoxyCodeLine{00123\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_AIR\_HOLD\_DELAY\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.air\_hold\_time\_min"{}}}
+\DoxyCodeLine{00124\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_AIR\_HOLD\_DELAY\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.air\_hold\_time\_max"{}}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_LOGIC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app.io.rejection\_type"{}}}
+\DoxyCodeLine{00127\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app.io.rejection\_mode"{}}}
+\DoxyCodeLine{00128\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_OUTPUT\_POLARITY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app.io.polarity"{}}}
+\DoxyCodeLine{00129\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_OUTPUT\_ON\_ACCEPT\_OR\_REJECT\ \ \ \ \ \ "{}app\_settings.app.io.output"{}}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_LIGHT\_ONTIME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.light\_on\_time"{}}}
+\DoxyCodeLine{00132\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_LIGHT\_ONTIME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.light\_on\_time\_def"{}}}
+\DoxyCodeLine{00133\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_LIGHT\_ONTIME\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.light\_on\_time\_min"{}}}
+\DoxyCodeLine{00134\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_LIGHT\_ONTIME\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.light\_on\_time\_max"{}}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_MACHINE\_STOP\_REJECT\_COUNT\ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.machine\_stop.reject\_count"{}}}
+\DoxyCodeLine{00137\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MACHINE\_STOP\_REJECT\_COUNT\ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.machine\_stop.reject\_count\_def"{}}}
+\DoxyCodeLine{00138\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MACHINE\_STOP\_REJECT\_COUNT\_MIN\ \ \ "{}app\_settings.app\_io.def.settings.machine\_stop.reject\_count\_min"{}}}
+\DoxyCodeLine{00139\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MACHINE\_STOP\_REJECT\_COUNT\_MAX\ \ \ "{}app\_settings.app\_io.def.settings.machine\_stop.reject\_count\_max"{}}}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_MACHINE\_STOP\_ACCEPT\_COUNT\ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.machine\_stop.accept\_count"{}}}
+\DoxyCodeLine{00142\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MACHINE\_STOP\_ACCEPT\_COUNT\ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.machine\_stop.accept\_count\_def"{}}}
+\DoxyCodeLine{00143\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MACHINE\_STOP\_ACCEPT\_COUNT\_MIN\ \ \ "{}app\_settings.app\_io.def.settings.machine\_stop.accept\_count\_min"{}}}
+\DoxyCodeLine{00144\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_MACHINE\_STOP\_ACCEPT\_COUNT\_MAX\ \ \ "{}app\_settings.app\_io.def.settings.machine\_stop.accept\_count\_max"{}}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_REJECTION\_VERIFY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_verification"{}}}
+\DoxyCodeLine{00147\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_VERIFY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_verification\_def"{}}}
+\DoxyCodeLine{00148\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_REJECTION\_VERIFY\_TOUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_verification\_timeout"{}}}
+\DoxyCodeLine{00149\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_VERIFY\_TOUT\ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_verification\_timeout\_def"{}}}
+\DoxyCodeLine{00150\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_VERIFY\_TOUT\_MIN\ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_verification\_timeout\_min"{}}}
+\DoxyCodeLine{00151\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_VERIFY\_TOUT\_MAX\ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_verification\_timeout\_max"{}}}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification"{}}}
+\DoxyCodeLine{00154\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_def"{}}}
+\DoxyCodeLine{00155\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\_TOUT\ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_timeout"{}}}
+\DoxyCodeLine{00156\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\_TOUT\ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_timeout\_def"{}}}
+\DoxyCodeLine{00157\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\_TOUT\_MIN\ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_timeout\_min"{}}}
+\DoxyCodeLine{00158\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\_TOUT\_MAX\ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_timeout\_max"{}}}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_ACCEPTANCE\_VERIFY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.acceptance\_verification"{}}}
+\DoxyCodeLine{00161\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_ACCEPTANCE\_VERIFY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.acceptance\_verification\_def"{}}}
+\DoxyCodeLine{00162\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_ACCEPTANCE\_VERIFY\_TOUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.acceptance\_verification\_tout"{}}}
+\DoxyCodeLine{00163\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_ACCEPTANCE\_VERIFY\_TOUT\ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.acceptance\_verification\_tout\_def"{}}}
+\DoxyCodeLine{00164\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_ACCEPTANCE\_VERIFY\_TOUT\_MIN\ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.acceptance\_verification\_tout\_min"{}}}
+\DoxyCodeLine{00165\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_ACCEPTANCE\_VERIFY\_TOUT\_MAX\ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.acceptance\_verification\_tout\_max"{}}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.offset"{}}}
+\DoxyCodeLine{00168\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.offset\_def"{}}}
+\DoxyCodeLine{00169\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_OFFSET\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.offset\_min"{}}}
+\DoxyCodeLine{00170\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_OFFSET\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.offset\_max"{}}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_FLUSH\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.flush\_offset"{}}}
+\DoxyCodeLine{00173\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_FLUSH\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.flush\_offset\_def"{}}}
+\DoxyCodeLine{00174\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_FLUSH\_OFFSET\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.flush\_offset\_min"{}}}
+\DoxyCodeLine{00175\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_FLUSH\_OFFSET\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.flush\_offset\_max"{}}}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00177\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_DRIVE\_SPEED\_INDEX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.drive\_speed\_index"{}}}
+\DoxyCodeLine{00178\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_DEF\_DRIVE\_SPEED\_INDEX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.def.drive\_speed\_index"{}}}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_DRIVE\_SPEED\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.drive\_speed\_min"{}}}
+\DoxyCodeLine{00181\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_DRIVE\_SPEED\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.drive\_speed\_max"{}}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_DRIVE\_SPEED\_1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.drive\_speed"{}}}
+\DoxyCodeLine{00184\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_DRIVE\_SPEED\_1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.drive\_speed"{}}}
+\DoxyCodeLine{00185\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_DRIVE\_SPEED\_2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.drive\_speed\_2"{}}}
+\DoxyCodeLine{00186\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_DRIVE\_SPEED\_2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.drive\_speed\_2"{}}}
+\DoxyCodeLine{00187\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_DRIVE\_SPEED\_3\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.drive\_speed\_3"{}}}
+\DoxyCodeLine{00188\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_DRIVE\_SPEED\_3\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.drive\_speed\_3"{}}}
+\DoxyCodeLine{00189\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_DRIVE\_SPEED\_4\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.drive\_speed\_4"{}}}
+\DoxyCodeLine{00190\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_DRIVE\_SPEED\_4\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.drive\_speed\_4"{}}}
+\DoxyCodeLine{00191\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_DRIVE\_SPEED\_5\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.drive\_speed\_5"{}}}
+\DoxyCodeLine{00192\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_DRIVE\_SPEED\_5\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.drive\_speed\_5"{}}}
+\DoxyCodeLine{00193\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_DRIVE\_SPEED\_6\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.settings.drive\_speed\_6"{}}}
+\DoxyCodeLine{00194\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_DRIVE\_SPEED\_6\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.drive\_speed\_6"{}}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \textcolor{comment}{//\#define\ CFG\_IO\_COMBINED\_EMERGENCY\_STOP\_OUTPUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.combined\_emergency\_stop\_output"{}}}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00199\ \textcolor{comment}{//\#define\ CFG\_SDIO\_TRG\_CAM\_TRIGGER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.cam.stn"{}}}
+\DoxyCodeLine{00200\ \textcolor{comment}{//\#define\ CFG\_SDIO\_VERFY\_TRIGGER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.vfy.stn"{}}}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00203\ \textcolor{comment}{//\#define\ CFG\_SDIO\_LOADCELL\_MAKE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.loadcell\_make"{}}}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ \textcolor{comment}{//\#define\ CFG\_SDIO\_MTIS\_NO\_OF\_TRACKS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.mtis\_no\_of\_tracks"{}}}
+\DoxyCodeLine{00206\ \textcolor{comment}{//\#define\ CFG\_SDIO\_MTIS\_COMBINED\_OUTPUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.mtis\_combined\_output"{}}}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00209\ \textcolor{comment}{//\#define\ CFG\_SDIO\_UV1\_SENSOR\_INPUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.uv1\_sensor"{}}}
+\DoxyCodeLine{00210\ \textcolor{comment}{//\#define\ CFG\_SDIO\_UV2\_SENSOR\_INPUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.uv2\_sensor"{}}}
+\DoxyCodeLine{00211\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_SENSOR\_TO\_UV1\_SENSOR\_DISTANCE\ \ "{}app\_settings.app\_io.input.rejection\_to\_uv1\_sensor\_distance"{}}}
+\DoxyCodeLine{00212\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_REJECTION\_SENSOR\_TO\_UV1\_SENSOR\_DISTANCE\ \ "{}app\_settings.app\_io.def.rejection\_to\_uv1\_sensor\_distance"{}}}
+\DoxyCodeLine{00213\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_SENSOR\_TO\_UV1\_SENSOR\_DISTANCE\_MIN\ \ "{}app\_settings.app\_io.input.rejection\_to\_uv1\_sensor\_distance\_min"{}}}
+\DoxyCodeLine{00214\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_SENSOR\_TO\_UV1\_SENSOR\_DISTANCE\_MAX\ \ "{}app\_settings.app\_io.input.rejection\_to\_uv1\_sensor\_distance\_max"{}}}
+\DoxyCodeLine{00215\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_SENSOR\_TO\_UV2\_SENSOR\_DISTANCE\ \ \ \ \ \ "{}app\_settings.app\_io.input.rejection\_to\_uv2\_sensor\_distance"{}}}
+\DoxyCodeLine{00216\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_REJECTION\_SENSOR\_TO\_UV2\_SENSOR\_DISTANCE\ \ "{}app\_settings.app\_io.def.rejection\_to\_uv2\_sensor\_distance"{}}}
+\DoxyCodeLine{00217\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_SENSOR\_TO\_UV2\_SENSOR\_DISTANCE\_MIN\ \ "{}app\_settings.app\_io.input.rejection\_to\_uv2\_sensor\_distance\_min"{}}}
+\DoxyCodeLine{00218\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_SENSOR\_TO\_UV2\_SENSOR\_DISTANCE\_MAX\ \ "{}app\_settings.app\_io.input.rejection\_to\_uv2\_sensor\_distance\_max"{}}}
+\DoxyCodeLine{00219\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CAMERA\_SENSOR2\_INPUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.camera\_sensor2"{}}}
+\DoxyCodeLine{00220\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CAMERA\_SENSOR2\_INACTIVE\_INTERVAL\ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.camera\_sensor2\_inactive\_interval"{}}}
+\DoxyCodeLine{00221\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_CAMERA\_SENSOR2\_INACTIVE\_INTERVAL\ \ \ \ \ "{}app\_settings.app\_io.def.camera\_sensor2\_inactive\_interval"{}}}
+\DoxyCodeLine{00222\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CAMERA\_SENSOR2\_INACTIVE\_INTERVAL\_MIN\ \ \ \ \ "{}app\_settings.app\_io.input.camera\_sensor2\_inactive\_interval\_min"{}}}
+\DoxyCodeLine{00223\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CAMERA\_SENSOR2\_INACTIVE\_INTERVAL\_MAX\ \ \ \ \ "{}app\_settings.app\_io.input.camera\_sensor2\_inactive\_interval\_max"{}}}
+\DoxyCodeLine{00224\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_SENSOR\_INPUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.rejection\_sensor"{}}}
+\DoxyCodeLine{00225\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_SENSOR\_INACTIVE\_INTERVAL\ \ \ \ \ \ \ "{}app\_settings.app\_io.input.rejection\_sensor\_inactive\_interval"{}}}
+\DoxyCodeLine{00226\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_REJECTION\_SENSOR\_INACTIVE\_INTERVAL\ \ \ "{}app\_settings.app\_io.def.rejection\_sensor\_inactive\_interval"{}}}
+\DoxyCodeLine{00227\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_SENSOR\_INACTIVE\_INTERVAL\_MIN\ \ \ "{}app\_settings.app\_io.input.rejection\_sensor\_inactive\_interval\_min"{}}}
+\DoxyCodeLine{00228\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_SENSOR\_INACTIVE\_INTERVAL\_MAX\ \ \ "{}app\_settings.app\_io.input.rejection\_sensor\_inactive\_interval\_max"{}}}
+\DoxyCodeLine{00229\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REFERANCE\_TO\_REJECTION\_SENSOR\_OFFSET\ \ \ \ \ "{}app\_settings.app\_io.input.referance\_to\_rejection\_sensor\_offset"{}}}
+\DoxyCodeLine{00230\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_REFERANCE\_TO\_REJECTION\_SENSOR\_OFFSET\ "{}app\_settings.app\_io.def.referance\_to\_rejection\_sensor\_offset"{}}}
+\DoxyCodeLine{00231\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REFERANCE\_TO\_REJECTION\_SENSOR\_OFFSET\_MIN\ "{}app\_settings.app\_io.input.referance\_to\_rejection\_sensor\_offset\_min"{}}}
+\DoxyCodeLine{00232\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REFERANCE\_TO\_REJECTION\_SENSOR\_OFFSET\_MAX\ "{}app\_settings.app\_io.input.referance\_to\_rejection\_sensor\_offset\_max"{}}}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00235\ \textcolor{comment}{//\#define\ CFG\_SDIO\_LOAD\_CELL1\_SENSOR\_INPUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.loadcell1\_sensor"{}}}
+\DoxyCodeLine{00236\ \textcolor{comment}{//\#define\ CFG\_SDIO\_LOAD\_CELL2\_SENSOR\_INPUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.loadcell2\_sensor"{}}}
+\DoxyCodeLine{00237\ \textcolor{comment}{//\#define\ CFG\_SDIO\_LOAD\_CELL\_INACTIVE\_INTERVAL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.loadcell\_inactive\_interval"{}}}
+\DoxyCodeLine{00238\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_LOAD\_CELL\_INACTIVE\_INTERVAL\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.loadcell\_inactive\_interval\_def"{}}}
+\DoxyCodeLine{00239\ \textcolor{comment}{//\#define\ CFG\_SDIO\_LOAD\_CELL\_INACTIVE\_INTERVAL\_MIN\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.loadcell\_inactive\_interval\_min"{}}}
+\DoxyCodeLine{00240\ \textcolor{comment}{//\#define\ CFG\_SDIO\_LOAD\_CELL\_INACTIVE\_INTERVAL\_MAX\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.loadcell\_inactive\_interval\_max"{}}}
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00242\ \textcolor{comment}{//\#define\ CFG\_SDIO\_LOAD\_REJECTION\_BIN\_FULL\_SENSOR\_INPUT\_ENSURA\ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.rejection\_bin\_full\_sensor\_ensura"{}}}
+\DoxyCodeLine{00243\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\_ENSURA\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_ensura"{}}}
+\DoxyCodeLine{00244\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\_ENSURA\ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_def\_ensura"{}}}
+\DoxyCodeLine{00245\ \textcolor{comment}{//\#define\ CFG\_IO\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\_TOUT\_ENSURA\ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_timeout\_ensura"{}}}
+\DoxyCodeLine{00246\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\_TOUT\_ENSURA\ \ \ \ \ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_timeout\_def\_ensura"{}}}
+\DoxyCodeLine{00247\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\_TOUT\_MIN\_ENSURA\ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_timeout\_min\_ensura"{}}}
+\DoxyCodeLine{00248\ \textcolor{comment}{//\#define\ CFG\_IO\_DEF\_SETTINGS\_REJECTION\_BINFULL\_VERIFY\_TOUT\_MAX\_ENSURA\ \ \ "{}app\_settings.app\_io.def.settings.rejection\_binfull\_verification\_timeout\_max\_ensura"{}}}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CARTON\_WIDTH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.carton\_width"{}}}
+\DoxyCodeLine{00251\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_CARTON\_WIDTH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.carton\_width\_def"{}}}
+\DoxyCodeLine{00252\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CARTON\_WIDTH\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.carton\_width\_min"{}}}
+\DoxyCodeLine{00253\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CARTON\_WIDTH\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.carton\_width\_max"{}}}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \textcolor{comment}{//\#define\ CFG\_SDIO\_ENABLE\_CHECK\_WEIGHT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.enable\_check\_weight"{}}}
+\DoxyCodeLine{00256\ \textcolor{comment}{//\#define\ CFG\_SDIO\_ENABLE\_CHECK\_LABEL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.enable\_check\_label"{}}}
+\DoxyCodeLine{00257\ \textcolor{comment}{//\#define\ CFG\_SDIO\_ENABLE\_CHECK\_FLUSH\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.enable\_check\_flush\_offset"{}}}
+\DoxyCodeLine{00258\ \textcolor{comment}{//\#define\ CFG\_SDIO\_ENABLE\_CHECK\_TAMPER\_EVIDENT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.enable\_check\_tamper\_evident"{}}}
+\DoxyCodeLine{00259\ \textcolor{comment}{//\#define\ CFG\_ENABLE\_REFERANCING\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.enable\_referancing"{}}}
+\DoxyCodeLine{00260\ \textcolor{comment}{//\#define\ CFG\_ENABLE\_ONLYINSPECT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.enable\_only\_inspect"{}}}
+\DoxyCodeLine{00261\ \textcolor{comment}{//\#define\ CFG\_DISPLAY\_MACHINE\_STATUS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.dispaly\_machine\_status"{}}}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ \textcolor{comment}{//\#define\ CFG\_SDIO\_TARGET\_WEIGHT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight"{}}}
+\DoxyCodeLine{00264\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_TARGET\_WEIGHT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_def"{}}}
+\DoxyCodeLine{00265\ \textcolor{comment}{//\#define\ CFG\_SDIO\_TARGET\_WEIGHT\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_min"{}}}
+\DoxyCodeLine{00266\ \textcolor{comment}{//\#define\ CFG\_SDIO\_TARGET\_WEIGHT\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_max"{}}}
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00268\ \textcolor{comment}{//\#define\ CFG\_SDIO\_TARGET\_WEIGHT\_UP\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_up\_offset"{}}}
+\DoxyCodeLine{00269\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_TARGET\_WEIGHT\_UP\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_def\_up\_offset"{}}}
+\DoxyCodeLine{00270\ \textcolor{comment}{//\#define\ CFG\_SDIO\_TARGET\_WEIGHT\_UP\_OFFSET\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_up\_offset\_min"{}}}
+\DoxyCodeLine{00271\ \textcolor{comment}{//\#define\ CFG\_SDIO\_TARGET\_WEIGHT\_UP\_OFFSET\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_up\_offset\_max"{}}}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ \textcolor{comment}{//\#define\ CFG\_SDIO\_TARGET\_WEIGHT\_DN\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_dn\_offset"{}}}
+\DoxyCodeLine{00274\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_TARGET\_WEIGHT\_DN\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_def\_dn\_offset"{}}}
+\DoxyCodeLine{00275\ \textcolor{comment}{//\#define\ CFG\_SDIO\_TARGET\_WEIGHT\_DN\_OFFSET\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_dn\_offset\_min"{}}}
+\DoxyCodeLine{00276\ \textcolor{comment}{//\#define\ CFG\_SDIO\_TARGET\_WEIGHT\_DN\_OFFSET\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.target\_weight\_dn\_offset\_max"{}}}
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00282\ \textcolor{comment}{//\#define\ CFG\_SDIO\_WEIGHT\_COMPENSATION\_FACTOR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.weight\_compensation\_factor"{}}}
+\DoxyCodeLine{00283\ \textcolor{comment}{//\#define\ CFG\_SDIO\_DEF\_WEIGHT\_COMPENSATION\_FACTOR\ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.def.weight\_compensation\_factor"{}}}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CLOCK\_SENSOR\_INPUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.clock\_senc"{}}}
+\DoxyCodeLine{00286\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CLOCK\_POLARITY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.clock\_polarity"{}}}
+\DoxyCodeLine{00287\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CLOCK\_INACTIVE\_INTERVAL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.clock\_inactive\_interval"{}}}
+\DoxyCodeLine{00288\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CLOCK\_INACTIVE\_INTERVAL\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.clock\_inactive\_interval\_min"{}}}
+\DoxyCodeLine{00289\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CLOCK\_INACTIVE\_INTERVAL\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.clock\_inactive\_interval\_max"{}}}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00293\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CARTON\_JAMMING\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.carton.jamming.enable"{}}}
+\DoxyCodeLine{00294\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CARTON\_JAMMING\_SENSOR\_TRIGGER\ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.carton.jamming"{}}}
+\DoxyCodeLine{00295\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CARTON\_JAMMING\_TOUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.carton\_jamming\_tout"{}}}
+\DoxyCodeLine{00296\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CARTON\_JAMMING\_TOUT\_MIN\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.carton\_jamming\_tout\_min"{}}}
+\DoxyCodeLine{00297\ \textcolor{comment}{//\#define\ CFG\_SDIO\_CARTON\_JAMMING\_TOUT\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.carton\_jamming\_tout\_max"{}}}
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00299\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_MISMATCH\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.rejection\_mismatsc.enable"{}}}
+\DoxyCodeLine{00300\ \textcolor{comment}{//\#define\ CFG\_SDIO\_REJECTION\_MISMATCH\_SENSOR\_TRIGGER\ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.rejection\_mismatsc"{}}}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \textcolor{comment}{//\#define\ CFG\_SDIO\_FLUSHING\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.flushing.enable"{}}}
+\DoxyCodeLine{00303\ }
+\DoxyCodeLine{00304\ \textcolor{comment}{//\#define\ CFG\_SDIO\_INTLK\_ALARM\_TYPES\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.alarm.message"{}}}
+\DoxyCodeLine{00305\ \textcolor{comment}{//\#define\ CFG\_SDIO\_INTLK\_ALARM\_TRIGGER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.alarm.trigger"{}}}
+\DoxyCodeLine{00306\ \textcolor{comment}{//\#define\ CFG\_SDIO\_INTLK\_ALARM\_ENABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.input.alarm.enable"{}}}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \textcolor{comment}{//\#define\ CFG\_SDIO\_INFO\_TO\_DISP\_MESSAGE\_MAP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.io\_info\_to\_message"{}}}
+\DoxyCodeLine{00313\ \textcolor{comment}{//\#define\ DISP\_MESSAGE\_TO\_CFG\_SDIO\_INFO\_MAP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.message\_to\_io\_info"{}}}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \textcolor{comment}{//\#define\ CFG\_SDIO\_ALARM\_TO\_DISP\_MESSAGE\_MAP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.io\_alarm\_to\_messag"{}}}
+\DoxyCodeLine{00316\ \textcolor{comment}{//\#define\ DISP\_MESSAGE\_TO\_CFG\_SDIO\_ALARM\_MAP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.app\_io.message\_to\_io\_alarm"{}}}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00319\ \textcolor{comment}{//\#define\ CFG\_REMOTE\_LOGIN\_PLC\_ADDR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.plc\_server\_addr"{}}}
+\DoxyCodeLine{00320\ \textcolor{comment}{//\#define\ CFG\_REMOVE\_LOGIN\_PLC\_PORT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ "{}app\_settings.global.plc\_server\_port"{}}}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00322\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ IO\_SETTINGS\_H}}
+\DoxyCodeLine{00323\ }
+
+\end{DoxyCode}

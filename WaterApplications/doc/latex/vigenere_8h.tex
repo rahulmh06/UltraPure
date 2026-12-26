@@ -1,0 +1,123 @@
+\doxysection{settings\+Adapter/encode\+\_\+decode/vigenere.h File Reference}
+\hypertarget{vigenere_8h}{}\label{vigenere_8h}\index{settingsAdapter/encode\_decode/vigenere.h@{settingsAdapter/encode\_decode/vigenere.h}}
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
+Include dependency graph for vigenere.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{vigenere_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{vigenere_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{vigenere_8h_adb567da01d1d8ea6c9c57fc1b910f0e1}{index}} (char c)
+\item 
+std\+::string \mbox{\hyperlink{vigenere_8h_ab92b8eb52c99dbc9f0e3039b1a4cd1ae}{extend\+\_\+key}} (std\+::string \&msg, std\+::string \&\mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}})
+\item 
+std\+::string \mbox{\hyperlink{vigenere_8h_aa6d31c468a52851ec5d58c1f30894317}{encrypt\+\_\+vigenere}} (std\+::string \&msg, std\+::string \&\mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}})
+\item 
+std\+::string \mbox{\hyperlink{vigenere_8h_a75df8a12d1efcb53bbe6ca47539f3189}{decrypt\+\_\+vigenere}} (std\+::string \&encrypted\+Msg, std\+::string \&new\+Key)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{vigenere_8h_a4316aa66593c3dbd16618736eecfe065}{AVAILABLE\+\_\+\+CHARS}} = "{}abcdefghijklmnopqrstuvwxyz\+ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 "{}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{vigenere_8h_a75df8a12d1efcb53bbe6ca47539f3189}\index{vigenere.h@{vigenere.h}!decrypt\_vigenere@{decrypt\_vigenere}}
+\index{decrypt\_vigenere@{decrypt\_vigenere}!vigenere.h@{vigenere.h}}
+\doxysubsubsection{\texorpdfstring{decrypt\_vigenere()}{decrypt\_vigenere()}}
+{\footnotesize\ttfamily \label{vigenere_8h_a75df8a12d1efcb53bbe6ca47539f3189} 
+std\+::string decrypt\+\_\+vigenere (\begin{DoxyParamCaption}\item[{std\+::string \&}]{encrypted\+Msg}{, }\item[{std\+::string \&}]{new\+Key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=246pt]{vigenere_8h_a75df8a12d1efcb53bbe6ca47539f3189_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=328pt]{vigenere_8h_a75df8a12d1efcb53bbe6ca47539f3189_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{vigenere_8h_aa6d31c468a52851ec5d58c1f30894317}\index{vigenere.h@{vigenere.h}!encrypt\_vigenere@{encrypt\_vigenere}}
+\index{encrypt\_vigenere@{encrypt\_vigenere}!vigenere.h@{vigenere.h}}
+\doxysubsubsection{\texorpdfstring{encrypt\_vigenere()}{encrypt\_vigenere()}}
+{\footnotesize\ttfamily \label{vigenere_8h_aa6d31c468a52851ec5d58c1f30894317} 
+std\+::string encrypt\+\_\+vigenere (\begin{DoxyParamCaption}\item[{std\+::string \&}]{msg}{, }\item[{std\+::string \&}]{key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=273pt]{vigenere_8h_aa6d31c468a52851ec5d58c1f30894317_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{vigenere_8h_aa6d31c468a52851ec5d58c1f30894317_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{vigenere_8h_ab92b8eb52c99dbc9f0e3039b1a4cd1ae}\index{vigenere.h@{vigenere.h}!extend\_key@{extend\_key}}
+\index{extend\_key@{extend\_key}!vigenere.h@{vigenere.h}}
+\doxysubsubsection{\texorpdfstring{extend\_key()}{extend\_key()}}
+{\footnotesize\ttfamily \label{vigenere_8h_ab92b8eb52c99dbc9f0e3039b1a4cd1ae} 
+std\+::string extend\+\_\+key (\begin{DoxyParamCaption}\item[{std\+::string \&}]{msg}{, }\item[{std\+::string \&}]{key}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{vigenere_8h_ab92b8eb52c99dbc9f0e3039b1a4cd1ae_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{vigenere_8h_adb567da01d1d8ea6c9c57fc1b910f0e1}\index{vigenere.h@{vigenere.h}!index@{index}}
+\index{index@{index}!vigenere.h@{vigenere.h}}
+\doxysubsubsection{\texorpdfstring{index()}{index()}}
+{\footnotesize\ttfamily \label{vigenere_8h_adb567da01d1d8ea6c9c57fc1b910f0e1} 
+int index (\begin{DoxyParamCaption}\item[{char}]{c}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{vigenere_8h_adb567da01d1d8ea6c9c57fc1b910f0e1_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{vigenere_8h_a4316aa66593c3dbd16618736eecfe065}\index{vigenere.h@{vigenere.h}!AVAILABLE\_CHARS@{AVAILABLE\_CHARS}}
+\index{AVAILABLE\_CHARS@{AVAILABLE\_CHARS}!vigenere.h@{vigenere.h}}
+\doxysubsubsection{\texorpdfstring{AVAILABLE\_CHARS}{AVAILABLE\_CHARS}}
+{\footnotesize\ttfamily \label{vigenere_8h_a4316aa66593c3dbd16618736eecfe065} 
+std\+::string AVAILABLE\+\_\+\+CHARS = "{}abcdefghijklmnopqrstuvwxyz\+ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 "{}}
+

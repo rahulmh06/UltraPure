@@ -1,0 +1,7 @@
+../src/modules/output_controller.c:51:9:lDO_enable	16	static
+../src/modules/output_controller.c:89:9:lDO_disable	16	static
+../src/modules/output_controller.c:129:9:lDO_ON	16	static
+../src/modules/output_controller.c:180:9:lDO_OFF	16	static
+../src/modules/output_controller.c:233:9:lSET_RELAY_SPEED	16	static
+../src/modules/output_controller.c:250:9:lSET_VEROABLE_OUT_SPEED	16	static
+../src/modules/output_controller.c:270:9:update_veriable_output_speed	16	static

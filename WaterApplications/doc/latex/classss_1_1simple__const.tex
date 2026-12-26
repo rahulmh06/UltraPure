@@ -1,0 +1,83 @@
+\doxysection{ss\+::simple\+\_\+const Class Reference}
+\hypertarget{classss_1_1simple__const}{}\label{classss_1_1simple__const}\index{ss::simple\_const@{ss::simple\_const}}
+
+
+{\ttfamily \#include $<$const\+\_\+.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classss_1_1simple__const_a2f711602e30a295cd601a37c355c9675}{simple\+\_\+const}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&name, \mbox{\hyperlink{classss_1_1configuration}{configuration}} \&conf=\mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{configuration\+::def}}())
+\item 
+\mbox{\hyperlink{classss_1_1simple__const_adbccb4784d07ff013b0f263ea51bf9c5}{\texorpdfstring{$\sim$}{\string~}simple\+\_\+const}} ()
+\item 
+{\footnotesize template$<$class type$>$ }\\\mbox{\hyperlink{classss_1_1simple__const_aa4405b59580f4f1a14a271702091a567}{operator type}} () const
+\item 
+const \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classss_1_1simple__const_a65779fbf5bf331ed3f5ac981b82206f4}{c\+\_\+str}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+represents a setting, with an unknown type, like setting("{}some\+\_\+name"{})
+
+The type of the setting is known only when used\+:
+
+// get string name = setting("{}user.\+name"{}); // type string string pass = setting("{}user.\+passw"{}); // type string long retries = setting("{}app.\+retries"{}); // type long
+
+// set setting("{}app.\+retries"{}) = 5; // type int setting("{}user.\+name"{}) = "{}\+John"{}; // type string setting("{}user.\+passw"{}) = "{}secret"{}; // type string
+
+\begin{DoxyRemark}{Remarks}
+
+\end{DoxyRemark}
+When you need to convert a setting to a C-\/string, use the .\doxylink{classss_1_1simple__const_a65779fbf5bf331ed3f5ac981b82206f4}{c\+\_\+str()} function. However, use this with caution, since the returned value is temporary and will be destroyed when the setting goes out of scope. So, you should use this only to pass a value to a function (and the returned value will be destroyed after the function ends)
+
+Example\+: // ... function prototype details Get\+User\+Details(const char \texorpdfstring{$\ast$}{*} username);
+
+// // good usage
+
+details d = Get\+User\+Details(setting("{}user.\+name"{}).\doxylink{classss_1_1simple__const_a65779fbf5bf331ed3f5ac981b82206f4}{c\+\_\+str()} );
+
+// bad usage const char \texorpdfstring{$\ast$}{*} username = setting("{}user.\+name"{}).\doxylink{classss_1_1simple__const_a65779fbf5bf331ed3f5ac981b82206f4}{c\+\_\+str()}; // ... at this point, username points to uninitialized memory details d = Get\+User\+Details(username); 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classss_1_1simple__const_a2f711602e30a295cd601a37c355c9675}\index{ss::simple\_const@{ss::simple\_const}!simple\_const@{simple\_const}}
+\index{simple\_const@{simple\_const}!ss::simple\_const@{ss::simple\_const}}
+\doxysubsubsection{\texorpdfstring{simple\_const()}{simple\_const()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__const_a2f711602e30a295cd601a37c355c9675} 
+ss\+::simple\+\_\+const\+::simple\+\_\+const (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{name}{, }\item[{\mbox{\hyperlink{classss_1_1configuration}{configuration}} \&}]{conf}{ = {\ttfamily \mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{configuration\+::def}}()}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classss_1_1simple__const_a2f711602e30a295cd601a37c355c9675_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classss_1_1simple__const_adbccb4784d07ff013b0f263ea51bf9c5}\index{ss::simple\_const@{ss::simple\_const}!````~simple\_const@{\texorpdfstring{$\sim$}{\string~}simple\_const}}
+\index{````~simple\_const@{\texorpdfstring{$\sim$}{\string~}simple\_const}!ss::simple\_const@{ss::simple\_const}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}simple\_const()}{\string~simple\_const()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__const_adbccb4784d07ff013b0f263ea51bf9c5} 
+ss\+::simple\+\_\+const\+::\texorpdfstring{$\sim$}{\string~}simple\+\_\+const (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classss_1_1simple__const_a65779fbf5bf331ed3f5ac981b82206f4}\index{ss::simple\_const@{ss::simple\_const}!c\_str@{c\_str}}
+\index{c\_str@{c\_str}!ss::simple\_const@{ss::simple\_const}}
+\doxysubsubsection{\texorpdfstring{c\_str()}{c\_str()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__const_a65779fbf5bf331ed3f5ac981b82206f4} 
+const \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\+\_\+t}} \texorpdfstring{$\ast$}{*} ss\+::simple\+\_\+const\+::c\+\_\+str (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classss_1_1simple__const_aa4405b59580f4f1a14a271702091a567}\index{ss::simple\_const@{ss::simple\_const}!operator type@{operator type}}
+\index{operator type@{operator type}!ss::simple\_const@{ss::simple\_const}}
+\doxysubsubsection{\texorpdfstring{operator type()}{operator type()}}
+{\footnotesize\ttfamily \label{classss_1_1simple__const_aa4405b59580f4f1a14a271702091a567} 
+template$<$class type$>$ \\
+ss\+::simple\+\_\+const\+::operator type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+settings\+Adapter/ss/\mbox{\hyperlink{const___8h}{const\+\_\+.\+h}}\end{DoxyCompactItemize}

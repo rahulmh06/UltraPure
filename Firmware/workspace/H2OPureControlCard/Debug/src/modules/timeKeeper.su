@@ -1,0 +1,5 @@
+../src/modules/timeKeeper.c:26:10:get_current_timeStamp	4	static
+../src/modules/timeKeeper.c:32:6:set_current_timeStamp	16	static
+../src/modules/timeKeeper.c:38:6:vUpdateTickCallback	16	static
+../src/modules/timeKeeper.c:44:10:get_time_remaining	16	static
+../src/modules/timeKeeper.c:52:10:is_time_out	16	static

@@ -1,0 +1,51 @@
+\doxysection{type2control.\+h}
+\hypertarget{purifier__app_2type2control_8h_source}{}\label{purifier__app_2type2control_8h_source}\index{purifier\_app/type2control.h@{purifier\_app/type2control.h}}
+\mbox{\hyperlink{purifier__app_2type2control_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ TYPE2CONTROL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ TYPE2CONTROL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{iosyscontrol_8h}{../include/SDIO/iosyscontrol.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtype2_control_ab42d1f687947c48b0dd09b78af993fa9}{type2Control}}\ :\ \textcolor{keyword}{public}\ QObject}
+\DoxyCodeLine{00010\ \{}
+\DoxyCodeLine{00011\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00012\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classtype2_control_a56ee6d36ac57f3240da6cea3298d157d}{t2Status}}\ READ\ \mbox{\hyperlink{classtype2_control_a56ee6d36ac57f3240da6cea3298d157d}{t2Status}}\ WRITE\ \mbox{\hyperlink{classtype2_control_aef925e3b8bf423744414d3a0bf340c84}{setT2Status}}\ NOTIFY\ \mbox{\hyperlink{classtype2_control_ae1c2fe62f224ea7f652e61c91e78fa24}{t2StatusChanged}})}
+\DoxyCodeLine{00013\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classtype2_control_aad5153b750e3c436378c651fd9b67089}{t2Timing}}\ READ\ \mbox{\hyperlink{classtype2_control_aad5153b750e3c436378c651fd9b67089}{t2Timing}}\ WRITE\ \mbox{\hyperlink{classtype2_control_a6197cced5d9c6f0034c0ab1baf572899}{setT2Timing}}\ NOTIFY\ \mbox{\hyperlink{classtype2_control_a21164b8e46682338f8635b0bfb7e905f}{t2TimingChanged}})}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ public:}
+\DoxyCodeLine{00016\ \ \ \ \ explicit\ \mbox{\hyperlink{classtype2_control_ab42d1f687947c48b0dd09b78af993fa9}{type2Control}}(QObject\ *parent\ =\ \textcolor{keywordtype}{nullptr});}
+\DoxyCodeLine{00017\ \ \ \ \ \string~\mbox{\hyperlink{classtype2_control_ab42d1f687947c48b0dd09b78af993fa9}{type2Control}}();}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtype2_control_a551c37091cf81dbfae22c11bf82bbc4d}{start}}();}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtype2_control_a45a555e960ad79cc358bd1eb231ee4ba}{stop}}();}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtype2_control_a8bc7a6100eb3b6243bd4f3f33c3273f7}{io\_event\_handler}}(\mbox{\hyperlink{namespace_i_o_sys_control}{IOSysControl}}::IO\_EVENT\ event,\ std::\textcolor{keywordtype}{string}\ info);}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classtype2_control_a56ee6d36ac57f3240da6cea3298d157d}{t2Status}}()\ const;}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtype2_control_aef925e3b8bf423744414d3a0bf340c84}{setT2Status}}(QString\ newT2Status);}
+\DoxyCodeLine{00026\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classtype2_control_aad5153b750e3c436378c651fd9b67089}{t2Timing}}()\ const;}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtype2_control_a6197cced5d9c6f0034c0ab1baf572899}{setT2Timing}}(QString\ newT2Timing);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ private:}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ init();}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ signals:}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtype2_control_ae1c2fe62f224ea7f652e61c91e78fa24}{t2StatusChanged}}();}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtype2_control_a21164b8e46682338f8635b0bfb7e905f}{t2TimingChanged}}();}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ public\ slots:}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ private:}
+\DoxyCodeLine{00039\ \ \ \ \ std::map<std::\textcolor{keywordtype}{string},\ std::\textcolor{keywordtype}{string}>\ state\_map\_;}
+\DoxyCodeLine{00040\ \ \ \ \ QString\ m\_t2Status;}
+\DoxyCodeLine{00041\ \ \ \ \ QString\ m\_t2Timing;}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ TYPE2CONTROL\_H}}
+
+\end{DoxyCode}

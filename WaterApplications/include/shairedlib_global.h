@@ -1,0 +1,12 @@
+#ifndef SHAIREDLIB_GLOBAL_H
+#define SHAIREDLIB_GLOBAL_H
+
+#include <QtCore/qglobal.h>
+
+#if defined(SHAIRED_LIBRARY)
+#  define SHAIREDLIBSHARED_EXPORT Q_DECL_EXPORT
+#else
+#  define SHAIREDLIBSHARED_EXPORT Q_DECL_IMPORT
+#endif
+
+#endif // SHAIREDLIB_GLOBAL_H

@@ -1,0 +1,16 @@
+<map id="ss::configuration::set_setting" name="ss::configuration::set_setting">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,105,131,148"/>
+<area shape="rect" id="Node000002" href="$classss_1_1setting__storage.html#a5047ac321a3079bb04b0799feb6f7b81" title=" " alt="" coords="193,5,326,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,103,177,58,188,52,190,57,180,62,103,107"/>
+<area shape="rect" id="Node000005" href="$classss_1_1configuration.html#aa368b58980eac0db6d602622c6aee9a2" title=" " alt="" coords="197,72,322,115"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="131,113,181,104,182,110,132,118"/>
+<area shape="rect" id="Node000006" href="$classss_1_1setting__storage.html#a0c489f24a3d189761bc2ea2125851ea4" title=" " alt="" coords="193,139,326,181"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="132,135,178,143,178,148,131,140"/>
+<area shape="rect" id="Node000007" href="$classss_1_1setting__storage.html#a9f59a244b0ea5fa4a829c5c9a73265b3" title=" " alt="" coords="179,205,340,232"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="102,146,139,169,180,191,195,197,193,202,178,196,136,174,99,151"/>
+<area shape="rect" id="Node000003" href="$classss_1_1setting__storage.html#a989523e91733c1e41cd00be2d38a53d7" title=" " alt="" coords="568,5,701,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="326,22,388,20,520,20,553,21,553,26,520,25,388,25,326,27"/>
+<area shape="rect" id="Node000004" href="$classss_1_1setting__storage.html#aa8797b79adfb94d9356ade4899949c57" title=" " alt="" coords="388,35,520,77"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="326,34,373,41,373,46,325,39"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="520,43,552,37,553,43,521,48"/>
+</map>

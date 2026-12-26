@@ -1,0 +1,114 @@
+\doxysection{level.\+h}
+\hypertarget{level_8h_source}{}\label{level_8h_source}\index{purifier\_app/level.h@{purifier\_app/level.h}}
+\mbox{\hyperlink{level_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ LEVEL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ LEVEL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{iosyscontrol_8h}{../include/SDIO/iosyscontrol.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classlevel_a53065cf24e50b02344ea0bf83922e00a}{level}}\ :\ \textcolor{keyword}{public}\ QObject}
+\DoxyCodeLine{00008\ \{}
+\DoxyCodeLine{00009\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00010\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classlevel_a4c1751c77f9a3c7fe68c92b7ca7835a9}{levelPercent}}\ READ\ \mbox{\hyperlink{classlevel_a4c1751c77f9a3c7fe68c92b7ca7835a9}{levelPercent}}\ WRITE\ \mbox{\hyperlink{classlevel_a2a7e1436133d30b90b86fdcca34a6fad}{setLevelPercent}}\ NOTIFY\ \mbox{\hyperlink{classlevel_a6f0dd4b2aabe838a1b42abecb4b5b02f}{levelPercentChanged}})}
+\DoxyCodeLine{00011\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classlevel_ad29be30ac8a94ad907e5f6736ade9fdc}{levelVolume}}\ READ\ \mbox{\hyperlink{classlevel_ad29be30ac8a94ad907e5f6736ade9fdc}{levelVolume}}\ WRITE\ \mbox{\hyperlink{classlevel_abfe9cedc8811bd306d7515fb020e8419}{setLevelVolume}}\ NOTIFY\ \mbox{\hyperlink{classlevel_ac797d01969413eb559daf1b8b8fc61f9}{levelVolumeChanged}})}
+\DoxyCodeLine{00012\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classlevel_aee981c1c2cbfc5c2526db2ec448e7f42}{levelRaw}}\ READ\ \mbox{\hyperlink{classlevel_aee981c1c2cbfc5c2526db2ec448e7f42}{levelRaw}}\ WRITE\ \mbox{\hyperlink{classlevel_aee711c847badc6d54e0d5010428d4938}{setLevelRaw}}\ NOTIFY\ \mbox{\hyperlink{classlevel_a38d601a82efbe8f2c51efeaf1cbf77fb}{levelRawChanged}})}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{comment}{//\ [LVL\_EMPTY]=2425;\ \ \ \ //\ calibration\ count\ 0\%\ //0}}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{comment}{//\ [LVL\_FULL]=13878;\ \ \ \ //\ calibration\ count\ 100\%\ //100}}
+\DoxyCodeLine{00016\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classlevel_a8cde1adbc4f2c28455e9ecaee61f2924}{levelEmpty}}\ READ\ \mbox{\hyperlink{classlevel_a8cde1adbc4f2c28455e9ecaee61f2924}{levelEmpty}}\ WRITE\ \mbox{\hyperlink{classlevel_ad05766b7474b10bb2d8a155192d38885}{setLevelEmpty}}\ NOTIFY\ \mbox{\hyperlink{classlevel_a3be71bed16eb136813f6687191f8f5cd}{levelEmptyChanged}})}
+\DoxyCodeLine{00017\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classlevel_a77e6be5cecf37c913ea568e30d26c0ed}{levelFull}}\ READ\ \mbox{\hyperlink{classlevel_a77e6be5cecf37c913ea568e30d26c0ed}{levelFull}}\ WRITE\ \mbox{\hyperlink{classlevel_ae6a3f6ea01c27754d39b068ef26e6f5b}{setLevelFull}}\ NOTIFY\ \mbox{\hyperlink{classlevel_acab731c68cb66b3fcdf281564547edb4}{levelFullChanged}})}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{comment}{//\ [LVL\_START]=800;\ \ //\ start\ production\ \%\ *\ 10\ empty}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{comment}{//\ [LVL\_MAX]=900;\ \ \ //\ stop\ production\ \%\ *\ 10\ \ full}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ [LVL\_MIN]=100;\ \ \ //\ stop\ distribution\ \%\ *\ 10\ dry\ protect}}
+\DoxyCodeLine{00022\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classlevel_a868a54abd5c54d2541461412c00e3f75}{levelStart}}\ READ\ \mbox{\hyperlink{classlevel_a868a54abd5c54d2541461412c00e3f75}{levelStart}}\ WRITE\ \mbox{\hyperlink{classlevel_a89771d8e987548c6ec116b7f93f71865}{setLevelStart}}\ NOTIFY\ \mbox{\hyperlink{classlevel_aefe6ec9ea22feb5c366833095352be17}{levelStartChanged}})}
+\DoxyCodeLine{00023\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classlevel_a9318cc76cb7d5674a1baf4f4f2e8e37b}{levelMax}}\ READ\ \mbox{\hyperlink{classlevel_a9318cc76cb7d5674a1baf4f4f2e8e37b}{levelMax}}\ WRITE\ \mbox{\hyperlink{classlevel_aa5d0892bca16a66f9148ec2d6ba94b9e}{setLevelMax}}\ NOTIFY\ \mbox{\hyperlink{classlevel_a6a73cdf038f26fb7d279dd223de3c497}{levelMaxChanged}})}
+\DoxyCodeLine{00024\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classlevel_af599948f1cc0456cfadd7be69a17ea07}{levelMin}}\ READ\ \mbox{\hyperlink{classlevel_af599948f1cc0456cfadd7be69a17ea07}{levelMin}}\ WRITE\ \mbox{\hyperlink{classlevel_ab338aed040c3ca87407ed04d736590fc}{setLevelMin}}\ NOTIFY\ \mbox{\hyperlink{classlevel_a3bba38f93a40fee2148c483a19f632f9}{levelMinChanged}})}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ [TANK\_FULL\_LTRS]\ =\ 500;\ //\ liters\ *10}}
+\DoxyCodeLine{00027\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classlevel_a76be9e29f203acbfa07aec32f4b52bb8}{levelLiters}}\ READ\ \mbox{\hyperlink{classlevel_a76be9e29f203acbfa07aec32f4b52bb8}{levelLiters}}\ WRITE\ \mbox{\hyperlink{classlevel_afff94b2d5325d63524b283d185657a5c}{setLevelLiters}}\ NOTIFY\ \mbox{\hyperlink{classlevel_a38c917e5e413dc929830dcf514353ed9}{levelLitersChanged}})}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{classlevel_ac270366defe59bd596f9b7febd6704b2}{levelOverFlow}}\ READ\ \mbox{\hyperlink{classlevel_ac270366defe59bd596f9b7febd6704b2}{levelOverFlow}}\ WRITE\ \mbox{\hyperlink{classlevel_a13d456b785a49b7bf65757f62ea7d8d5}{setLevelOverFlow}}\ NOTIFY\ \mbox{\hyperlink{classlevel_a99bcab7e6b00fc4fbeccb96532cf58d8}{levelOverFlowChanged}})}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ public:}
+\DoxyCodeLine{00032\ \ \ \ \ explicit\ \mbox{\hyperlink{classlevel_a53065cf24e50b02344ea0bf83922e00a}{level}}(QObject\ *parent\ =\ \textcolor{keywordtype}{nullptr});}
+\DoxyCodeLine{00033\ \ \ \ \ \string~\mbox{\hyperlink{classlevel_a53065cf24e50b02344ea0bf83922e00a}{level}}();}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a524e08ae32aa07527238e4f8c33a3db4}{io\_event\_handler}}(\mbox{\hyperlink{namespace_i_o_sys_control}{IOSysControl}}::IO\_EVENT\ event,\ std::\textcolor{keywordtype}{string}\ info);}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a8ef65db5c0691e0a1458b2c6b23e5490}{init\_ui}}();}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classlevel_a4c1751c77f9a3c7fe68c92b7ca7835a9}{levelPercent}}()\ const;}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a2a7e1436133d30b90b86fdcca34a6fad}{setLevelPercent}}(QString\ newLevelPercent);}
+\DoxyCodeLine{00040\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classlevel_ad29be30ac8a94ad907e5f6736ade9fdc}{levelVolume}}()\ const;}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_abfe9cedc8811bd306d7515fb020e8419}{setLevelVolume}}(QString\ newLevelVolume);}
+\DoxyCodeLine{00042\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classlevel_aee981c1c2cbfc5c2526db2ec448e7f42}{levelRaw}}()\ const;}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_aee711c847badc6d54e0d5010428d4938}{setLevelRaw}}(QString\ newLevelRaw);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classlevel_a8cde1adbc4f2c28455e9ecaee61f2924}{levelEmpty}}()\ const;}
+\DoxyCodeLine{00046\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_ad05766b7474b10bb2d8a155192d38885}{setLevelEmpty}}(QString\ newLevelEmpty);}
+\DoxyCodeLine{00047\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classlevel_a77e6be5cecf37c913ea568e30d26c0ed}{levelFull}}()\ const;}
+\DoxyCodeLine{00048\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_ae6a3f6ea01c27754d39b068ef26e6f5b}{setLevelFull}}(QString\ newLevelFull);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classlevel_a868a54abd5c54d2541461412c00e3f75}{levelStart}}()\ const;}
+\DoxyCodeLine{00051\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a89771d8e987548c6ec116b7f93f71865}{setLevelStart}}(QString\ newLevelStart);}
+\DoxyCodeLine{00052\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classlevel_a9318cc76cb7d5674a1baf4f4f2e8e37b}{levelMax}}()\ const;}
+\DoxyCodeLine{00053\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_aa5d0892bca16a66f9148ec2d6ba94b9e}{setLevelMax}}(QString\ newLevelMax);}
+\DoxyCodeLine{00054\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classlevel_af599948f1cc0456cfadd7be69a17ea07}{levelMin}}()\ const;}
+\DoxyCodeLine{00055\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_ab338aed040c3ca87407ed04d736590fc}{setLevelMin}}(QString\ newLevelMin);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classlevel_ac270366defe59bd596f9b7febd6704b2}{levelOverFlow}}()\ const;}
+\DoxyCodeLine{00058\ \ \ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a13d456b785a49b7bf65757f62ea7d8d5}{setLevelOverFlow}}(QString\ newLevelOverFlow);}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{classlevel_a76be9e29f203acbfa07aec32f4b52bb8}{levelLiters}}()\ const;}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_afff94b2d5325d63524b283d185657a5c}{setLevelLiters}}(QString\ newLevelLiters);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ private:}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_level\_calibration();}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{void}\ load\_level\_setpoints();}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ save\_level\_calibration();}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{void}\ save\_level\_setpoints();}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ signals:}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a6f0dd4b2aabe838a1b42abecb4b5b02f}{levelPercentChanged}}();}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_ac797d01969413eb559daf1b8b8fc61f9}{levelVolumeChanged}}();}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a38d601a82efbe8f2c51efeaf1cbf77fb}{levelRawChanged}}();}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a3be71bed16eb136813f6687191f8f5cd}{levelEmptyChanged}}();}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_acab731c68cb66b3fcdf281564547edb4}{levelFullChanged}}();}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_aefe6ec9ea22feb5c366833095352be17}{levelStartChanged}}();}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a6a73cdf038f26fb7d279dd223de3c497}{levelMaxChanged}}();}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a3bba38f93a40fee2148c483a19f632f9}{levelMinChanged}}();}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a99bcab7e6b00fc4fbeccb96532cf58d8}{levelOverFlowChanged}}();}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_a38c917e5e413dc929830dcf514353ed9}{levelLitersChanged}}();}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ public\ slots:}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classlevel_aa42a317a537143babefcb94964ecc7af}{saveLvelSettings}}();}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ private:}
+\DoxyCodeLine{00091\ \ \ \ \ QString\ m\_levelPercent;}
+\DoxyCodeLine{00092\ \ \ \ \ QString\ m\_levelVolume;}
+\DoxyCodeLine{00093\ \ \ \ \ QString\ m\_levelRaw;}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ QString\ m\_levelEmpty;}
+\DoxyCodeLine{00096\ \ \ \ \ QString\ m\_levelFull;}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ QString\ m\_levelStart;}
+\DoxyCodeLine{00099\ \ \ \ \ QString\ m\_levelMax;}
+\DoxyCodeLine{00100\ \ \ \ \ QString\ m\_levelMin;}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ QString\ m\_levelOverFlow;}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ QString\ m\_levelLiters;}
+\DoxyCodeLine{00105\ \};}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ LEVEL\_H}}
+
+\end{DoxyCode}

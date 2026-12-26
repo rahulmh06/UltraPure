@@ -1,0 +1,10 @@
+D:\Rahul Oturkar\Firmware\workspace\CMSIS_CORE_LPC17xx\inc/core_cm3.h:1323:22:NVIC_EnableIRQ	16	static
+D:\Rahul Oturkar\Firmware\workspace\CMSIS_CORE_LPC17xx\inc/core_cm3.h:1335:22:NVIC_DisableIRQ	16	static
+D:\Rahul Oturkar\Firmware\workspace\CMSIS_CORE_LPC17xx\inc/core_cm3.h:1375:22:NVIC_ClearPendingIRQ	16	static
+../src/drivers/input.c:32:6:init_input	8	static
+../src/drivers/input.c:46:9:lDI_enable	16	static
+../src/drivers/input.c:72:9:lDI_disable	16	static
+../src/drivers/input.c:108:15:registor_sensor	24	static
+../src/drivers/input.c:147:15:deRegistor_sensor	16	static
+../src/drivers/input.c:165:9:lSENSOR_Read	24	static
+../src/drivers/input.c:197:6:EINT3_IRQHandler	32	static

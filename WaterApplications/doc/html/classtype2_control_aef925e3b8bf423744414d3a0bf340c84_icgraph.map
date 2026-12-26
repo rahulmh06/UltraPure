@@ -1,0 +1,7 @@
+<map id="type2Control::setT2Status" name="type2Control::setT2Status">
+<area shape="rect" id="Node000001" title=" " alt="" coords="431,13,605,40"/>
+<area shape="rect" id="Node000002" href="$classtype2_control.html#a8bc7a6100eb3b6243bd4f3f33c3273f7" title=" " alt="" coords="231,5,383,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="416,29,383,29,383,24,416,24"/>
+<area shape="rect" id="Node000003" href="$classtype2_control.html#ab42d1f687947c48b0dd09b78af993fa9" title=" " alt="" coords="5,13,183,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,29,183,29,183,24,215,24"/>
+</map>

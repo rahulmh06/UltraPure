@@ -1,0 +1,8 @@
+../src/modules/Level.c:47:6:enable_level_measurment	4	static
+../src/modules/Level.c:52:6:disable_level_measurment	4	static
+../src/modules/Level.c:68:6:init_level	4	static
+../src/modules/Level.c:85:6:calibrate_level	16	static
+../src/modules/Level.c:124:6:vSwitchLevelCallback	24	static
+../src/modules/Level.c:154:6:update_level_to_pc	24	static
+../src/modules/Level.c:206:9:is_production_allowed	4	static
+../src/modules/Level.c:220:9:is_distrubution_allowed	4	static

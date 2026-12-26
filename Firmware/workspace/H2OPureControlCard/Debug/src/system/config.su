@@ -1,0 +1,10 @@
+../src/system/config.c:63:6:initialize_command_initrface	24	static
+../src/system/config.c:112:6:initialize_uv_feedback_monitor	24	static
+../src/system/config.c:131:6:initialize_status_indicator	24	static
+../src/system/config.c:150:6:initialize_type2_indicator	24	static
+../src/system/config.c:169:6:initialize_type1_indicator	24	static
+../src/system/config.c:188:6:initialize_timeKeeper	24	static
+../src/system/config.c:207:6:initialize_periferals	8	static
+../src/system/config.c:234:6:initialize_level_measurement	24	static
+../src/system/config.c:257:6:initialize_flow_measurement	24	static
+../src/system/config.c:287:6:vConfigInit	8	static

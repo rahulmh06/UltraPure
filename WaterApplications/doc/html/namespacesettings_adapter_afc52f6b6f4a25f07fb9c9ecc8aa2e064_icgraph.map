@@ -1,0 +1,13 @@
+<map id="settingsAdapter::read_bool" name="settingsAdapter::read_bool">
+<area shape="rect" id="Node000001" title=" " alt="" coords="459,113,635,140"/>
+<area shape="rect" id="Node000002" href="$class_c_serial_interface.html#ac02268f0a51b072daaade7d1abc93519" title=" " alt="" coords="242,5,408,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="505,108,410,62,383,51,385,46,412,58,507,103"/>
+<area shape="rect" id="Node000004" href="$classlevel__control.html#aac0fc9df75420e04f9d01af597271fc2" title=" " alt="" coords="261,72,390,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="443,114,390,106,391,100,444,108"/>
+<area shape="rect" id="Node000005" href="$classleakdetector.html#ac27eb00cf8a2823f79f3a45dc49c2e62" title=" " alt="" coords="263,139,388,181"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="444,145,388,153,388,148,443,140"/>
+<area shape="rect" id="Node000006" href="$classtype2control.html#ad80b9426432c4bdce4610c566f63a102" title=" " alt="" coords="240,205,411,232"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="509,150,412,196,379,207,377,202,410,191,507,145"/>
+<area shape="rect" id="Node000003" href="$class_c_serial_interface.html#ae6924c125545fcfb590493b8c798a29e" title=" " alt="" coords="5,13,192,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="226,29,192,29,192,24,226,24"/>
+</map>

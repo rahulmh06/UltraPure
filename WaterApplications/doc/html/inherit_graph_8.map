@@ -1,0 +1,21 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,216,71,243"/>
+<area shape="rect" id="Node000001" href="$class_c_message_i_o_connected.html" title=" " alt="" coords="148,5,310,32"/>
+<area shape="poly" id="edge9_Node000000_Node000001" title=" " alt="" coords="41,200,49,164,63,121,85,78,117,42,147,26,149,30,120,46,90,81,68,123,54,165,46,201"/>
+<area shape="rect" id="Node000002" href="$class_c_message_i_o_disconnected.html" title=" " alt="" coords="140,56,318,83"/>
+<area shape="poly" id="edge10_Node000000_Node000002" title=" " alt="" coords="46,200,72,145,92,116,117,93,138,81,140,86,120,97,96,120,76,148,51,202"/>
+<area shape="rect" id="Node000003" href="$class_c_message_leak_alarm_interrupt.html" title=" " alt="" coords="132,107,326,133"/>
+<area shape="poly" id="edge11_Node000000_Node000003" title=" " alt="" coords="55,202,82,171,117,143,144,131,146,136,120,148,86,175,59,205"/>
+<area shape="rect" id="Node000004" href="$class_c_message_measured_level_interrupt.html" title=" " alt="" coords="119,157,339,184"/>
+<area shape="poly" id="edge12_Node000000_Node000004" title=" " alt="" coords="82,207,118,193,159,182,160,187,119,199,84,212"/>
+<area shape="rect" id="Node000005" href="$class_c_message_temperature_resistivity_interrupt.html" title=" " alt="" coords="120,208,338,251"/>
+<area shape="poly" id="edge13_Node000000_Node000005" title=" " alt="" coords="86,227,119,227,119,232,86,232"/>
+<area shape="rect" id="Node000006" href="$class_c_message_type2_state_status_interrupt.html" title=" " alt="" coords="135,275,323,317"/>
+<area shape="poly" id="edge14_Node000000_Node000006" title=" " alt="" coords="85,247,120,260,153,272,151,277,118,265,83,252"/>
+<area shape="rect" id="Node000007" href="$class_c_message_version_info.html" title=" " alt="" coords="154,341,304,368"/>
+<area shape="poly" id="edge15_Node000000_Node000007" title=" " alt="" coords="56,254,83,293,100,311,120,327,155,342,153,347,117,332,97,315,78,296,51,258"/>
+<area shape="rect" id="Node000008" href="$class_c_messagepressure_low_alarm_interrupt.html" title=" " alt="" coords="133,392,325,435"/>
+<area shape="poly" id="edge16_Node000000_Node000008" title=" " alt="" coords="50,257,75,318,95,351,120,378,138,389,135,394,117,382,91,354,70,321,45,259"/>
+<area shape="rect" id="Node000009" href="$class_c_messageuvfb_alarm_interrupt.html" title=" " alt="" coords="133,459,324,485"/>
+<area shape="poly" id="edge17_Node000000_Node000009" title=" " alt="" coords="44,258,50,300,63,350,86,402,102,425,120,445,137,456,134,460,117,449,97,428,81,404,58,352,45,301,39,258"/>
+</map>

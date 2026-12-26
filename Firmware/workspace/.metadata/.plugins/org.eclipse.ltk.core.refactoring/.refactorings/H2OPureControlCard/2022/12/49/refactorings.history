@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;H2OPureControlCard/src/system/utility&apos; to &apos;utility.c&apos;" description="Rename resource &apos;utility&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/system/utility" name="utility.c" stamp="1670073337355" updateReferences="true"/>
+</session>

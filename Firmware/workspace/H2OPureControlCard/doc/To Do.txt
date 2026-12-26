@@ -1,0 +1,16 @@
+//on 31-10-22
+1. study of status indicator
+2. study of output module
+3. study of input module 
+4. study of leak detector module
+
+//on 1-11-22
+-> need to have usb to serial communicator -> check if available works
+
+1. user interface to configure - enable dissable leak detector-> same settings in file
+2. alarm display
+3. alarm acknoledment
+
+1. 1st ui configuration
+2. 2nd ui for alarm acknoledment
+

@@ -1,0 +1,102 @@
+<RCC>
+    <qresource prefix="/">
+        <file>main.qml</file>
+        <file>IMGSQML/BG.png</file>
+        <file>IMGSQML/main.png</file>
+        <file>IMGSQML/waterbg.png</file>
+        <file>IMGSQML/LOGO.png</file>
+        <file>IMGSQML/nameicon.png</file>
+        <file>IMGSQML/nameicon2.png</file>
+        <file>Timedisplay.qml</file>
+        <file>Datedisplay.qml</file>
+        <file>Textkeybord.qml</file>
+        <file>IMGSQML/enter2.png</file>
+        <file>IMGSQML/InformationICON.png</file>
+        <file>IMGSQML/Keypad Alphanumeric2.png</file>
+        <file>IMGSQML/keypad1.png</file>
+        <file>IMGSQML/printimg1.png</file>
+        <file>IMGSQML/SettingsICON.png</file>
+        <file>IMGSQML/buttonbg.png</file>
+        <file>IMGSQML/edi.png</file>
+        <file>IMGSQML/fw.png</file>
+        <file>IMGSQML/pointofuse.png</file>
+        <file>IMGSQML/ro.png</file>
+        <file>IMGSQML/tank.png</file>
+        <file>IMGSQML/volume.png</file>
+        <file>IMGSQML/Mask group.png</file>
+        <file>IMGSQML/999bg.png</file>
+        <file>IMGSQML/volume2.png</file>
+        <file>IMGSQML/despensebut.png</file>
+        <file>IMGSQML/type2.png</file>
+        <file>IMGSQML/hwsettings.png</file>
+        <file>IMGSQML/serialno.png</file>
+        <file>IMGSQML/serialno2.png</file>
+        <file>IMGSQML/Group 7.png</file>
+        <file>IMGSQML/Group 4.png</file>
+        <file>IMGSQML/Group 11.png</file>
+        <file>IMGSQML/Alarm Show.png</file>
+        <file>IMGSQML/Tank Cond.png</file>
+        <file>IMGSQML/TOC.png</file>
+        <file>IMGSQML/TOTAL Flow Generated.png</file>
+        <file>IMGSQML/TOTAL Volume.png</file>
+        <file>IMGSQML/set.png</file>
+        <file>IMGSQML/User Settings Home.png</file>
+        <file>IMGSQML/Cm.png</file>
+        <file>IMGSQML/Date.png</file>
+        <file>IMGSQML/Dispense Comments.png</file>
+        <file>IMGSQML/Dispensed Volume ml.png</file>
+        <file>IMGSQML/Programmed Volume ml.png</file>
+        <file>IMGSQML/TC @.png</file>
+        <file>IMGSQML/Time.png</file>
+        <file>IMGSQML/TOC ppb.png</file>
+        <file>IMGSQML/User Namelabel.png</file>
+        <file>IMGSQML/backbutton.png</file>
+        <file>IMGSQML/hwadjustnum.png</file>
+        <file>IMGSQML/setdate.png</file>
+        <file>IMGSQML/creplacement.png</file>
+        <file>IMGSQML/consumabletime - Copy.png</file>
+        <file>IMGSQML/creplacement - Copy.png</file>
+        <file>IMGSQML/dailyerror - Copy.png</file>
+        <file>IMGSQML/dailyreport - Copy.png</file>
+        <file>IMGSQML/hwtest1 - Copy.png</file>
+        <file>IMGSQML/hwtest2 - Copy.png</file>
+        <file>IMGSQML/levelcalib.png</file>
+        <file>IMGSQML/setdatetime.png</file>
+        <file>IMGSQML/timeerror.png</file>
+        <file>IMGSQML/timereport.png</file>
+        <file>IMGSQML/volumecalib.png</file>
+        <file>IMGSQML/hwtest1.png</file>
+        <file>IMGSQML/hwtest2.png</file>
+        <file>IMGSQML/volcalibnew.png</file>
+        <file>IMGSQML/conductivitytemp.png</file>
+        <file>IMGSQML/consumabletime.png</file>
+        <file>IMGSQML/dailyerror.png</file>
+        <file>IMGSQML/dailyreport.png</file>
+        <file>Numkeypad.qml</file>
+        <file>IMGSQML/User Settings Level.png</file>
+        <file>IMGSQML/User Settings Recirculation.png</file>
+        <file>IMGSQML/User Settings Type I.png</file>
+        <file>IMGSQML/User Settings Type II.png</file>
+        <file>IMGSQML/Temperaturec.png</file>
+        <file>IMGSQML/errorview.png</file>
+        <file>IMGSQML/tankbottom.png</file>
+        <file>IMGSQML/backspace1.png</file>
+        <file>IMGSQML/keypadnew.png</file>
+        <file>IMGSQML/error1.png</file>
+        <file>IMGSQML/error2.png</file>
+        <file>IMGSQML/error3.png</file>
+        <file>IMGSQML/error4.png</file>
+        <file>IMGSQML/error5.png</file>
+        <file>IMGSQML/error6.png</file>
+        <file>IMGSQML/error7.png</file>
+        <file>IMGSQML/error8.png</file>
+        <file>IMGSQML/error9.png</file>
+        <file>IMGSQML/error10.png</file>
+        <file>IMGSQML/error11.png</file>
+        <file>IMGSQML/error12.png</file>
+        <file>IMGSQML/error13.png</file>
+        <file>IMGSQML/error14.png</file>
+        <file>IMGSQML/error15.png</file>
+        <file>IMGSQML/Dispensing.png</file>
+    </qresource>
+</RCC>

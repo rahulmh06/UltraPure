@@ -1,0 +1,112 @@
+\doxysection{ss\+::detail Namespace Reference}
+\hypertarget{namespacess_1_1detail}{}\label{namespacess_1_1detail}\index{ss::detail@{ss::detail}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structss_1_1detail_1_1critical__section}{critical\+\_\+section}}
+\item 
+class \mbox{\hyperlink{classss_1_1detail_1_1scoped__lock}{scoped\+\_\+lock}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class type$>$ }\\void \mbox{\hyperlink{namespacess_1_1detail_acc664869c3ecaf2239de0d47bb215b92}{from\+\_\+stream}} (\mbox{\hyperlink{namespacess_a784fb7860cd0a7951a45fdfeded4a52e}{istringstream}} \&in, type \&val)
+\item 
+void \mbox{\hyperlink{namespacess_1_1detail_a054316e2a079035e2e29fead1812c3a2}{from\+\_\+stream}} (\mbox{\hyperlink{namespacess_a784fb7860cd0a7951a45fdfeded4a52e}{istringstream}} \&in, \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&val)
+\item 
+std\+::string \mbox{\hyperlink{namespacess_1_1detail_a165314ae9a02e128c66200fe7a5d5798}{narrow}} (const std\+::wstring \&src)
+\item 
+std\+::string \mbox{\hyperlink{namespacess_1_1detail_a5d8fcfbd9a3def28db443ac3c536daa8}{narrow}} (const std\+::string \&src)
+\item 
+std\+::wstring \mbox{\hyperlink{namespacess_1_1detail_a1853dd9abdff29dbe432470637a95570}{widen}} (const std\+::string \&src)
+\item 
+std\+::wstring \mbox{\hyperlink{namespacess_1_1detail_a7f6b54707a1731117a39fe6b46cfe9e5}{widen}} (const std\+::wstring \&src)
+\item 
+\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \mbox{\hyperlink{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}{full\+\_\+setting\+\_\+name}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&place, const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&sett\+\_\+name)
+\item 
+void \mbox{\hyperlink{namespacess_1_1detail_a239bb735c76158c1ef21ed1dddde98b3}{trim}} (\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&value)
+\item 
+\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \mbox{\hyperlink{namespacess_1_1detail_a402e8914f26d8be7b677c658b4a036b7}{unescape\+\_\+string}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&value)
+\item 
+\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \mbox{\hyperlink{namespacess_1_1detail_adc0fd3b2213652ccdfc549952926ac09}{escape\+\_\+string}} (const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&value)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacess_1_1detail_adc0fd3b2213652ccdfc549952926ac09}\index{ss::detail@{ss::detail}!escape\_string@{escape\_string}}
+\index{escape\_string@{escape\_string}!ss::detail@{ss::detail}}
+\doxysubsubsection{\texorpdfstring{escape\_string()}{escape\_string()}}
+{\footnotesize\ttfamily \label{namespacess_1_1detail_adc0fd3b2213652ccdfc549952926ac09} 
+\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} ss\+::detail\+::escape\+\_\+string (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{value}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacess_1_1detail_a054316e2a079035e2e29fead1812c3a2}\index{ss::detail@{ss::detail}!from\_stream@{from\_stream}}
+\index{from\_stream@{from\_stream}!ss::detail@{ss::detail}}
+\doxysubsubsection{\texorpdfstring{from\_stream()}{from\_stream()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacess_1_1detail_a054316e2a079035e2e29fead1812c3a2} 
+void ss\+::detail\+::from\+\_\+stream (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacess_a784fb7860cd0a7951a45fdfeded4a52e}{istringstream}} \&}]{in}{, }\item[{\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespacess_1_1detail_acc664869c3ecaf2239de0d47bb215b92}\index{ss::detail@{ss::detail}!from\_stream@{from\_stream}}
+\index{from\_stream@{from\_stream}!ss::detail@{ss::detail}}
+\doxysubsubsection{\texorpdfstring{from\_stream()}{from\_stream()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacess_1_1detail_acc664869c3ecaf2239de0d47bb215b92} 
+template$<$class type$>$ \\
+void ss\+::detail\+::from\+\_\+stream (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacess_a784fb7860cd0a7951a45fdfeded4a52e}{istringstream}} \&}]{in}{, }\item[{type \&}]{val}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0}\index{ss::detail@{ss::detail}!full\_setting\_name@{full\_setting\_name}}
+\index{full\_setting\_name@{full\_setting\_name}!ss::detail@{ss::detail}}
+\doxysubsubsection{\texorpdfstring{full\_setting\_name()}{full\_setting\_name()}}
+{\footnotesize\ttfamily \label{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0} 
+\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} ss\+::detail\+::full\+\_\+setting\+\_\+name (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{place}{, }\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{sett\+\_\+name}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacess_1_1detail_a80697b60a98911a68fa7020e8971dfd0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacess_1_1detail_a5d8fcfbd9a3def28db443ac3c536daa8}\index{ss::detail@{ss::detail}!narrow@{narrow}}
+\index{narrow@{narrow}!ss::detail@{ss::detail}}
+\doxysubsubsection{\texorpdfstring{narrow()}{narrow()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacess_1_1detail_a5d8fcfbd9a3def28db443ac3c536daa8} 
+std\+::string ss\+::detail\+::narrow (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{src}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespacess_1_1detail_a165314ae9a02e128c66200fe7a5d5798}\index{ss::detail@{ss::detail}!narrow@{narrow}}
+\index{narrow@{narrow}!ss::detail@{ss::detail}}
+\doxysubsubsection{\texorpdfstring{narrow()}{narrow()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacess_1_1detail_a165314ae9a02e128c66200fe7a5d5798} 
+std\+::string ss\+::detail\+::narrow (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{src}{}\end{DoxyParamCaption})}
+
+Converts from Unicode to Ascii (no encoding whatsoever) Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacess_1_1detail_a165314ae9a02e128c66200fe7a5d5798_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacess_1_1detail_a239bb735c76158c1ef21ed1dddde98b3}\index{ss::detail@{ss::detail}!trim@{trim}}
+\index{trim@{trim}!ss::detail@{ss::detail}}
+\doxysubsubsection{\texorpdfstring{trim()}{trim()}}
+{\footnotesize\ttfamily \label{namespacess_1_1detail_a239bb735c76158c1ef21ed1dddde98b3} 
+void ss\+::detail\+::trim (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{value}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacess_1_1detail_a402e8914f26d8be7b677c658b4a036b7}\index{ss::detail@{ss::detail}!unescape\_string@{unescape\_string}}
+\index{unescape\_string@{unescape\_string}!ss::detail@{ss::detail}}
+\doxysubsubsection{\texorpdfstring{unescape\_string()}{unescape\_string()}}
+{\footnotesize\ttfamily \label{namespacess_1_1detail_a402e8914f26d8be7b677c658b4a036b7} 
+\mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} ss\+::detail\+::unescape\+\_\+string (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespacess_a2a9c3d679394eec739a87ee82f808ed7}{string}} \&}]{value}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacess_1_1detail_a1853dd9abdff29dbe432470637a95570}\index{ss::detail@{ss::detail}!widen@{widen}}
+\index{widen@{widen}!ss::detail@{ss::detail}}
+\doxysubsubsection{\texorpdfstring{widen()}{widen()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacess_1_1detail_a1853dd9abdff29dbe432470637a95570} 
+std\+::wstring ss\+::detail\+::widen (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{src}{}\end{DoxyParamCaption})}
+
+Converts from Ascii to Unicode \Hypertarget{namespacess_1_1detail_a7f6b54707a1731117a39fe6b46cfe9e5}\index{ss::detail@{ss::detail}!widen@{widen}}
+\index{widen@{widen}!ss::detail@{ss::detail}}
+\doxysubsubsection{\texorpdfstring{widen()}{widen()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacess_1_1detail_a7f6b54707a1731117a39fe6b46cfe9e5} 
+std\+::wstring ss\+::detail\+::widen (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{src}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+

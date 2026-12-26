@@ -1,0 +1,70 @@
+\doxysection{defaults\+\_\+holder.\+h}
+\hypertarget{defaults__holder_8h_source}{}\label{defaults__holder_8h_source}\index{settingsAdapter/ss/defaults\_holder.h@{settingsAdapter/ss/defaults\_holder.h}}
+\mbox{\hyperlink{defaults__holder_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#ifndef\ SS\_DEFAULTS\_FOLDER\_H}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ SS\_DEFAULTS\_FOLDER\_H}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{}
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classss_1_1defaults__holder}{defaults\_holder}}\ \{}
+\DoxyCodeLine{00026\ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classss_1_1detail_1_1scoped__lock}{::ss::detail::scoped\_lock}}\ scoped\_lock;}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{struct\ }info\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ info(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ value\ =\ \textcolor{keywordtype}{string}(),\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ type\ =\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}())}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ :\ value(value),\ type(type)}
+\DoxyCodeLine{00031\ \ \ \ \ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{string}\ \ \ \ \ \ value;}
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \ \ \ type;}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1defaults__holder_ab997430431d87db3f36064cfb920ebaf}{add\_default}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ value,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ type)}
+\DoxyCodeLine{00039\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ scoped\_lock\ lk(m\_cs);}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ m\_infos[name]\ =\ info(value,\ type);}
+\DoxyCodeLine{00043\ \}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classss_1_1defaults__holder_a5e003ca9a5232298ad5cafc47eb70aef}{get\_default}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \textcolor{keywordtype}{string}\ \&\ value,\ \mbox{\hyperlink{structss_1_1typeinfo}{typeinfo}}\ \&\ type,\ \textcolor{keywordtype}{bool}\ \&\ has\_default)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00046\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00047\ \ \ \ \ scoped\_lock\ lk(m\_cs);}
+\DoxyCodeLine{00048\ \ \ \ \ info\_coll::const\_iterator\ found\ =\ m\_infos.find(name);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordflow}{if}\ (found\ !=\ m\_infos.end())\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ has\_default\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ value\ =\ found-\/>second.value;}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ type\ =\ found-\/>second.type;}
+\DoxyCodeLine{00054\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ has\_default\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00056\ \ \ \ \ \}}
+\DoxyCodeLine{00057\ \}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00060\ \textcolor{keyword}{typedef}\ std::map<string,\ info>\ info\_coll;}
+\DoxyCodeLine{00061\ info\_coll\ m\_infos;}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ mutable\ ::ss::detail::critical\_section\ m\_cs;}
+\DoxyCodeLine{00064\ \};}
+\DoxyCodeLine{00065\ \}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

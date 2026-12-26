@@ -1,0 +1,59 @@
+\doxysection{csession.\+h}
+\hypertarget{csession_8h_source}{}\label{csession_8h_source}\index{purifier\_app/csession.h@{purifier\_app/csession.h}}
+\mbox{\hyperlink{csession_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CSESSION\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CSESSION\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{purifier__app_2type2control_8h}{type2control.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{conductivity_8h}{conductivity.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{level_8h}{level.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }CSession\ :\ \textcolor{keyword}{public}\ QObject}
+\DoxyCodeLine{00010\ \{}
+\DoxyCodeLine{00011\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keyword}{enum}\{FEEDWATER=0,REVERSEOSM,TYPE\_II,TANK,TYPE\_I,MAX\_CTSIZE\};}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{class_c_session_a84401b2c25e725ac12a7f3682e6067ae}{tocC}}\ READ\ \mbox{\hyperlink{class_c_session_a84401b2c25e725ac12a7f3682e6067ae}{tocC}}\ WRITE\ \mbox{\hyperlink{class_c_session_a5d6b95472b6f33378f6f3b9f97f9a276}{setTocC}}\ NOTIFY\ \mbox{\hyperlink{class_c_session_a1fee1e908ba2803855bf613eb4ff97d1}{tocCChanged}})}
+\DoxyCodeLine{00016\ \ \ \ \ Q\_PROPERTY(QString\ \mbox{\hyperlink{class_c_session_adb214eaa825448fa4e272e422af9cb2b}{tocT}}\ READ\ \mbox{\hyperlink{class_c_session_adb214eaa825448fa4e272e422af9cb2b}{tocT}}\ WRITE\ \mbox{\hyperlink{class_c_session_a34922fd2c01ebae75fd5ff09b1a1ba44}{setTocT}}\ NOTIFY\ \mbox{\hyperlink{class_c_session_a753b5c78350c65c7b7f90fe75783527f}{tocTChanged}})}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ static\ CSession*\ s\_instance;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ public:}
+\DoxyCodeLine{00021\ \ \ \ \ static\ CSession*\ \mbox{\hyperlink{class_c_session_a1ea4a9b13ddd7dcb86233f5c76127570}{instance}}();}
+\DoxyCodeLine{00022\ \ \ \ \ static\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_session_aa3bf03f837b25e15a1d2f94636721375}{finish}}();}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_session_a28f23438368bf1fc83e5b5a47a783cbf}{start}}\ (\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[]);}
+\DoxyCodeLine{00024\ \ \ \ \ \ \string~CSession();}
+\DoxyCodeLine{00025\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{class_c_session_a84401b2c25e725ac12a7f3682e6067ae}{tocC}}()\ const;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_session_a5d6b95472b6f33378f6f3b9f97f9a276}{setTocC}}(const\ QString\ \&newTocC);}
+\DoxyCodeLine{00027\ \ \ \ \ const\ QString\ \&\mbox{\hyperlink{class_c_session_adb214eaa825448fa4e272e422af9cb2b}{tocT}}()\ const;}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_session_a34922fd2c01ebae75fd5ff09b1a1ba44}{setTocT}}(const\ QString\ \&newTocT);}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ private:}
+\DoxyCodeLine{00031\ \ \ \ \ explicit\ \ CSession();}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ public\ slots:}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_session_a2d3d3794b7784d41ca2bea3e684c5fb2}{start\_t2\_system}}();}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_session_a2a7527dafde130552f11beeced63017d}{stop\_t2\_system}}();}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ signals:}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_session_a70691929a35e58144dec1e0ca85e12ae}{update\_date\_time}}(QString\ date,\ QString\ time);}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_session_a1fee1e908ba2803855bf613eb4ff97d1}{tocCChanged}}();}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_c_session_a753b5c78350c65c7b7f90fe75783527f}{tocTChanged}}();}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ public:}
+\DoxyCodeLine{00043\ \ \ \ \ \mbox{\hyperlink{classtype2_control}{type2Control}}\ \ \ \ \mbox{\hyperlink{class_c_session_a8ba9476666f6194544d13e13b6c55d3d}{t2\_control\_}};}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{classconductivity}{conductivity}}\ \ \ \ \mbox{\hyperlink{class_c_session_a67d2c24eb21a404ce9e995441ce9a437}{conductivity\_}};}
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{classlevel}{level}}\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_c_session_a3d962d9773692dca939034ad3294a11f}{level\_}};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ private:}
+\DoxyCodeLine{00048\ \ \ \ \ QString\ m\_tocC;}
+\DoxyCodeLine{00049\ \ \ \ \ QString\ m\_tocT;}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CSESSION\_H}}
+
+\end{DoxyCode}

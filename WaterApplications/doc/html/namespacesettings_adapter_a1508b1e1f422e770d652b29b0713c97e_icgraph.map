@@ -1,0 +1,9 @@
+<map id="settingsAdapter::read_uint" name="settingsAdapter::read_uint">
+<area shape="rect" id="Node000001" title=" " alt="" coords="459,31,632,57"/>
+<area shape="rect" id="Node000002" href="$class_c_s_d_i_o.html#a31bcc425509a46a3c5214933d6e0aa83" title=" " alt="" coords="252,5,337,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="443,36,337,26,338,20,444,31"/>
+<area shape="rect" id="Node000003" href="$classtype2control.html#a09c2a50268833bb5657d89937b642b96" title=" " alt="" coords="178,56,411,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="444,57,412,60,411,55,443,52"/>
+<area shape="rect" id="Node000004" href="$classtype2control.html#a6c7d0fc5be9f8486cc71bf7b576f1c20" title=" " alt="" coords="5,48,130,91"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="163,72,130,72,130,67,163,67"/>
+</map>

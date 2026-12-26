@@ -1,0 +1,118 @@
+\doxysection{include/custom\+Events/custom\+\_\+gui\+\_\+events.h File Reference}
+\hypertarget{custom__gui__events_8h}{}\label{custom__gui__events_8h}\index{include/customEvents/custom\_gui\_events.h@{include/customEvents/custom\_gui\_events.h}}
+{\ttfamily \#include $<$QEvent$>$}\newline
+Include dependency graph for custom\+\_\+gui\+\_\+events.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=193pt]{custom__gui__events_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{custom__gui__events_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_c_message_i_o_connected}{CMessage\+IOConnected}}
+\item 
+class \mbox{\hyperlink{class_c_message_i_o_disconnected}{CMessage\+IODisconnected}}
+\item 
+class \mbox{\hyperlink{class_c_message_leak_alarm_interrupt}{CMessage\+Leak\+Alarm\+Interrupt}}
+\item 
+class \mbox{\hyperlink{class_c_messageuvfb_alarm_interrupt}{CMessageuvfb\+Alarm\+Interrupt}}
+\item 
+class \mbox{\hyperlink{class_c_messagepressure_low_alarm_interrupt}{CMessagepressure\+Low\+Alarm\+Interrupt}}
+\item 
+class \mbox{\hyperlink{class_c_message_version_info}{CMessage\+Version\+Info}}
+\item 
+class \mbox{\hyperlink{class_c_message_temperature_resistivity_interrupt}{CMessage\+Temperature\+Resistivity\+Interrupt}}
+\item 
+class \mbox{\hyperlink{class_c_message_measured_level_interrupt}{CMessage\+Measured\+Level\+Interrupt}}
+\item 
+class \mbox{\hyperlink{class_c_message_type2_state_status_interrupt}{CMessage\+Type2\+State\+Status\+Interrupt}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const QEvent\+::\+Type \mbox{\hyperlink{custom__gui__events_8h_a1ed939f70b08d2250bc0d2e76b0c2cee}{EVENT\+\_\+\+IO\+\_\+\+CONNECTED}} = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 1)
+\item 
+const QEvent\+::\+Type \mbox{\hyperlink{custom__gui__events_8h_ae1fbd5b112dfd4f475274ae213656e8a}{EVENT\+\_\+\+IO\+\_\+\+DISCONNECTED}} = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 2)
+\item 
+const QEvent\+::\+Type \mbox{\hyperlink{custom__gui__events_8h_aa0390896f33d197394bb13e212d8bf06}{EVENT\+\_\+\+LEAK\+\_\+\+ALARM\+\_\+\+INTERRUPT}} = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 3)
+\item 
+const QEvent\+::\+Type \mbox{\hyperlink{custom__gui__events_8h_ac2a3871a6cf08c482dd60742855d43c3}{EVENT\+\_\+\+UVFB\+\_\+\+ALARM\+\_\+\+INTERRUPT}} = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 4)
+\item 
+const QEvent\+::\+Type \mbox{\hyperlink{custom__gui__events_8h_a7363df1dbde41a8345c85fbc3b038437}{EVENT\+\_\+\+TEMPERATURE\+\_\+\+RESISTIVIY\+\_\+\+RESULT\+\_\+\+INTERRUPT}} = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 5)
+\item 
+const QEvent\+::\+Type \mbox{\hyperlink{custom__gui__events_8h_ac0b3e25e23b62b9689a1ac0cb9b34510}{EVENT\+\_\+\+MEASURED\+\_\+\+LEVEL\+\_\+\+RESULT\+\_\+\+INTERRUPT}} = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 6)
+\item 
+const QEvent\+::\+Type \mbox{\hyperlink{custom__gui__events_8h_abc60f9fd078d358fd0d2691b64ae144e}{EVENT\+\_\+\+VERSION\+\_\+\+INFO}} = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 7)
+\item 
+const QEvent\+::\+Type \mbox{\hyperlink{custom__gui__events_8h_ae9a937c33fa777bed675debed66132ef}{EVENT\+\_\+\+TYPE\+\_\+2\+\_\+\+STATE\+\_\+\+STATUS\+\_\+\+INTERRUPT}} = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 8)
+\item 
+const QEvent\+::\+Type \mbox{\hyperlink{custom__gui__events_8h_ac94b6e95fdc374fe65474f43d5458032}{EVENT\+\_\+\+PRESURE\+\_\+\+LOW\+\_\+\+ALARM\+\_\+\+INTERRUPT}} = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 9)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{custom__gui__events_8h_a1ed939f70b08d2250bc0d2e76b0c2cee}\index{custom\_gui\_events.h@{custom\_gui\_events.h}!EVENT\_IO\_CONNECTED@{EVENT\_IO\_CONNECTED}}
+\index{EVENT\_IO\_CONNECTED@{EVENT\_IO\_CONNECTED}!custom\_gui\_events.h@{custom\_gui\_events.h}}
+\doxysubsubsection{\texorpdfstring{EVENT\_IO\_CONNECTED}{EVENT\_IO\_CONNECTED}}
+{\footnotesize\ttfamily \label{custom__gui__events_8h_a1ed939f70b08d2250bc0d2e76b0c2cee} 
+const QEvent\+::\+Type EVENT\+\_\+\+IO\+\_\+\+CONNECTED = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 1)}
+
+\Hypertarget{custom__gui__events_8h_ae1fbd5b112dfd4f475274ae213656e8a}\index{custom\_gui\_events.h@{custom\_gui\_events.h}!EVENT\_IO\_DISCONNECTED@{EVENT\_IO\_DISCONNECTED}}
+\index{EVENT\_IO\_DISCONNECTED@{EVENT\_IO\_DISCONNECTED}!custom\_gui\_events.h@{custom\_gui\_events.h}}
+\doxysubsubsection{\texorpdfstring{EVENT\_IO\_DISCONNECTED}{EVENT\_IO\_DISCONNECTED}}
+{\footnotesize\ttfamily \label{custom__gui__events_8h_ae1fbd5b112dfd4f475274ae213656e8a} 
+const QEvent\+::\+Type EVENT\+\_\+\+IO\+\_\+\+DISCONNECTED = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 2)}
+
+\Hypertarget{custom__gui__events_8h_aa0390896f33d197394bb13e212d8bf06}\index{custom\_gui\_events.h@{custom\_gui\_events.h}!EVENT\_LEAK\_ALARM\_INTERRUPT@{EVENT\_LEAK\_ALARM\_INTERRUPT}}
+\index{EVENT\_LEAK\_ALARM\_INTERRUPT@{EVENT\_LEAK\_ALARM\_INTERRUPT}!custom\_gui\_events.h@{custom\_gui\_events.h}}
+\doxysubsubsection{\texorpdfstring{EVENT\_LEAK\_ALARM\_INTERRUPT}{EVENT\_LEAK\_ALARM\_INTERRUPT}}
+{\footnotesize\ttfamily \label{custom__gui__events_8h_aa0390896f33d197394bb13e212d8bf06} 
+const QEvent\+::\+Type EVENT\+\_\+\+LEAK\+\_\+\+ALARM\+\_\+\+INTERRUPT = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 3)}
+
+\Hypertarget{custom__gui__events_8h_ac0b3e25e23b62b9689a1ac0cb9b34510}\index{custom\_gui\_events.h@{custom\_gui\_events.h}!EVENT\_MEASURED\_LEVEL\_RESULT\_INTERRUPT@{EVENT\_MEASURED\_LEVEL\_RESULT\_INTERRUPT}}
+\index{EVENT\_MEASURED\_LEVEL\_RESULT\_INTERRUPT@{EVENT\_MEASURED\_LEVEL\_RESULT\_INTERRUPT}!custom\_gui\_events.h@{custom\_gui\_events.h}}
+\doxysubsubsection{\texorpdfstring{EVENT\_MEASURED\_LEVEL\_RESULT\_INTERRUPT}{EVENT\_MEASURED\_LEVEL\_RESULT\_INTERRUPT}}
+{\footnotesize\ttfamily \label{custom__gui__events_8h_ac0b3e25e23b62b9689a1ac0cb9b34510} 
+const QEvent\+::\+Type EVENT\+\_\+\+MEASURED\+\_\+\+LEVEL\+\_\+\+RESULT\+\_\+\+INTERRUPT = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 6)}
+
+\Hypertarget{custom__gui__events_8h_ac94b6e95fdc374fe65474f43d5458032}\index{custom\_gui\_events.h@{custom\_gui\_events.h}!EVENT\_PRESURE\_LOW\_ALARM\_INTERRUPT@{EVENT\_PRESURE\_LOW\_ALARM\_INTERRUPT}}
+\index{EVENT\_PRESURE\_LOW\_ALARM\_INTERRUPT@{EVENT\_PRESURE\_LOW\_ALARM\_INTERRUPT}!custom\_gui\_events.h@{custom\_gui\_events.h}}
+\doxysubsubsection{\texorpdfstring{EVENT\_PRESURE\_LOW\_ALARM\_INTERRUPT}{EVENT\_PRESURE\_LOW\_ALARM\_INTERRUPT}}
+{\footnotesize\ttfamily \label{custom__gui__events_8h_ac94b6e95fdc374fe65474f43d5458032} 
+const QEvent\+::\+Type EVENT\+\_\+\+PRESURE\+\_\+\+LOW\+\_\+\+ALARM\+\_\+\+INTERRUPT = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 9)}
+
+\Hypertarget{custom__gui__events_8h_a7363df1dbde41a8345c85fbc3b038437}\index{custom\_gui\_events.h@{custom\_gui\_events.h}!EVENT\_TEMPERATURE\_RESISTIVIY\_RESULT\_INTERRUPT@{EVENT\_TEMPERATURE\_RESISTIVIY\_RESULT\_INTERRUPT}}
+\index{EVENT\_TEMPERATURE\_RESISTIVIY\_RESULT\_INTERRUPT@{EVENT\_TEMPERATURE\_RESISTIVIY\_RESULT\_INTERRUPT}!custom\_gui\_events.h@{custom\_gui\_events.h}}
+\doxysubsubsection{\texorpdfstring{EVENT\_TEMPERATURE\_RESISTIVIY\_RESULT\_INTERRUPT}{EVENT\_TEMPERATURE\_RESISTIVIY\_RESULT\_INTERRUPT}}
+{\footnotesize\ttfamily \label{custom__gui__events_8h_a7363df1dbde41a8345c85fbc3b038437} 
+const QEvent\+::\+Type EVENT\+\_\+\+TEMPERATURE\+\_\+\+RESISTIVIY\+\_\+\+RESULT\+\_\+\+INTERRUPT = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 5)}
+
+\Hypertarget{custom__gui__events_8h_ae9a937c33fa777bed675debed66132ef}\index{custom\_gui\_events.h@{custom\_gui\_events.h}!EVENT\_TYPE\_2\_STATE\_STATUS\_INTERRUPT@{EVENT\_TYPE\_2\_STATE\_STATUS\_INTERRUPT}}
+\index{EVENT\_TYPE\_2\_STATE\_STATUS\_INTERRUPT@{EVENT\_TYPE\_2\_STATE\_STATUS\_INTERRUPT}!custom\_gui\_events.h@{custom\_gui\_events.h}}
+\doxysubsubsection{\texorpdfstring{EVENT\_TYPE\_2\_STATE\_STATUS\_INTERRUPT}{EVENT\_TYPE\_2\_STATE\_STATUS\_INTERRUPT}}
+{\footnotesize\ttfamily \label{custom__gui__events_8h_ae9a937c33fa777bed675debed66132ef} 
+const QEvent\+::\+Type EVENT\+\_\+\+TYPE\+\_\+2\+\_\+\+STATE\+\_\+\+STATUS\+\_\+\+INTERRUPT = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 8)}
+
+\Hypertarget{custom__gui__events_8h_ac2a3871a6cf08c482dd60742855d43c3}\index{custom\_gui\_events.h@{custom\_gui\_events.h}!EVENT\_UVFB\_ALARM\_INTERRUPT@{EVENT\_UVFB\_ALARM\_INTERRUPT}}
+\index{EVENT\_UVFB\_ALARM\_INTERRUPT@{EVENT\_UVFB\_ALARM\_INTERRUPT}!custom\_gui\_events.h@{custom\_gui\_events.h}}
+\doxysubsubsection{\texorpdfstring{EVENT\_UVFB\_ALARM\_INTERRUPT}{EVENT\_UVFB\_ALARM\_INTERRUPT}}
+{\footnotesize\ttfamily \label{custom__gui__events_8h_ac2a3871a6cf08c482dd60742855d43c3} 
+const QEvent\+::\+Type EVENT\+\_\+\+UVFB\+\_\+\+ALARM\+\_\+\+INTERRUPT = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 4)}
+
+\Hypertarget{custom__gui__events_8h_abc60f9fd078d358fd0d2691b64ae144e}\index{custom\_gui\_events.h@{custom\_gui\_events.h}!EVENT\_VERSION\_INFO@{EVENT\_VERSION\_INFO}}
+\index{EVENT\_VERSION\_INFO@{EVENT\_VERSION\_INFO}!custom\_gui\_events.h@{custom\_gui\_events.h}}
+\doxysubsubsection{\texorpdfstring{EVENT\_VERSION\_INFO}{EVENT\_VERSION\_INFO}}
+{\footnotesize\ttfamily \label{custom__gui__events_8h_abc60f9fd078d358fd0d2691b64ae144e} 
+const QEvent\+::\+Type EVENT\+\_\+\+VERSION\+\_\+\+INFO = static\+\_\+cast$<$QEvent\+::\+Type$>$(QEvent\+::\+User + 7)}
+

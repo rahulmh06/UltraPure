@@ -1,0 +1,4 @@
+../src/modules/system_info.c:28:6:report_HW_version	8	static
+../src/modules/system_info.c:32:6:report_SW_version	8	static
+../src/modules/system_info.c:36:6:report_model_version	8	static
+../src/modules/system_info.c:41:6:report_serial_version	8	static

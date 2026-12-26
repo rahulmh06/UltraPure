@@ -1,0 +1,1020 @@
+\doxysection{conductivity Class Reference}
+\hypertarget{classconductivity}{}\label{classconductivity}\index{conductivity@{conductivity}}
+
+
+{\ttfamily \#include $<$conductivity.\+h$>$}
+
+
+
+Inheritance diagram for conductivity\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=149pt]{classconductivity__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for conductivity\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=149pt]{classconductivity__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+typedef std\+::function$<$ void(QString)$>$ \mbox{\hyperlink{classconductivity_acb1946706e3a37f9dca5f71717e26934}{f\+\_\+resistivity\+\_\+t}}
+\item 
+typedef std\+::function$<$ void(QString)$>$ \mbox{\hyperlink{classconductivity_a5aaa2ca62cb2f67ca8b5a2f12faff9bb}{f\+\_\+temperature\+\_\+t}}
+\item 
+typedef std\+::map$<$ unsigned int, \mbox{\hyperlink{classconductivity_acb1946706e3a37f9dca5f71717e26934}{f\+\_\+resistivity\+\_\+t}} $>$ \mbox{\hyperlink{classconductivity_a2936ed4c258f4c9e01ab660bdca63717}{cell\+\_\+\+ID\+\_\+resistivity\+\_\+map\+\_\+t}}
+\item 
+typedef std\+::map$<$ unsigned int, \mbox{\hyperlink{classconductivity_a5aaa2ca62cb2f67ca8b5a2f12faff9bb}{f\+\_\+temperature\+\_\+t}} $>$ \mbox{\hyperlink{classconductivity_a8f3d4b9110fe41870a77585746723260}{cell\+\_\+\+ID\+\_\+temperature\+\_\+map\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classconductivity_a62d24d538245f37fdb0e0946256de58f}{temperature\+\_\+comp\+\_\+on}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a3b90d7f5c9ba14d2403d313aec90732b}{temperature\+\_\+comp\+\_\+off}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classconductivity_abd93c3db3471181bee4239d608527538}{feed\+Water\+CChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a39710c323c1ce84ddc8a9fe1c97bafc3}{reverse\+Osm\+CChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a5e3d2c1bfd069a6f8d413d16a20ca241}{type\+\_\+\+IICChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a80210a4843256f597a24a524ed6cb8c8}{tank\+Changed}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_ac229ee5fe5f032578f769a785ee7a470}{type\+\_\+\+ICChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_abbc0a691ec8bac1df9a16659a075e977}{feed\+Water\+TChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_ac065781352a95d587c0cef03c448b01e}{reverse\+Osm\+TChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a166117a378a5042a7e77cfdc79afdf50}{type\+\_\+\+IITChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a1d1a047d69457c52c79810ff0ea122ac}{tank\+Thanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a6057f920eb1bceb6a119d9eef7509fdd}{type\+\_\+\+ITChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a45d2ca4654b31ca34a43952f63377856}{feed\+Water\+UChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a5e4fb397425486c693c702dddbea5f7d}{reverse\+Osm\+UChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a3ff20f829a5271a2b02fd23fe25ce1d0}{type\+\_\+\+IIUChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_ae51dcc37067740ff140fc005f32fc96e}{tank\+Uhanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a00346c22ae615197138fa2260d4889b1}{type\+\_\+\+IUChanged}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a6b984b38d27305c7aafc0ab41639c981}{temp\+Comp\+Changed}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classconductivity_a0952c54bc2ca3adc391dd56bf774b5a0}{conductivity}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+\mbox{\hyperlink{classconductivity_af78e3801c2f7ecfc98752981a294c08a}{\texorpdfstring{$\sim$}{\string~}conductivity}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a220058ce6d0387c458366c7c539f4090}{io\+\_\+event\+\_\+handler}} (\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IOSys\+Control\+::\+IO\+\_\+\+EVENT}} event, std\+::string info)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_af586de3be442d779994aeadf5d3483e9}{feed\+WaterC}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_ab8a37df31dc82bb9bea807e3f7168490}{set\+Feed\+WaterC}} (QString new\+Feed\+WaterC)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_acb172b863e6d84e1919b66123733ec6e}{reverse\+OsmC}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_a5c0e0313d8c161f60def7a108d4065f5}{set\+Reverse\+OsmC}} (QString new\+Reverse\+OsmC)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_ac7d3c1f1e87a3241db9238a9963242ae}{type\+\_\+\+IIC}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_a89786e4aac6c0c53723f70a635439c74}{set\+Type\+\_\+\+IIC}} (QString new\+Type\+\_\+\+IIC)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_a1433bbcfc765b91f7c23a200de618a82}{tankC}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_a6ba18b80a8f54b46c3367369c4e50404}{set\+TankC}} (QString new\+TankC)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_a3c6d46660828ee3ab041e2a4f9358a98}{type\+\_\+\+IC}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_a007482439cd20a19cd0ed30d90785221}{set\+Type\+\_\+\+IC}} (QString new\+Type\+\_\+\+IC)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_a800a92f2115ad7b1fff8d5438d1d8095}{feed\+WaterT}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_a58234aa80e6168ada803a9041cdc09d9}{set\+Feed\+WaterT}} (const QString \&new\+Feed\+WaterT)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_a22263da3bf665cefa8a4f0405b062735}{reverse\+OsmT}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_aa89119580550e8e441a48aa12027d90a}{set\+Reverse\+OsmT}} (const QString \&new\+Reverse\+OsmT)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_a8f7c68bb2f6ff56f445ca14c4fbe2465}{type\+\_\+\+IIT}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_af69914cc178c2692f02d2b05895e51ae}{set\+Type\+\_\+\+IIT}} (const QString \&new\+Type\+\_\+\+IIT)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_ae52a801e9a80289f9622146c97a71174}{tankT}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_a52fb2b3aa02359a61f625d5fb7fefd47}{set\+TankT}} (const QString \&new\+TankT)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_a498b28bfc2ccbf959e919de1e5cd3ea2}{type\+\_\+\+IT}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_a0e02245647b57ba950cb993f16c389f1}{set\+Type\+\_\+\+IT}} (const QString \&new\+Type\+\_\+\+IT)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_a75c0990a83a21e4b9d97144762939f12}{feed\+WaterU}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classconductivity_aa34996ca0b80048f51d2ababd575a261}{set\+Feed\+WaterU}} (const QString \&new\+Feed\+WaterU)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_ada4b67fbbf4ed3a16d95cd03ac48fb33}{reverse\+OsmU}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classconductivity_a26e5bda0d04b04cb7e5a243fca6ca2a8}{set\+Reverse\+OsmU}} (const QString \&new\+Reverse\+OsmU)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_ad9a80b45901394eefbf1c4225d4c46fe}{type\+\_\+\+IIU}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classconductivity_a52b60f81577984816e453f3f57c39bfd}{set\+Type\+\_\+\+IIU}} (const QString \&new\+Type\+\_\+\+IIU)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_ae1f5a86edcf959f6c8fbb8501c333b39}{tankU}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classconductivity_a052ef7266badbbe5a9782e22c817d495}{set\+TankU}} (const QString \&new\+TankU)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_a1b4d04d5ee28b53b348e015f6d89091c}{type\+\_\+\+IU}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classconductivity_a0751a207624f99a0bd17f8b403b000a5}{set\+Type\+\_\+\+IU}} (const QString \&new\+Type\+\_\+\+IU)
+\item 
+const QString \& \mbox{\hyperlink{classconductivity_a9b2e52844b7c6e542f6c3a6c077591ad}{temp\+Comp}} () const
+\item 
+void \mbox{\hyperlink{classconductivity_a1f6c0616bd6aed0b3bcbcf5ef9a82a3b}{set\+Temp\+Comp}} (const QString \&new\+Temp\+\_\+comp)
+\item 
+void \mbox{\hyperlink{classconductivity_a9038953e33bd0b8db14bc629f9a32790}{start\+\_\+reporting}} ()
+\item 
+void \mbox{\hyperlink{classconductivity_a73e54d8abbb2388f6aabbda4830d264d}{stop\+\_\+reporting}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Properties}
+\begin{DoxyCompactItemize}
+\item 
+QString \mbox{\hyperlink{classconductivity_a360939f6ad84b2d7b56e9f5f8a2a97a5}{feed\+WaterC}}
+\item 
+QString \mbox{\hyperlink{classconductivity_a9b5d782696cdf252614f948339b10d35}{reverse\+OsmC}}
+\item 
+QString \mbox{\hyperlink{classconductivity_a647f465c19b451ce27569f142e4b6e62}{type\+\_\+\+IIC}}
+\item 
+QString \mbox{\hyperlink{classconductivity_abb83bf62ca861f0a30e33a6aed7fcd17}{tankC}}
+\item 
+QString \mbox{\hyperlink{classconductivity_a0b10fbbfca2a4a811b03a8e06e9a2f6c}{type\+\_\+\+IC}}
+\item 
+QString \mbox{\hyperlink{classconductivity_a4ffa6c33c2608dbf16a59f23863e3798}{feed\+WaterT}}
+\item 
+QString \mbox{\hyperlink{classconductivity_a50301e49e3a535c96e6334b392fd6441}{reverse\+OsmT}}
+\item 
+QString \mbox{\hyperlink{classconductivity_a990758490faffbd6e1636c62d7638229}{type\+\_\+\+IIT}}
+\item 
+QString \mbox{\hyperlink{classconductivity_ac9919d3fe14e1a018380ff3e723ca06e}{tankT}}
+\item 
+QString \mbox{\hyperlink{classconductivity_acbf32bfd5a32538d040eccee25cf60d7}{type\+\_\+\+IT}}
+\item 
+QString \mbox{\hyperlink{classconductivity_a412361af5e15d35ac55882a43db8db6d}{feed\+WaterU}}
+\item 
+QString \mbox{\hyperlink{classconductivity_a9314c5869f362c5a5c7a4110d53747e0}{reverse\+OsmU}}
+\item 
+QString \mbox{\hyperlink{classconductivity_a83829f350be51a5218956792994c9c8c}{type\+\_\+\+IIU}}
+\item 
+QString \mbox{\hyperlink{classconductivity_a87e993283e511e468ed17695f2a55c21}{tankU}}
+\item 
+QString \mbox{\hyperlink{classconductivity_ae9dcda3cbdcb338c47233d50d3ded700}{type\+\_\+\+IU}}
+\item 
+QString \mbox{\hyperlink{classconductivity_aec836ec43b0c089af04424c719372798}{temp\+Comp}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Typedef Documentation}
+\Hypertarget{classconductivity_a2936ed4c258f4c9e01ab660bdca63717}\index{conductivity@{conductivity}!cell\_ID\_resistivity\_map\_t@{cell\_ID\_resistivity\_map\_t}}
+\index{cell\_ID\_resistivity\_map\_t@{cell\_ID\_resistivity\_map\_t}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{cell\_ID\_resistivity\_map\_t}{cell\_ID\_resistivity\_map\_t}}
+{\footnotesize\ttfamily \label{classconductivity_a2936ed4c258f4c9e01ab660bdca63717} 
+typedef std\+::map$<$unsigned int, \mbox{\hyperlink{classconductivity_acb1946706e3a37f9dca5f71717e26934}{f\+\_\+resistivity\+\_\+t}}$>$ \mbox{\hyperlink{classconductivity_a2936ed4c258f4c9e01ab660bdca63717}{conductivity\+::cell\+\_\+\+ID\+\_\+resistivity\+\_\+map\+\_\+t}}}
+
+\Hypertarget{classconductivity_a8f3d4b9110fe41870a77585746723260}\index{conductivity@{conductivity}!cell\_ID\_temperature\_map\_t@{cell\_ID\_temperature\_map\_t}}
+\index{cell\_ID\_temperature\_map\_t@{cell\_ID\_temperature\_map\_t}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{cell\_ID\_temperature\_map\_t}{cell\_ID\_temperature\_map\_t}}
+{\footnotesize\ttfamily \label{classconductivity_a8f3d4b9110fe41870a77585746723260} 
+typedef std\+::map$<$unsigned int, \mbox{\hyperlink{classconductivity_a5aaa2ca62cb2f67ca8b5a2f12faff9bb}{f\+\_\+temperature\+\_\+t}}$>$ \mbox{\hyperlink{classconductivity_a8f3d4b9110fe41870a77585746723260}{conductivity\+::cell\+\_\+\+ID\+\_\+temperature\+\_\+map\+\_\+t}}}
+
+\Hypertarget{classconductivity_acb1946706e3a37f9dca5f71717e26934}\index{conductivity@{conductivity}!f\_resistivity\_t@{f\_resistivity\_t}}
+\index{f\_resistivity\_t@{f\_resistivity\_t}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{f\_resistivity\_t}{f\_resistivity\_t}}
+{\footnotesize\ttfamily \label{classconductivity_acb1946706e3a37f9dca5f71717e26934} 
+typedef std\+::function$<$void(QString)$>$ \mbox{\hyperlink{classconductivity_acb1946706e3a37f9dca5f71717e26934}{conductivity\+::f\+\_\+resistivity\+\_\+t}}}
+
+\Hypertarget{classconductivity_a5aaa2ca62cb2f67ca8b5a2f12faff9bb}\index{conductivity@{conductivity}!f\_temperature\_t@{f\_temperature\_t}}
+\index{f\_temperature\_t@{f\_temperature\_t}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{f\_temperature\_t}{f\_temperature\_t}}
+{\footnotesize\ttfamily \label{classconductivity_a5aaa2ca62cb2f67ca8b5a2f12faff9bb} 
+typedef std\+::function$<$void(QString)$>$ \mbox{\hyperlink{classconductivity_a5aaa2ca62cb2f67ca8b5a2f12faff9bb}{conductivity\+::f\+\_\+temperature\+\_\+t}}}
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classconductivity_a0952c54bc2ca3adc391dd56bf774b5a0}\index{conductivity@{conductivity}!conductivity@{conductivity}}
+\index{conductivity@{conductivity}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{conductivity()}{conductivity()}}
+{\footnotesize\ttfamily \label{classconductivity_a0952c54bc2ca3adc391dd56bf774b5a0} 
+conductivity\+::conductivity (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a0952c54bc2ca3adc391dd56bf774b5a0_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_af78e3801c2f7ecfc98752981a294c08a}\index{conductivity@{conductivity}!````~conductivity@{\texorpdfstring{$\sim$}{\string~}conductivity}}
+\index{````~conductivity@{\texorpdfstring{$\sim$}{\string~}conductivity}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}conductivity()}{\string~conductivity()}}
+{\footnotesize\ttfamily \label{classconductivity_af78e3801c2f7ecfc98752981a294c08a} 
+conductivity\+::\texorpdfstring{$\sim$}{\string~}conductivity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_af78e3801c2f7ecfc98752981a294c08a_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classconductivity_af586de3be442d779994aeadf5d3483e9}\index{conductivity@{conductivity}!feedWaterC@{feedWaterC}}
+\index{feedWaterC@{feedWaterC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{feedWaterC()}{feedWaterC()}}
+{\footnotesize\ttfamily \label{classconductivity_af586de3be442d779994aeadf5d3483e9} 
+const QString \& conductivity\+::feed\+WaterC (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_abd93c3db3471181bee4239d608527538}\index{conductivity@{conductivity}!feedWaterCChanged@{feedWaterCChanged}}
+\index{feedWaterCChanged@{feedWaterCChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{feedWaterCChanged}{feedWaterCChanged}}
+{\footnotesize\ttfamily \label{classconductivity_abd93c3db3471181bee4239d608527538} 
+void conductivity\+::feed\+Water\+CChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_abd93c3db3471181bee4239d608527538_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a800a92f2115ad7b1fff8d5438d1d8095}\index{conductivity@{conductivity}!feedWaterT@{feedWaterT}}
+\index{feedWaterT@{feedWaterT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{feedWaterT()}{feedWaterT()}}
+{\footnotesize\ttfamily \label{classconductivity_a800a92f2115ad7b1fff8d5438d1d8095} 
+const QString \& conductivity\+::feed\+WaterT (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_abbc0a691ec8bac1df9a16659a075e977}\index{conductivity@{conductivity}!feedWaterTChanged@{feedWaterTChanged}}
+\index{feedWaterTChanged@{feedWaterTChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{feedWaterTChanged}{feedWaterTChanged}}
+{\footnotesize\ttfamily \label{classconductivity_abbc0a691ec8bac1df9a16659a075e977} 
+void conductivity\+::feed\+Water\+TChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_abbc0a691ec8bac1df9a16659a075e977_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a75c0990a83a21e4b9d97144762939f12}\index{conductivity@{conductivity}!feedWaterU@{feedWaterU}}
+\index{feedWaterU@{feedWaterU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{feedWaterU()}{feedWaterU()}}
+{\footnotesize\ttfamily \label{classconductivity_a75c0990a83a21e4b9d97144762939f12} 
+const QString \& conductivity\+::feed\+WaterU (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a45d2ca4654b31ca34a43952f63377856}\index{conductivity@{conductivity}!feedWaterUChanged@{feedWaterUChanged}}
+\index{feedWaterUChanged@{feedWaterUChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{feedWaterUChanged}{feedWaterUChanged}}
+{\footnotesize\ttfamily \label{classconductivity_a45d2ca4654b31ca34a43952f63377856} 
+void conductivity\+::feed\+Water\+UChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a45d2ca4654b31ca34a43952f63377856_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a220058ce6d0387c458366c7c539f4090}\index{conductivity@{conductivity}!io\_event\_handler@{io\_event\_handler}}
+\index{io\_event\_handler@{io\_event\_handler}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{io\_event\_handler()}{io\_event\_handler()}}
+{\footnotesize\ttfamily \label{classconductivity_a220058ce6d0387c458366c7c539f4090} 
+void conductivity\+::io\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IOSys\+Control\+::\+IO\+\_\+\+EVENT}}}]{event}{, }\item[{std\+::string}]{info}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a220058ce6d0387c458366c7c539f4090_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_acb172b863e6d84e1919b66123733ec6e}\index{conductivity@{conductivity}!reverseOsmC@{reverseOsmC}}
+\index{reverseOsmC@{reverseOsmC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{reverseOsmC()}{reverseOsmC()}}
+{\footnotesize\ttfamily \label{classconductivity_acb172b863e6d84e1919b66123733ec6e} 
+const QString \& conductivity\+::reverse\+OsmC (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a39710c323c1ce84ddc8a9fe1c97bafc3}\index{conductivity@{conductivity}!reverseOsmCChanged@{reverseOsmCChanged}}
+\index{reverseOsmCChanged@{reverseOsmCChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{reverseOsmCChanged}{reverseOsmCChanged}}
+{\footnotesize\ttfamily \label{classconductivity_a39710c323c1ce84ddc8a9fe1c97bafc3} 
+void conductivity\+::reverse\+Osm\+CChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a39710c323c1ce84ddc8a9fe1c97bafc3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a22263da3bf665cefa8a4f0405b062735}\index{conductivity@{conductivity}!reverseOsmT@{reverseOsmT}}
+\index{reverseOsmT@{reverseOsmT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{reverseOsmT()}{reverseOsmT()}}
+{\footnotesize\ttfamily \label{classconductivity_a22263da3bf665cefa8a4f0405b062735} 
+const QString \& conductivity\+::reverse\+OsmT (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_ac065781352a95d587c0cef03c448b01e}\index{conductivity@{conductivity}!reverseOsmTChanged@{reverseOsmTChanged}}
+\index{reverseOsmTChanged@{reverseOsmTChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{reverseOsmTChanged}{reverseOsmTChanged}}
+{\footnotesize\ttfamily \label{classconductivity_ac065781352a95d587c0cef03c448b01e} 
+void conductivity\+::reverse\+Osm\+TChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_ac065781352a95d587c0cef03c448b01e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_ada4b67fbbf4ed3a16d95cd03ac48fb33}\index{conductivity@{conductivity}!reverseOsmU@{reverseOsmU}}
+\index{reverseOsmU@{reverseOsmU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{reverseOsmU()}{reverseOsmU()}}
+{\footnotesize\ttfamily \label{classconductivity_ada4b67fbbf4ed3a16d95cd03ac48fb33} 
+const QString \& conductivity\+::reverse\+OsmU (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a5e4fb397425486c693c702dddbea5f7d}\index{conductivity@{conductivity}!reverseOsmUChanged@{reverseOsmUChanged}}
+\index{reverseOsmUChanged@{reverseOsmUChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{reverseOsmUChanged}{reverseOsmUChanged}}
+{\footnotesize\ttfamily \label{classconductivity_a5e4fb397425486c693c702dddbea5f7d} 
+void conductivity\+::reverse\+Osm\+UChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a5e4fb397425486c693c702dddbea5f7d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_ab8a37df31dc82bb9bea807e3f7168490}\index{conductivity@{conductivity}!setFeedWaterC@{setFeedWaterC}}
+\index{setFeedWaterC@{setFeedWaterC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setFeedWaterC()}{setFeedWaterC()}}
+{\footnotesize\ttfamily \label{classconductivity_ab8a37df31dc82bb9bea807e3f7168490} 
+void conductivity\+::set\+Feed\+WaterC (\begin{DoxyParamCaption}\item[{QString}]{new\+Feed\+WaterC}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_ab8a37df31dc82bb9bea807e3f7168490_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_ab8a37df31dc82bb9bea807e3f7168490_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a58234aa80e6168ada803a9041cdc09d9}\index{conductivity@{conductivity}!setFeedWaterT@{setFeedWaterT}}
+\index{setFeedWaterT@{setFeedWaterT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setFeedWaterT()}{setFeedWaterT()}}
+{\footnotesize\ttfamily \label{classconductivity_a58234aa80e6168ada803a9041cdc09d9} 
+void conductivity\+::set\+Feed\+WaterT (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Feed\+WaterT}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a58234aa80e6168ada803a9041cdc09d9_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_aa34996ca0b80048f51d2ababd575a261}\index{conductivity@{conductivity}!setFeedWaterU@{setFeedWaterU}}
+\index{setFeedWaterU@{setFeedWaterU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setFeedWaterU()}{setFeedWaterU()}}
+{\footnotesize\ttfamily \label{classconductivity_aa34996ca0b80048f51d2ababd575a261} 
+void conductivity\+::set\+Feed\+WaterU (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Feed\+WaterU}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_aa34996ca0b80048f51d2ababd575a261_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a5c0e0313d8c161f60def7a108d4065f5}\index{conductivity@{conductivity}!setReverseOsmC@{setReverseOsmC}}
+\index{setReverseOsmC@{setReverseOsmC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setReverseOsmC()}{setReverseOsmC()}}
+{\footnotesize\ttfamily \label{classconductivity_a5c0e0313d8c161f60def7a108d4065f5} 
+void conductivity\+::set\+Reverse\+OsmC (\begin{DoxyParamCaption}\item[{QString}]{new\+Reverse\+OsmC}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a5c0e0313d8c161f60def7a108d4065f5_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a5c0e0313d8c161f60def7a108d4065f5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_aa89119580550e8e441a48aa12027d90a}\index{conductivity@{conductivity}!setReverseOsmT@{setReverseOsmT}}
+\index{setReverseOsmT@{setReverseOsmT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setReverseOsmT()}{setReverseOsmT()}}
+{\footnotesize\ttfamily \label{classconductivity_aa89119580550e8e441a48aa12027d90a} 
+void conductivity\+::set\+Reverse\+OsmT (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Reverse\+OsmT}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_aa89119580550e8e441a48aa12027d90a_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a26e5bda0d04b04cb7e5a243fca6ca2a8}\index{conductivity@{conductivity}!setReverseOsmU@{setReverseOsmU}}
+\index{setReverseOsmU@{setReverseOsmU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setReverseOsmU()}{setReverseOsmU()}}
+{\footnotesize\ttfamily \label{classconductivity_a26e5bda0d04b04cb7e5a243fca6ca2a8} 
+void conductivity\+::set\+Reverse\+OsmU (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Reverse\+OsmU}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a26e5bda0d04b04cb7e5a243fca6ca2a8_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a6ba18b80a8f54b46c3367369c4e50404}\index{conductivity@{conductivity}!setTankC@{setTankC}}
+\index{setTankC@{setTankC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setTankC()}{setTankC()}}
+{\footnotesize\ttfamily \label{classconductivity_a6ba18b80a8f54b46c3367369c4e50404} 
+void conductivity\+::set\+TankC (\begin{DoxyParamCaption}\item[{QString}]{new\+TankC}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a6ba18b80a8f54b46c3367369c4e50404_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=349pt]{classconductivity_a6ba18b80a8f54b46c3367369c4e50404_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a52fb2b3aa02359a61f625d5fb7fefd47}\index{conductivity@{conductivity}!setTankT@{setTankT}}
+\index{setTankT@{setTankT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setTankT()}{setTankT()}}
+{\footnotesize\ttfamily \label{classconductivity_a52fb2b3aa02359a61f625d5fb7fefd47} 
+void conductivity\+::set\+TankT (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+TankT}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a52fb2b3aa02359a61f625d5fb7fefd47_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a052ef7266badbbe5a9782e22c817d495}\index{conductivity@{conductivity}!setTankU@{setTankU}}
+\index{setTankU@{setTankU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setTankU()}{setTankU()}}
+{\footnotesize\ttfamily \label{classconductivity_a052ef7266badbbe5a9782e22c817d495} 
+void conductivity\+::set\+TankU (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+TankU}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a052ef7266badbbe5a9782e22c817d495_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a1f6c0616bd6aed0b3bcbcf5ef9a82a3b}\index{conductivity@{conductivity}!setTempComp@{setTempComp}}
+\index{setTempComp@{setTempComp}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setTempComp()}{setTempComp()}}
+{\footnotesize\ttfamily \label{classconductivity_a1f6c0616bd6aed0b3bcbcf5ef9a82a3b} 
+void conductivity\+::set\+Temp\+Comp (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Temp\+\_\+comp}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a1f6c0616bd6aed0b3bcbcf5ef9a82a3b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a1f6c0616bd6aed0b3bcbcf5ef9a82a3b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a007482439cd20a19cd0ed30d90785221}\index{conductivity@{conductivity}!setType\_IC@{setType\_IC}}
+\index{setType\_IC@{setType\_IC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setType\_IC()}{setType\_IC()}}
+{\footnotesize\ttfamily \label{classconductivity_a007482439cd20a19cd0ed30d90785221} 
+void conductivity\+::set\+Type\+\_\+\+IC (\begin{DoxyParamCaption}\item[{QString}]{new\+Type\+\_\+\+IC}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=334pt]{classconductivity_a007482439cd20a19cd0ed30d90785221_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a007482439cd20a19cd0ed30d90785221_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a89786e4aac6c0c53723f70a635439c74}\index{conductivity@{conductivity}!setType\_IIC@{setType\_IIC}}
+\index{setType\_IIC@{setType\_IIC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setType\_IIC()}{setType\_IIC()}}
+{\footnotesize\ttfamily \label{classconductivity_a89786e4aac6c0c53723f70a635439c74} 
+void conductivity\+::set\+Type\+\_\+\+IIC (\begin{DoxyParamCaption}\item[{QString}]{new\+Type\+\_\+\+IIC}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=337pt]{classconductivity_a89786e4aac6c0c53723f70a635439c74_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a89786e4aac6c0c53723f70a635439c74_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_af69914cc178c2692f02d2b05895e51ae}\index{conductivity@{conductivity}!setType\_IIT@{setType\_IIT}}
+\index{setType\_IIT@{setType\_IIT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setType\_IIT()}{setType\_IIT()}}
+{\footnotesize\ttfamily \label{classconductivity_af69914cc178c2692f02d2b05895e51ae} 
+void conductivity\+::set\+Type\+\_\+\+IIT (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Type\+\_\+\+IIT}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=336pt]{classconductivity_af69914cc178c2692f02d2b05895e51ae_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a52b60f81577984816e453f3f57c39bfd}\index{conductivity@{conductivity}!setType\_IIU@{setType\_IIU}}
+\index{setType\_IIU@{setType\_IIU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setType\_IIU()}{setType\_IIU()}}
+{\footnotesize\ttfamily \label{classconductivity_a52b60f81577984816e453f3f57c39bfd} 
+void conductivity\+::set\+Type\+\_\+\+IIU (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Type\+\_\+\+IIU}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a52b60f81577984816e453f3f57c39bfd_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a0e02245647b57ba950cb993f16c389f1}\index{conductivity@{conductivity}!setType\_IT@{setType\_IT}}
+\index{setType\_IT@{setType\_IT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setType\_IT()}{setType\_IT()}}
+{\footnotesize\ttfamily \label{classconductivity_a0e02245647b57ba950cb993f16c389f1} 
+void conductivity\+::set\+Type\+\_\+\+IT (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Type\+\_\+\+IT}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=333pt]{classconductivity_a0e02245647b57ba950cb993f16c389f1_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a0751a207624f99a0bd17f8b403b000a5}\index{conductivity@{conductivity}!setType\_IU@{setType\_IU}}
+\index{setType\_IU@{setType\_IU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{setType\_IU()}{setType\_IU()}}
+{\footnotesize\ttfamily \label{classconductivity_a0751a207624f99a0bd17f8b403b000a5} 
+void conductivity\+::set\+Type\+\_\+\+IU (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Type\+\_\+\+IU}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a0751a207624f99a0bd17f8b403b000a5_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a9038953e33bd0b8db14bc629f9a32790}\index{conductivity@{conductivity}!start\_reporting@{start\_reporting}}
+\index{start\_reporting@{start\_reporting}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{start\_reporting()}{start\_reporting()}}
+{\footnotesize\ttfamily \label{classconductivity_a9038953e33bd0b8db14bc629f9a32790} 
+void conductivity\+::start\+\_\+reporting (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=174pt]{classconductivity_a9038953e33bd0b8db14bc629f9a32790_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=174pt]{classconductivity_a9038953e33bd0b8db14bc629f9a32790_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a73e54d8abbb2388f6aabbda4830d264d}\index{conductivity@{conductivity}!stop\_reporting@{stop\_reporting}}
+\index{stop\_reporting@{stop\_reporting}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{stop\_reporting()}{stop\_reporting()}}
+{\footnotesize\ttfamily \label{classconductivity_a73e54d8abbb2388f6aabbda4830d264d} 
+void conductivity\+::stop\+\_\+reporting (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classconductivity_a1433bbcfc765b91f7c23a200de618a82}\index{conductivity@{conductivity}!tankC@{tankC}}
+\index{tankC@{tankC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tankC()}{tankC()}}
+{\footnotesize\ttfamily \label{classconductivity_a1433bbcfc765b91f7c23a200de618a82} 
+const QString \& conductivity\+::tankC (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a80210a4843256f597a24a524ed6cb8c8}\index{conductivity@{conductivity}!tankChanged@{tankChanged}}
+\index{tankChanged@{tankChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tankChanged}{tankChanged}}
+{\footnotesize\ttfamily \label{classconductivity_a80210a4843256f597a24a524ed6cb8c8} 
+void conductivity\+::tank\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a80210a4843256f597a24a524ed6cb8c8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_ae52a801e9a80289f9622146c97a71174}\index{conductivity@{conductivity}!tankT@{tankT}}
+\index{tankT@{tankT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tankT()}{tankT()}}
+{\footnotesize\ttfamily \label{classconductivity_ae52a801e9a80289f9622146c97a71174} 
+const QString \& conductivity\+::tankT (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a1d1a047d69457c52c79810ff0ea122ac}\index{conductivity@{conductivity}!tankThanged@{tankThanged}}
+\index{tankThanged@{tankThanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tankThanged}{tankThanged}}
+{\footnotesize\ttfamily \label{classconductivity_a1d1a047d69457c52c79810ff0ea122ac} 
+void conductivity\+::tank\+Thanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a1d1a047d69457c52c79810ff0ea122ac_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_ae1f5a86edcf959f6c8fbb8501c333b39}\index{conductivity@{conductivity}!tankU@{tankU}}
+\index{tankU@{tankU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tankU()}{tankU()}}
+{\footnotesize\ttfamily \label{classconductivity_ae1f5a86edcf959f6c8fbb8501c333b39} 
+const QString \& conductivity\+::tankU (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_ae51dcc37067740ff140fc005f32fc96e}\index{conductivity@{conductivity}!tankUhanged@{tankUhanged}}
+\index{tankUhanged@{tankUhanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tankUhanged}{tankUhanged}}
+{\footnotesize\ttfamily \label{classconductivity_ae51dcc37067740ff140fc005f32fc96e} 
+void conductivity\+::tank\+Uhanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_ae51dcc37067740ff140fc005f32fc96e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a9b2e52844b7c6e542f6c3a6c077591ad}\index{conductivity@{conductivity}!tempComp@{tempComp}}
+\index{tempComp@{tempComp}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tempComp()}{tempComp()}}
+{\footnotesize\ttfamily \label{classconductivity_a9b2e52844b7c6e542f6c3a6c077591ad} 
+const QString \& conductivity\+::temp\+Comp (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a6b984b38d27305c7aafc0ab41639c981}\index{conductivity@{conductivity}!tempCompChanged@{tempCompChanged}}
+\index{tempCompChanged@{tempCompChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tempCompChanged}{tempCompChanged}}
+{\footnotesize\ttfamily \label{classconductivity_a6b984b38d27305c7aafc0ab41639c981} 
+void conductivity\+::temp\+Comp\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a6b984b38d27305c7aafc0ab41639c981_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a3b90d7f5c9ba14d2403d313aec90732b}\index{conductivity@{conductivity}!temperature\_comp\_off@{temperature\_comp\_off}}
+\index{temperature\_comp\_off@{temperature\_comp\_off}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{temperature\_comp\_off}{temperature\_comp\_off}}
+{\footnotesize\ttfamily \label{classconductivity_a3b90d7f5c9ba14d2403d313aec90732b} 
+void conductivity\+::temperature\+\_\+comp\+\_\+off (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a3b90d7f5c9ba14d2403d313aec90732b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a62d24d538245f37fdb0e0946256de58f}\index{conductivity@{conductivity}!temperature\_comp\_on@{temperature\_comp\_on}}
+\index{temperature\_comp\_on@{temperature\_comp\_on}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{temperature\_comp\_on}{temperature\_comp\_on}}
+{\footnotesize\ttfamily \label{classconductivity_a62d24d538245f37fdb0e0946256de58f} 
+void conductivity\+::temperature\+\_\+comp\+\_\+on (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a62d24d538245f37fdb0e0946256de58f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a3c6d46660828ee3ab041e2a4f9358a98}\index{conductivity@{conductivity}!type\_IC@{type\_IC}}
+\index{type\_IC@{type\_IC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IC()}{type\_IC()}}
+{\footnotesize\ttfamily \label{classconductivity_a3c6d46660828ee3ab041e2a4f9358a98} 
+const QString \& conductivity\+::type\+\_\+\+IC (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_ac229ee5fe5f032578f769a785ee7a470}\index{conductivity@{conductivity}!type\_ICChanged@{type\_ICChanged}}
+\index{type\_ICChanged@{type\_ICChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_ICChanged}{type\_ICChanged}}
+{\footnotesize\ttfamily \label{classconductivity_ac229ee5fe5f032578f769a785ee7a470} 
+void conductivity\+::type\+\_\+\+ICChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_ac229ee5fe5f032578f769a785ee7a470_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_ac7d3c1f1e87a3241db9238a9963242ae}\index{conductivity@{conductivity}!type\_IIC@{type\_IIC}}
+\index{type\_IIC@{type\_IIC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IIC()}{type\_IIC()}}
+{\footnotesize\ttfamily \label{classconductivity_ac7d3c1f1e87a3241db9238a9963242ae} 
+const QString \& conductivity\+::type\+\_\+\+IIC (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a5e3d2c1bfd069a6f8d413d16a20ca241}\index{conductivity@{conductivity}!type\_IICChanged@{type\_IICChanged}}
+\index{type\_IICChanged@{type\_IICChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IICChanged}{type\_IICChanged}}
+{\footnotesize\ttfamily \label{classconductivity_a5e3d2c1bfd069a6f8d413d16a20ca241} 
+void conductivity\+::type\+\_\+\+IICChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classconductivity_a5e3d2c1bfd069a6f8d413d16a20ca241_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a8f7c68bb2f6ff56f445ca14c4fbe2465}\index{conductivity@{conductivity}!type\_IIT@{type\_IIT}}
+\index{type\_IIT@{type\_IIT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IIT()}{type\_IIT()}}
+{\footnotesize\ttfamily \label{classconductivity_a8f7c68bb2f6ff56f445ca14c4fbe2465} 
+const QString \& conductivity\+::type\+\_\+\+IIT (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a166117a378a5042a7e77cfdc79afdf50}\index{conductivity@{conductivity}!type\_IITChanged@{type\_IITChanged}}
+\index{type\_IITChanged@{type\_IITChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IITChanged}{type\_IITChanged}}
+{\footnotesize\ttfamily \label{classconductivity_a166117a378a5042a7e77cfdc79afdf50} 
+void conductivity\+::type\+\_\+\+IITChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=336pt]{classconductivity_a166117a378a5042a7e77cfdc79afdf50_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_ad9a80b45901394eefbf1c4225d4c46fe}\index{conductivity@{conductivity}!type\_IIU@{type\_IIU}}
+\index{type\_IIU@{type\_IIU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IIU()}{type\_IIU()}}
+{\footnotesize\ttfamily \label{classconductivity_ad9a80b45901394eefbf1c4225d4c46fe} 
+const QString \& conductivity\+::type\+\_\+\+IIU (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a3ff20f829a5271a2b02fd23fe25ce1d0}\index{conductivity@{conductivity}!type\_IIUChanged@{type\_IIUChanged}}
+\index{type\_IIUChanged@{type\_IIUChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IIUChanged}{type\_IIUChanged}}
+{\footnotesize\ttfamily \label{classconductivity_a3ff20f829a5271a2b02fd23fe25ce1d0} 
+void conductivity\+::type\+\_\+\+IIUChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=337pt]{classconductivity_a3ff20f829a5271a2b02fd23fe25ce1d0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a498b28bfc2ccbf959e919de1e5cd3ea2}\index{conductivity@{conductivity}!type\_IT@{type\_IT}}
+\index{type\_IT@{type\_IT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IT()}{type\_IT()}}
+{\footnotesize\ttfamily \label{classconductivity_a498b28bfc2ccbf959e919de1e5cd3ea2} 
+const QString \& conductivity\+::type\+\_\+\+IT (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a6057f920eb1bceb6a119d9eef7509fdd}\index{conductivity@{conductivity}!type\_ITChanged@{type\_ITChanged}}
+\index{type\_ITChanged@{type\_ITChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_ITChanged}{type\_ITChanged}}
+{\footnotesize\ttfamily \label{classconductivity_a6057f920eb1bceb6a119d9eef7509fdd} 
+void conductivity\+::type\+\_\+\+ITChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=333pt]{classconductivity_a6057f920eb1bceb6a119d9eef7509fdd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classconductivity_a1b4d04d5ee28b53b348e015f6d89091c}\index{conductivity@{conductivity}!type\_IU@{type\_IU}}
+\index{type\_IU@{type\_IU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IU()}{type\_IU()}}
+{\footnotesize\ttfamily \label{classconductivity_a1b4d04d5ee28b53b348e015f6d89091c} 
+const QString \& conductivity\+::type\+\_\+\+IU (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classconductivity_a00346c22ae615197138fa2260d4889b1}\index{conductivity@{conductivity}!type\_IUChanged@{type\_IUChanged}}
+\index{type\_IUChanged@{type\_IUChanged}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IUChanged}{type\_IUChanged}}
+{\footnotesize\ttfamily \label{classconductivity_a00346c22ae615197138fa2260d4889b1} 
+void conductivity\+::type\+\_\+\+IUChanged (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=334pt]{classconductivity_a00346c22ae615197138fa2260d4889b1_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Property Documentation}
+\Hypertarget{classconductivity_a360939f6ad84b2d7b56e9f5f8a2a97a5}\index{conductivity@{conductivity}!feedWaterC@{feedWaterC}}
+\index{feedWaterC@{feedWaterC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{feedWaterC}{feedWaterC}}
+{\footnotesize\ttfamily \label{classconductivity_a360939f6ad84b2d7b56e9f5f8a2a97a5} 
+QString conductivity\+::feed\+WaterC\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_a4ffa6c33c2608dbf16a59f23863e3798}\index{conductivity@{conductivity}!feedWaterT@{feedWaterT}}
+\index{feedWaterT@{feedWaterT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{feedWaterT}{feedWaterT}}
+{\footnotesize\ttfamily \label{classconductivity_a4ffa6c33c2608dbf16a59f23863e3798} 
+QString conductivity\+::feed\+WaterT\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_a412361af5e15d35ac55882a43db8db6d}\index{conductivity@{conductivity}!feedWaterU@{feedWaterU}}
+\index{feedWaterU@{feedWaterU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{feedWaterU}{feedWaterU}}
+{\footnotesize\ttfamily \label{classconductivity_a412361af5e15d35ac55882a43db8db6d} 
+QString conductivity\+::feed\+WaterU\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_a9b5d782696cdf252614f948339b10d35}\index{conductivity@{conductivity}!reverseOsmC@{reverseOsmC}}
+\index{reverseOsmC@{reverseOsmC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{reverseOsmC}{reverseOsmC}}
+{\footnotesize\ttfamily \label{classconductivity_a9b5d782696cdf252614f948339b10d35} 
+QString conductivity\+::reverse\+OsmC\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_a50301e49e3a535c96e6334b392fd6441}\index{conductivity@{conductivity}!reverseOsmT@{reverseOsmT}}
+\index{reverseOsmT@{reverseOsmT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{reverseOsmT}{reverseOsmT}}
+{\footnotesize\ttfamily \label{classconductivity_a50301e49e3a535c96e6334b392fd6441} 
+QString conductivity\+::reverse\+OsmT\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_a9314c5869f362c5a5c7a4110d53747e0}\index{conductivity@{conductivity}!reverseOsmU@{reverseOsmU}}
+\index{reverseOsmU@{reverseOsmU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{reverseOsmU}{reverseOsmU}}
+{\footnotesize\ttfamily \label{classconductivity_a9314c5869f362c5a5c7a4110d53747e0} 
+QString conductivity\+::reverse\+OsmU\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_abb83bf62ca861f0a30e33a6aed7fcd17}\index{conductivity@{conductivity}!tankC@{tankC}}
+\index{tankC@{tankC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tankC}{tankC}}
+{\footnotesize\ttfamily \label{classconductivity_abb83bf62ca861f0a30e33a6aed7fcd17} 
+QString conductivity\+::tankC\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_ac9919d3fe14e1a018380ff3e723ca06e}\index{conductivity@{conductivity}!tankT@{tankT}}
+\index{tankT@{tankT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tankT}{tankT}}
+{\footnotesize\ttfamily \label{classconductivity_ac9919d3fe14e1a018380ff3e723ca06e} 
+QString conductivity\+::tankT\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_a87e993283e511e468ed17695f2a55c21}\index{conductivity@{conductivity}!tankU@{tankU}}
+\index{tankU@{tankU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tankU}{tankU}}
+{\footnotesize\ttfamily \label{classconductivity_a87e993283e511e468ed17695f2a55c21} 
+QString conductivity\+::tankU\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_aec836ec43b0c089af04424c719372798}\index{conductivity@{conductivity}!tempComp@{tempComp}}
+\index{tempComp@{tempComp}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{tempComp}{tempComp}}
+{\footnotesize\ttfamily \label{classconductivity_aec836ec43b0c089af04424c719372798} 
+QString conductivity\+::temp\+Comp\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_a0b10fbbfca2a4a811b03a8e06e9a2f6c}\index{conductivity@{conductivity}!type\_IC@{type\_IC}}
+\index{type\_IC@{type\_IC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IC}{type\_IC}}
+{\footnotesize\ttfamily \label{classconductivity_a0b10fbbfca2a4a811b03a8e06e9a2f6c} 
+QString conductivity\+::type\+\_\+\+IC\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_a647f465c19b451ce27569f142e4b6e62}\index{conductivity@{conductivity}!type\_IIC@{type\_IIC}}
+\index{type\_IIC@{type\_IIC}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IIC}{type\_IIC}}
+{\footnotesize\ttfamily \label{classconductivity_a647f465c19b451ce27569f142e4b6e62} 
+QString conductivity\+::type\+\_\+\+IIC\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_a990758490faffbd6e1636c62d7638229}\index{conductivity@{conductivity}!type\_IIT@{type\_IIT}}
+\index{type\_IIT@{type\_IIT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IIT}{type\_IIT}}
+{\footnotesize\ttfamily \label{classconductivity_a990758490faffbd6e1636c62d7638229} 
+QString conductivity\+::type\+\_\+\+IIT\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_a83829f350be51a5218956792994c9c8c}\index{conductivity@{conductivity}!type\_IIU@{type\_IIU}}
+\index{type\_IIU@{type\_IIU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IIU}{type\_IIU}}
+{\footnotesize\ttfamily \label{classconductivity_a83829f350be51a5218956792994c9c8c} 
+QString conductivity\+::type\+\_\+\+IIU\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_acbf32bfd5a32538d040eccee25cf60d7}\index{conductivity@{conductivity}!type\_IT@{type\_IT}}
+\index{type\_IT@{type\_IT}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IT}{type\_IT}}
+{\footnotesize\ttfamily \label{classconductivity_acbf32bfd5a32538d040eccee25cf60d7} 
+QString conductivity\+::type\+\_\+\+IT\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+\Hypertarget{classconductivity_ae9dcda3cbdcb338c47233d50d3ded700}\index{conductivity@{conductivity}!type\_IU@{type\_IU}}
+\index{type\_IU@{type\_IU}!conductivity@{conductivity}}
+\doxysubsubsection{\texorpdfstring{type\_IU}{type\_IU}}
+{\footnotesize\ttfamily \label{classconductivity_ae9dcda3cbdcb338c47233d50d3ded700} 
+QString conductivity\+::type\+\_\+\+IU\hspace{0.3cm}{\ttfamily [read]}, {\ttfamily [write]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+purifier\+\_\+app/\mbox{\hyperlink{conductivity_8h}{conductivity.\+h}}\item 
+build/\+Desktop\+\_\+\+Qt\+\_\+5\+\_\+15\+\_\+2\+\_\+\+MSVC2019\+\_\+64bit-\/\+Debug/purifier\+\_\+app/debug/\mbox{\hyperlink{moc__conductivity_8cpp}{moc\+\_\+conductivity.\+cpp}}\item 
+purifier\+\_\+app/\mbox{\hyperlink{conductivity_8cpp}{conductivity.\+cpp}}\end{DoxyCompactItemize}

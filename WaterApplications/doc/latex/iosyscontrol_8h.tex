@@ -1,0 +1,65 @@
+\doxysection{include/\+SDIO/iosyscontrol.h File Reference}
+\hypertarget{iosyscontrol_8h}{}\label{iosyscontrol_8h}\index{include/SDIO/iosyscontrol.h@{include/SDIO/iosyscontrol.h}}
+{\ttfamily \#include "{}../include/shairedlib\+\_\+global.\+h"{}}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+Include dependency graph for iosyscontrol.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=314pt]{iosyscontrol_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{iosyscontrol_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_i_o_sys_control}{IOSys\+Control}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef std\+::function$<$ void(\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IO\+\_\+\+EVENT}}, std\+::string)$>$ \mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IOSys\+Control\+::\+IO\+\_\+\+EVENT\+\_\+\+HANDLER}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21a}{IOSys\+Control\+::\+IO\+\_\+\+EVENT}} \{ \newline
+\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa55a99f925686214c079dd2e9655c105b}{IOSys\+Control\+::\+EVENT\+\_\+\+CONNECTED}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aad941a311eaec32839454568e5b6b6ac7}{IOSys\+Control\+::\+EVENT\+\_\+\+DISCONNECTED}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa99d5b16f4c814d3d8248346a99051724}{IOSys\+Control\+::\+EVENT\+\_\+\+VERSION\+\_\+\+INFO}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa786ee36e816a3d405f1cff048d6d90f6}{IOSys\+Control\+::\+TYPE2\+\_\+\+STATE\+\_\+\+STATUS}}
+, \newline
+\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa6f67f731953a292cb132afccaae5aa63}{IOSys\+Control\+::\+LEAK\+\_\+\+ALARM}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa42dc704ccb4d2a9eb29d135e95e1e350}{IOSys\+Control\+::\+UV\+\_\+\+FB\+\_\+\+ALARM}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa0a60bdb58a3b7d1a1cd837b52f8a61ad}{IOSys\+Control\+::\+PRESSURE\+\_\+\+LOW\+\_\+\+ALARM}}
+, \mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa97c2ebc9bacfcc5adf87db0235e770b8}{IOSys\+Control\+::\+TEMPERATURE\+\_\+\+RESISTIVITY}}
+, \newline
+\mbox{\hyperlink{namespace_i_o_sys_control_ab63b9b07eb9a8d7b44549b6d8995d21aa9f30db4170ceceb17d9d91f6ebe3ed63}{IOSys\+Control\+::\+MEASURED\+\_\+\+LEVEL}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a3837227d5dd3cea71988efe3f50a55ea}{IOSys\+Control\+::init}} ()
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a346c2bd8fbaa6b5e679eb3a389dd76af}{IOSys\+Control\+::finish}} ()
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a87fe898d1883b5b958bef06639643e67}{IOSys\+Control\+::register\+\_\+event\+\_\+handler}} (std\+::string uid, \mbox{\hyperlink{namespace_i_o_sys_control_a247debb12891616fdd3ec89a7140bd00}{IO\+\_\+\+EVENT\+\_\+\+HANDLER}} hndl)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a24b088efaceb3dbc0ed5c112b6f6e914}{IOSys\+Control\+::clear\+\_\+event\+\_\+handler}} (std\+::string uid)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a1a876017561de9879309944566178fbd}{IOSys\+Control\+::set\+\_\+production\+Mode}} (std\+::string mode)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_a3ba2ba7e80262b1733a2ce846edec294}{IOSys\+Control\+::enable\+\_\+temperature\+\_\+compensation}} (std\+::string stat)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{namespace_i_o_sys_control_aaeae41bb3c6faaed89ae99d816f6f1ed}{IOSys\+Control\+::calibrate\+\_\+level}} (std\+::string cal\+Lvl, unsigned int val)
+\end{DoxyCompactItemize}

@@ -1,0 +1,123 @@
+\doxysection{const\+\_\+.\+h}
+\hypertarget{const___8h_source}{}\label{const___8h_source}\index{settingsAdapter/ss/const\_.h@{settingsAdapter/ss/const\_.h}}
+\mbox{\hyperlink{const___8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Straightforward\ Settings\ Library}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Copyright\ 2007\ John\ Torjo\ (john@macadamian.com)}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Permission\ to\ copy,\ use,\ sell\ and\ distribute\ this\ software\ is\ granted}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Permission\ to\ modify\ the\ code\ and\ to\ distribute\ modified\ code\ is\ granted}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ provided\ this\ copyright\ notice\ appears\ in\ all\ copies,\ and\ a\ notice}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ that\ the\ code\ was\ modified\ is\ included\ with\ the\ copyright\ notice.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ This\ software\ is\ provided\ "{}as\ is"{}\ without\ express\ or\ implied\ warranty,}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ and\ with\ no\ claim\ as\ to\ its\ suitability\ for\ any\ purpose.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Find\ latest\ version\ of\ this\ at\ http://www.macadamian.ro/drdobbs/}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#if\ !defined(SS\_CONST\_\_H)}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ SS\_CONST\_\_H}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#if\ !defined(SS\_SETTING\_H)}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#error\ Don't\ include\ directly.\ Include\ ss/setting.h\ instead}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacess}{ss}}\ \{}
+\DoxyCodeLine{00027\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structss_1_1force__setting__to__be__const_addb20dec481680dfe3c87541675b2b67}{force\_setting\_to\_be\_const}}\ \{}
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{structss_1_1force__setting__to__be__const_addb20dec481680dfe3c87541675b2b67}{force\_setting\_to\_be\_const}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \mbox{\hyperlink{classss_1_1configuration}{configuration}}\ \&\ conf)}
+\DoxyCodeLine{00029\ \ \ \ \ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ conf.\mbox{\hyperlink{classss_1_1configuration_a619fdd771d2546f4bb3b83d62920335f}{force\_setting\_to\_be\_const}}(name);}
+\DoxyCodeLine{00031\ \ \ \ \ \}}
+\DoxyCodeLine{00032\ \};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00039\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ type>\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classss_1_1forced__const__t_a5e7130b6cb1d9992ab862ae1276afb51}{forced\_const\_t}}\ \{}
+\DoxyCodeLine{00040\ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classss_1_1forced__const__t_a5e7130b6cb1d9992ab862ae1276afb51}{forced\_const\_t<type>}}\ self\_type;}
+\DoxyCodeLine{00041\ self\_type\ \&\ operator=(\textcolor{keyword}{const}\ type\ \&\ not\_allowed);}
+\DoxyCodeLine{00042\ self\_type\ \&\ operator=(\textcolor{keyword}{const}\ self\_type\ \&\ not\_allowed);}
+\DoxyCodeLine{00043\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \mbox{\hyperlink{classss_1_1forced__const__t_a5e7130b6cb1d9992ab862ae1276afb51}{forced\_const\_t}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \mbox{\hyperlink{classss_1_1configuration}{configuration}}\ \&\ conf\ =\ \mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{configuration::def}}())}
+\DoxyCodeLine{00046\ \ \ \ \ :\ m\_forcer(name,\ conf),}
+\DoxyCodeLine{00047\ \ \ \ \ m\_delegate(name,\ conf,\ true\ \textcolor{comment}{/*\ is\ const\ */})}
+\DoxyCodeLine{00048\ \{}
+\DoxyCodeLine{00049\ \}}
+\DoxyCodeLine{00050\ \mbox{\hyperlink{classss_1_1forced__const__t_a75adbe6a1cf378c4a22cc0ade2b1e8b0}{\string~forced\_const\_t}}()}
+\DoxyCodeLine{00051\ \{}
+\DoxyCodeLine{00052\ \}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{comment}{//\ easy\ conversion}}
+\DoxyCodeLine{00055\ \textcolor{keyword}{operator}\ type()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ get();\ \}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00058\ type\ get()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00059\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}type\textcolor{keyword}{>}(m\_delegate);}
+\DoxyCodeLine{00061\ \}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00064\ \textcolor{comment}{//\ this\ needs\ CONSTRUCTED\ before\ m\_delegate,\ to\ mark\ the\ setting\ as\ const}}
+\DoxyCodeLine{00065\ force\_setting\_to\_be\_const\ m\_forcer;}
+\DoxyCodeLine{00066\ forced\_setting\_t<type>\ m\_delegate;}
+\DoxyCodeLine{00067\ \};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00110\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classss_1_1simple__const_a2f711602e30a295cd601a37c355c9675}{simple\_const}}\ \{}
+\DoxyCodeLine{00111\ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classss_1_1simple__const_a2f711602e30a295cd601a37c355c9675}{simple\_const}}\ self\_type;}
+\DoxyCodeLine{00112\ self\_type\ \&\ operator=(\textcolor{keyword}{const}\ self\_type\ \&\ not\_allowed);}
+\DoxyCodeLine{00113\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \mbox{\hyperlink{classss_1_1simple__const_a2f711602e30a295cd601a37c355c9675}{simple\_const}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \mbox{\hyperlink{classss_1_1configuration}{configuration}}\ \&\ conf\ =\ \mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{configuration::def}}())}
+\DoxyCodeLine{00116\ \ \ \ \ :\ m\_forcer(name,\ conf),}
+\DoxyCodeLine{00117\ \ \ \ \ m\_delegate(name,\ conf,\ true\ \textcolor{comment}{/*\ is\ const\ */})}
+\DoxyCodeLine{00118\ \{}
+\DoxyCodeLine{00119\ \}}
+\DoxyCodeLine{00120\ \mbox{\hyperlink{classss_1_1simple__const_adbccb4784d07ff013b0f263ea51bf9c5}{\string~simple\_const}}()}
+\DoxyCodeLine{00121\ \{}
+\DoxyCodeLine{00122\ \}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{comment}{//\ easy\ conversion}}
+\DoxyCodeLine{00125\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ type>\ \textcolor{keyword}{operator}\ type()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00126\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordflow}{return}\ get<type>();}
+\DoxyCodeLine{00128\ \}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00131\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ type>\ type\ get()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00132\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}type\textcolor{keyword}{>}(m\_delegate);}
+\DoxyCodeLine{00134\ \}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00137\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacess_aa8c2414d3f705fc42e786680ad4d63da}{char\_t}}\ *\mbox{\hyperlink{classss_1_1simple__const_a65779fbf5bf331ed3f5ac981b82206f4}{c\_str}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00138\ \textcolor{keyword}{}\{}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordflow}{return}\ m\_delegate.c\_str();}
+\DoxyCodeLine{00140\ \}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00143\ \textcolor{comment}{//\ this\ needs\ CONSTRUCTED\ before\ m\_delegate,\ to\ mark\ the\ setting\ as\ const}}
+\DoxyCodeLine{00144\ \mbox{\hyperlink{structss_1_1force__setting__to__be__const}{force\_setting\_to\_be\_const}}\ m\_forcer;}
+\DoxyCodeLine{00145\ \mbox{\hyperlink{classss_1_1simple__setting}{simple\_setting}}\ m\_delegate;}
+\DoxyCodeLine{00146\ \};}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \textcolor{keyword}{template}<\ \textcolor{keyword}{class}\ t>\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classss_1_1forced__const__t}{forced\_const\_t<t>}}\ \mbox{\hyperlink{namespacess_ab98a145a2c4c10ddecc3726258756cf1}{const\_}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \mbox{\hyperlink{classss_1_1configuration}{configuration}}\ \&\ conf\ =\ \mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{configuration::def}}())}
+\DoxyCodeLine{00151\ \{}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classss_1_1forced__const__t}{forced\_const\_t<t>}}(name,\ conf);}
+\DoxyCodeLine{00153\ \}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classss_1_1simple__const}{simple\_const}}\ \mbox{\hyperlink{namespacess_ab98a145a2c4c10ddecc3726258756cf1}{const\_}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ name,\ \mbox{\hyperlink{classss_1_1configuration}{configuration}}\ \&\ conf\ =\ \mbox{\hyperlink{classss_1_1configuration_aa12c08e71f10e080b3f963cd42b9d3e0}{configuration::def}}())}
+\DoxyCodeLine{00156\ \{}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classss_1_1simple__const}{simple\_const}}(name,\ conf);}
+\DoxyCodeLine{00158\ \}}
+\DoxyCodeLine{00159\ \}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

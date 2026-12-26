@@ -1,0 +1,53 @@
+\doxysection{IOCom/sdio/cserialio.h File Reference}
+\hypertarget{cserialio_8h}{}\label{cserialio_8h}\index{IOCom/sdio/cserialio.h@{IOCom/sdio/cserialio.h}}
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$cstring$>$}\newline
+{\ttfamily \#include $<$deque$>$}\newline
+{\ttfamily \#include $<$QSerial\+Port$>$}\newline
+{\ttfamily \#include $<$memory$>$}\newline
+{\ttfamily \#include $<$array$>$}\newline
+{\ttfamily \#include $<$tuple$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+{\ttfamily \#include $<$QObject$>$}\newline
+{\ttfamily \#include $<$mutex$>$}\newline
+{\ttfamily \#include $<$QTimer$>$}\newline
+Include dependency graph for cserialio.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{cserialio_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{cserialio_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_c_serial_interface}{CSerial\+Interface}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{cserialio_8h_a5a3dc98c8a6adbd1ffae6972e5439cee}{NONCOPYABLE}}(Type)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{cserialio_8h_a5a3dc98c8a6adbd1ffae6972e5439cee}\index{cserialio.h@{cserialio.h}!NONCOPYABLE@{NONCOPYABLE}}
+\index{NONCOPYABLE@{NONCOPYABLE}!cserialio.h@{cserialio.h}}
+\doxysubsubsection{\texorpdfstring{NONCOPYABLE}{NONCOPYABLE}}
+{\footnotesize\ttfamily \label{cserialio_8h_a5a3dc98c8a6adbd1ffae6972e5439cee} 
+\#define NONCOPYABLE(\begin{DoxyParamCaption}\item[{}]{Type}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Type(\textcolor{keyword}{const}\ Type\&)=\textcolor{keyword}{delete};\ Type\&\ operator=(\textcolor{keyword}{const}\ Type\&)=\textcolor{keyword}{delete}}
+
+\end{DoxyCode}

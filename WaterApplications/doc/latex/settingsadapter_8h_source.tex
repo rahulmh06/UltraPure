@@ -1,0 +1,30 @@
+\doxysection{settingsadapter.\+h}
+\hypertarget{settingsadapter_8h_source}{}\label{settingsadapter_8h_source}\index{include/settingsadapter.h@{include/settingsadapter.h}}
+\mbox{\hyperlink{settingsadapter_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SETTINGSADAPTER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SETTINGSADAPTER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{shairedlib__global_8h}{../include/shairedlib\_global.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacesettings_adapter}{settingsAdapter}}\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_ae6e7ea11a7a4ede9e163b6bce0a0af75}{read\_vector}}(std::vector<std::string>\ \&vec,\ std::string\ settings\_key);}
+\DoxyCodeLine{00011\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_aaea14b7407d28948853928c3026828a2}{write\_vector}}(std::vector<std::string>\ \&vec,\ std::string\ settings\_key);}
+\DoxyCodeLine{00012\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_a6524c39e7191d3c29065404140ec51bf}{read\_map}}(std::map<std::string,\ std::string>\ \&map,\ std::string\ settings\_key);}
+\DoxyCodeLine{00013\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_ab80faaa7ec907b8454271de80f26b296}{write\_map}}(std::map<std::string,\ std::string>\ \&map,\ std::string\ settings\_key);}
+\DoxyCodeLine{00014\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_a860d3f4b4e4bab7b04ba1a42dcba8669}{read\_string}}(std::string\&\ str,\ std::string\ settings\_key);}
+\DoxyCodeLine{00015\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_afde08f7553a6d2b894a90815635d607e}{write\_string}}(std::string\ str,\ std::string\ settings\_key);}
+\DoxyCodeLine{00016\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_a1508b1e1f422e770d652b29b0713c97e}{read\_uint}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\&\ val,\ std::string\ settings\_key);}
+\DoxyCodeLine{00017\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_a43db88dac7e9bcabe826f2d90a0b8319}{write\_uint}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ val,\ std::string\ settings\_key);}
+\DoxyCodeLine{00018\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_afc52f6b6f4a25f07fb9c9ecc8aa2e064}{read\_bool}}(\textcolor{keywordtype}{bool}\&\ val,\ std::string\ settings\_key);}
+\DoxyCodeLine{00019\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_a7a853748a4fb1658f2b33413496e0a9d}{write\_bool}}(\textcolor{keywordtype}{bool}\ val,\ std::string\ settings\_key);}
+\DoxyCodeLine{00020\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_afc52f6b6f4a25f07fb9c9ecc8aa2e064}{read\_bool}}(\textcolor{keywordtype}{bool}\&\ val,\ std::string\ settings\_key);}
+\DoxyCodeLine{00021\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\_EXPORT}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacesettings_adapter_a7a853748a4fb1658f2b33413496e0a9d}{write\_bool}}(\textcolor{keywordtype}{bool}\ val,\ std::string\ settings\_key);}
+\DoxyCodeLine{00022\ \}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ SETTINGSADAPTER\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,199 @@
+\doxysection{settings\+Adapter/ss\+\_\+src/settingsadapter.cpp File Reference}
+\hypertarget{settingsadapter_8cpp}{}\label{settingsadapter_8cpp}\index{settingsAdapter/ss\_src/settingsadapter.cpp@{settingsAdapter/ss\_src/settingsadapter.cpp}}
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$map$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}ss/setting.\+h"{}}\newline
+{\ttfamily \#include "{}ss/configuration.\+h"{}}\newline
+{\ttfamily \#include "{}ss/file\+\_\+storage.\+h"{}}\newline
+{\ttfamily \#include "{}../include/configuration.\+h"{}}\newline
+{\ttfamily \#include "{}../include/settingsadapter.\+h"{}}\newline
+{\ttfamily \#include "{}encode\+\_\+decode/encrypt.\+h"{}}\newline
+Include dependency graph for settingsadapter.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{settingsadapter_8cpp_a6ac19b67508c47202fe8f3b441a9d1c3}{read\+\_\+vector}} (std\+::vector$<$ std\+::string $>$ \&vec, std\+::string settings\+\_\+key)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{settingsadapter_8cpp_a0f19f4122e922d7bdc190565e61fbac1}{write\+\_\+vector}} (std\+::vector$<$ std\+::string $>$ \&vec, std\+::string settings\+\_\+key)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{settingsadapter_8cpp_a2cfe8f67188767979380ca5daddb0440}{read\+\_\+map}} (std\+::map$<$ std\+::string, std\+::string $>$ \&map, std\+::string settings\+\_\+key)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{settingsadapter_8cpp_a79909da88078735c28272c3612a469ee}{write\+\_\+map}} (std\+::map$<$ std\+::string, std\+::string $>$ \&map, std\+::string settings\+\_\+key)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{settingsadapter_8cpp_a9ad6544da2a89fbbf8cf5367dc9f4042}{read\+\_\+string}} (std\+::string \&str, std\+::string settings\+\_\+key)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{settingsadapter_8cpp_a73e53acded5fe598552c6427cb982182}{write\+\_\+string}} (std\+::string str, std\+::string settings\+\_\+key)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{settingsadapter_8cpp_a87ae4a5dae0fd5c3f4f02fe67fa772d9}{read\+\_\+uint}} (unsigned int \&val, std\+::string settings\+\_\+key)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{settingsadapter_8cpp_a27d573a9d323f8e464aec7f2229b60f4}{write\+\_\+uint}} (unsigned int val, std\+::string settings\+\_\+key)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{settingsadapter_8cpp_af10c51cdd3194ccfe8bb30ee6ba5d416}{read\+\_\+bool}} (bool \&val, std\+::string settings\+\_\+key)
+\item 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void \mbox{\hyperlink{settingsadapter_8cpp_a972f8957455b14da54bb47309bbf722a}{write\+\_\+bool}} (bool val, std\+::string settings\+\_\+key)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}{key}} = "{}THISISMYKEY"{}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{settingsadapter_8cpp_af10c51cdd3194ccfe8bb30ee6ba5d416}\index{settingsadapter.cpp@{settingsadapter.cpp}!read\_bool@{read\_bool}}
+\index{read\_bool@{read\_bool}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{read\_bool()}{read\_bool()}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_af10c51cdd3194ccfe8bb30ee6ba5d416} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void read\+\_\+bool (\begin{DoxyParamCaption}\item[{bool \&}]{val}{, }\item[{std\+::string}]{settings\+\_\+key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp_af10c51cdd3194ccfe8bb30ee6ba5d416_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{settingsadapter_8cpp_a2cfe8f67188767979380ca5daddb0440}\index{settingsadapter.cpp@{settingsadapter.cpp}!read\_map@{read\_map}}
+\index{read\_map@{read\_map}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{read\_map()}{read\_map()}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_a2cfe8f67188767979380ca5daddb0440} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void read\+\_\+map (\begin{DoxyParamCaption}\item[{std\+::map$<$ std\+::string, std\+::string $>$ \&}]{map}{, }\item[{std\+::string}]{settings\+\_\+key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp_a2cfe8f67188767979380ca5daddb0440_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{settingsadapter_8cpp_a9ad6544da2a89fbbf8cf5367dc9f4042}\index{settingsadapter.cpp@{settingsadapter.cpp}!read\_string@{read\_string}}
+\index{read\_string@{read\_string}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{read\_string()}{read\_string()}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_a9ad6544da2a89fbbf8cf5367dc9f4042} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void read\+\_\+string (\begin{DoxyParamCaption}\item[{std\+::string \&}]{str}{, }\item[{std\+::string}]{settings\+\_\+key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp_a9ad6544da2a89fbbf8cf5367dc9f4042_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{settingsadapter_8cpp_a87ae4a5dae0fd5c3f4f02fe67fa772d9}\index{settingsadapter.cpp@{settingsadapter.cpp}!read\_uint@{read\_uint}}
+\index{read\_uint@{read\_uint}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{read\_uint()}{read\_uint()}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_a87ae4a5dae0fd5c3f4f02fe67fa772d9} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void read\+\_\+uint (\begin{DoxyParamCaption}\item[{unsigned int \&}]{val}{, }\item[{std\+::string}]{settings\+\_\+key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp_a87ae4a5dae0fd5c3f4f02fe67fa772d9_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{settingsadapter_8cpp_a6ac19b67508c47202fe8f3b441a9d1c3}\index{settingsadapter.cpp@{settingsadapter.cpp}!read\_vector@{read\_vector}}
+\index{read\_vector@{read\_vector}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{read\_vector()}{read\_vector()}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_a6ac19b67508c47202fe8f3b441a9d1c3} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void read\+\_\+vector (\begin{DoxyParamCaption}\item[{std\+::vector$<$ std\+::string $>$ \&}]{vec}{, }\item[{std\+::string}]{settings\+\_\+key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp_a6ac19b67508c47202fe8f3b441a9d1c3_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{settingsadapter_8cpp_a972f8957455b14da54bb47309bbf722a}\index{settingsadapter.cpp@{settingsadapter.cpp}!write\_bool@{write\_bool}}
+\index{write\_bool@{write\_bool}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{write\_bool()}{write\_bool()}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_a972f8957455b14da54bb47309bbf722a} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void write\+\_\+bool (\begin{DoxyParamCaption}\item[{bool}]{val}{, }\item[{std\+::string}]{settings\+\_\+key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp_a972f8957455b14da54bb47309bbf722a_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{settingsadapter_8cpp_a79909da88078735c28272c3612a469ee}\index{settingsadapter.cpp@{settingsadapter.cpp}!write\_map@{write\_map}}
+\index{write\_map@{write\_map}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{write\_map()}{write\_map()}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_a79909da88078735c28272c3612a469ee} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void write\+\_\+map (\begin{DoxyParamCaption}\item[{std\+::map$<$ std\+::string, std\+::string $>$ \&}]{map}{, }\item[{std\+::string}]{settings\+\_\+key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp_a79909da88078735c28272c3612a469ee_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{settingsadapter_8cpp_a73e53acded5fe598552c6427cb982182}\index{settingsadapter.cpp@{settingsadapter.cpp}!write\_string@{write\_string}}
+\index{write\_string@{write\_string}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{write\_string()}{write\_string()}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_a73e53acded5fe598552c6427cb982182} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void write\+\_\+string (\begin{DoxyParamCaption}\item[{std\+::string}]{str}{, }\item[{std\+::string}]{settings\+\_\+key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp_a73e53acded5fe598552c6427cb982182_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{settingsadapter_8cpp_a27d573a9d323f8e464aec7f2229b60f4}\index{settingsadapter.cpp@{settingsadapter.cpp}!write\_uint@{write\_uint}}
+\index{write\_uint@{write\_uint}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{write\_uint()}{write\_uint()}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_a27d573a9d323f8e464aec7f2229b60f4} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void write\+\_\+uint (\begin{DoxyParamCaption}\item[{unsigned int}]{val}{, }\item[{std\+::string}]{settings\+\_\+key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp_a27d573a9d323f8e464aec7f2229b60f4_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{settingsadapter_8cpp_a0f19f4122e922d7bdc190565e61fbac1}\index{settingsadapter.cpp@{settingsadapter.cpp}!write\_vector@{write\_vector}}
+\index{write\_vector@{write\_vector}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{write\_vector()}{write\_vector()}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_a0f19f4122e922d7bdc190565e61fbac1} 
+\mbox{\hyperlink{shairedlib__global_8h_a7a713a9851dc09a74a6383fee71fa486}{SHAIREDLIBSHARED\+\_\+\+EXPORT}} void write\+\_\+vector (\begin{DoxyParamCaption}\item[{std\+::vector$<$ std\+::string $>$ \&}]{vec}{, }\item[{std\+::string}]{settings\+\_\+key}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{settingsadapter_8cpp_a0f19f4122e922d7bdc190565e61fbac1_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7}\index{settingsadapter.cpp@{settingsadapter.cpp}!key@{key}}
+\index{key@{key}!settingsadapter.cpp@{settingsadapter.cpp}}
+\doxysubsubsection{\texorpdfstring{key}{key}}
+{\footnotesize\ttfamily \label{settingsadapter_8cpp_aa4cdb693ee7f3d1d131bb328468184b7} 
+std\+::string key = "{}THISISMYKEY"{}}
+

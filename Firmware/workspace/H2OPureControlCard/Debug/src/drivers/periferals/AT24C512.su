@@ -1,0 +1,4 @@
+../src/drivers/periferals/AT24C512.c:29:9:read_parameter	24	static
+../src/drivers/periferals/AT24C512.c:55:9:write_parameter	24	static
+../src/drivers/periferals/AT24C512.c:72:9:read_data	16	static
+../src/drivers/periferals/AT24C512.c:77:9:write_data	16	static

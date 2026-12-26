@@ -1,0 +1,8 @@
+../src/system/UltraPureWater/ultraPureWaterControl.c:26:6:configure_type1_output	16	static
+../src/system/UltraPureWater/ultraPureWaterControl.c:58:6:configure_type1_input	16	static
+../src/system/UltraPureWater/ultraPureWaterControl.c:75:6:configure_type1_timing	16	static
+../src/system/UltraPureWater/ultraPureWaterControl.c:98:6:ultra_pureWater_event	16	static
+../src/system/UltraPureWater/ultraPureWaterControl.c:106:6:ultra_pureWater_enable	16	static
+../src/system/UltraPureWater/ultraPureWaterControl.c:123:6:vUpdateType_1_StatusCallback	4	static
+../src/system/UltraPureWater/ultraPureWaterControl.c:140:6:vTaskType1Control	16	static
+../src/system/UltraPureWater/ultraPureWaterControl.c:200:6:initialize_type1_system	16	static
